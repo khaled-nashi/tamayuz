@@ -41097,6 +41097,7 @@ const waLink = plan => `https://wa.me/${WA}?text=${encodeURIComponent('السل�
 const LOGO_SVG = '<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#1e5a7a"/><g transform="translate(0,-4)"><path d="M32 20l3.1 6.3 7 1-5 4.9 1.2 6.9L32 35.8l-6.3 3.3 1.2-6.9-5-4.9 7-1z" fill="#f2c14e"/><path d="M10 40c7-3 15-3 22 2 7-5 15-5 22-2v12c-7-3-15-3-22 2-7-5-15-5-22-2z" fill="#fff"/><path d="M32 42v12" stroke="#1e5a7a" stroke-width="2"/><path d="M14 44c5-1.6 10-1.4 14 1M50 44c-5-1.6-10-1.4-14 1" stroke="#9cc3d9" stroke-width="1.6" fill="none" stroke-linecap="round"/></g></svg>';
 // ---------- الاشتراك والصفحات العامة ----------
 const PAGES = {
+  sub: ['الاشتراك والتفعيل', ''],
   features: ['مزايا منصة التميز', `<p class="mut" style="text-align:center;margin-top:0">كل اللي يحتاجه المعلم والمعلمة في منصة وحدة</p><div class="fts"><div class="ft"><span class="fn">١</span><div><b>تحضير جاهز لكل درس</b><p>تحضير كامل للدرس (أهداف، استراتيجيات، تقويم) لجميع المواد والصفوف، ينسخ إلى مدرستي بضغطة.</p></div></div><div class="ft"><span class="fn">٢</span><div><b>يعمل داخل منصة مدرستي</b><p>شريط منصة التميز يظهر داخل مدرستي نفسها، فتحضّر وتعبّئ بدون ما تنتقل بين المواقع.</p></div></div><div class="ft"><span class="fn">٣</span><div><b>أوراق عمل واختبارات قصيرة</b><p>لكل درس ورقة عمل واختبار قصير مع مفتاح الإجابة، جاهزة للطباعة وWord.</p></div></div><div class="ft"><span class="fn">٤</span><div><b>المصحّح الآلي بالكاميرا</b><p>صحّح أوراق الإجابة بكاميرا الجوال، واعرف المهارات الضعيفة لكل طالب.</p></div></div><div class="ft"><span class="fn">٥</span><div><b>تحليل النتائج بالرسوم</b><p>تحليل نتائج الاختبارات ونافس بالرسوم البيانية والنسب، وتقرير جاهز للطباعة.</p></div></div><div class="ft"><span class="fn">٦</span><div><b>الخطط العلاجية والإثرائية</b><p>خطط معبأة بالبيانات للطلاب المتعثرين والمتميزين بضغطة زر.</p></div></div><div class="ft"><span class="fn">٧</span><div><b>ملف الإنجاز بالشواهد</b><p>غلاف وفهرس وشواهد ملف الإنجاز وعناصر الأداء الوظيفي في مكان واحد.</p></div></div><div class="ft"><span class="fn">٨</span><div><b>توزيع المنهج والخطة الأسبوعية</b><p>توزيع المنهج على الأسابيع والخطة الأسبوعية والفصلية تلقائياً من دروس الكتاب.</p></div></div><div class="ft"><span class="fn">٩</span><div><b>شهادات شكر وتفوق</b><p>شهادات لجميع طلابك بأسمائهم بضغطة واحدة وبأشكال مختلفة.</p></div></div><div class="ft"><span class="fn">١٠</span><div><b>كشوف الرصد والمتابعة</b><p>كشوف الحضور والدرجات والمتابعة معبأة بأسماء طلابك، Word وPDF.</p></div></div><div class="ft"><span class="fn">١١</span><div><b>سحب أسماء الطلاب</b><p>تُسحب أسماء طلابك من مدرستي مرة واحدة وتُستخدم في كل الأدوات.</p></div></div><div class="ft"><span class="fn">١٢</span><div><b>الإدارة الصفية</b><p>اختيار عشوائي، تقسيم مجموعات، مؤقت، نقاط وتحفيز، وسبورة ذكية.</p></div></div><div class="ft"><span class="fn">١٣</span><div><b>تقارير البرامج والأنشطة</b><p>تقارير تنفيذ البرامج والأنشطة الطلابية مع صور الشواهد.</p></div></div><div class="ft"><span class="fn">١٤</span><div><b>مجتمع التعلم المهني</b><p>محاضر اللقاءات والاجتماعات مع الحضور والتوصيات جاهزة للطباعة.</p></div></div><div class="ft"><span class="fn">١٥</span><div><b>رسائل أولياء الأمور</b><p>رسائل جاهزة لأولياء الأمور تُرسل عبر واتساب بأسماء الطلاب.</p></div></div><div class="ft"><span class="fn">١٦</span><div><b>الفهم القرائي</b><p>أوراق فهم قرائي بمستويات (حرفي، استنتاجي، نقدي) لأي نص.</p></div></div><div class="ft"><span class="fn">١٧</span><div><b>الأدوات الرسمية في مكان واحد</b><p>روابط نور ومنصة عين والتجارب الافتراضية وهيئة التقويم وموهبة.</p></div></div><div class="ft"><span class="fn">١٨</span><div><b>يعمل على كل الأجهزة</b><p>آيفون وآيباد وأندرويد وهواوي والكمبيوتر والماك، من المتصفح أو كتطبيق.</p></div></div><div class="ft"><span class="fn">١٩</span><div><b>بياناتك في جهازك</b><p>قوائم طلابك وإعداداتك تُحفظ في جهازك، ولا نطلب كلمة مرور مدرستي أبداً.</p></div></div><div class="ft"><span class="fn">٢٠</span><div><b>تفعيل سريع ودعم مباشر</b><p>يصلك كود التفعيل بعد التحقق من الدفع، ودعم مباشر عبر واتساب.</p></div></div></div><a class="btn p big" href="./" style="display:block;text-align:center;margin-top:14px">ابدأ الآن</a>`],
   faq: ['الأسئلة الشائعة', `
     <h3>ما منصة التميز التعليمية؟</h3><p>منصة للمعلم فيها تحضير جاهز لكل درس، وأوراق عمل، واختبارات قصيرة، وأدوات تعليمية، وتعمل داخل منصة مدرستي.</p>
@@ -41138,7 +41139,7 @@ const PAGES = {
 };
 function siteFooter() {
   return `<footer class="site"><div class="fl">${LOGO_SVG}<b>منصة التميز التعليمية</b></div>
-    <div class="flinks">${['features', 'faq', 'sale', 'privacy', 'terms', 'ip'].map(k => `<a href="#p=${k}">${PAGES[k][0]}</a>`).join('')}</div>
+    <div class="flinks">${['sub', 'features', 'faq', 'sale', 'privacy', 'terms', 'ip'].map(k => `<a href="#p=${k}">${PAGES[k][0]}</a>`).join('')}</div>
     <h3>تحميل التطبيق</h3>
     <div class="fapps"><a href="#p=apps" style="background:#1e5a7a">⬇️ حمّل منصة التميز – يتعرّف على جهازك</a><a href="#p=apps">📱 آيفون وآيباد • 🤖 أندرويد • 📲 هواوي</a><a href="#p=apps">💻 ويندوز • 🖥️ ماك</a><a href="#p=features" style="background:#2f8f73">⭐ مزايا منصة التميز</a></div>
     <h3>تواصل معنا</h3>
@@ -41148,7 +41149,7 @@ function siteFooter() {
 function renderPage(id) {
   const P = PAGES[id]; if (!P) { location.hash = ''; return render(); }
   $('hdr').classList.toggle('hidden', !(profile && validCode(profile.code)));
-  $('app').innerHTML = `<div class="crumb"><a href="#" id="pBack">→ رجوع</a></div><div class="card page"><h2>${P[0]}</h2>${P[1]}</div>` + siteFooter();
+  $('app').innerHTML = `<div class="crumb"><a href="#" id="pBack">→ رجوع</a></div>${id === 'sub' ? subscribeBox() : `<div class="card page"><h2>${P[0]}</h2>${P[1]}</div>`}` + siteFooter();
   $('pBack').onclick = e => { e.preventDefault(); history.length > 1 ? history.back() : (location.hash = ''); };
   window.scrollTo(0, 0);
   if (PAGE_JS[id]) PAGE_JS[id]();
@@ -41195,6 +41196,7 @@ function detectDev() {
   return 'win';
 }
 const PAGE_JS = {
+  sub() { bindSubscribe(); },
   sale() {
     $('app').querySelectorAll('[data-sec]').forEach(a => a.onclick = () => { const e = $('sec' + a.dataset.sec); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     $('polPdf').onclick = () => doPrint('<h1>' + PAGES.sale[0] + '</h1><p style="text-align:center">منصة التميز التعليمية</p>' + [...$('app').querySelectorAll('.psec')].map(x => x.innerHTML).join(''));
@@ -41301,6 +41303,7 @@ function renderHome() {
       <a class="tile" data-go="guide"><span class="ic">📗</span><b>دليل المعلم</b><span>استراتيجيات وتقويم وتربية خاصة</span></a>
       <a class="tile" data-go="kg"><span class="ic">🧸</span><b>الروضة</b><span>وحدات وتحضير وأنشطة و English</span></a>
       <a class="tile" data-go="tools"><span class="ic">🧰</span><b>أدوات المعلم</b><span>المصحح الآلي وغيره</span></a>
+      <a class="tile" href="#p=sub" style="text-decoration:none"><span class="ic">💳</span><b>الاشتراك والتفعيل</b><span>${DISC_ON ? 'خصم ٣٠٪ الآن' : 'الباقات والتجديد'}</span></a>
       <a class="tile" data-go="profile"><span class="ic">👤</span><b>حسابي</b><span>الاسم والمدرسة</span></a>
     </div>` + (EMB ? '' : siteFooter());
   document.querySelectorAll('[data-go]').forEach(t => t.onclick = () => t.dataset.go === 'kg' ? go({ view: 'tool', tool: 'kg' }) : go({ view: t.dataset.go, mode: t.dataset.mode || 'prep' }));
