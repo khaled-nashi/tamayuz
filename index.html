@@ -41960,6 +41960,8 @@ function formTool(id) {
     <p class="mut" style="margin:0">تُحفظ البيانات في جهازك تلقائياً.</p></div>`);
   const get = () => { const v = {}; $('app').querySelectorAll('[data-k]').forEach(e => v[e.dataset.k] = e.value); return v; };
   $('app').querySelectorAll('[data-k]').forEach(e => e.oninput = e.onchange = () => store.set('tool-' + id, get()));
+  if (id === 'reading') { const sel = document.createElement('label'); sel.className = 'f'; sel.innerHTML = `<span>📚 اختر نصاً جاهزاً (أو اكتب نصك)</span><select id="rbk"><option value="">— نص من عندي —</option>${READ_BANK.map((b, i) => `<option value="${i}">${b.n} – ${b.c}</option>`).join('')}</select>`; const h = $('app').querySelector('.card h2'); h.after(sel);
+    $('rbk').onchange = () => { const b = READ_BANK[+$('rbk').value]; if (!b) return; const set = (k, v) => { const e = $('app').querySelector(`[data-k="${k}"]`); if (e) e.value = v; }; set('title', b.n); set('cls', b.c); set('text', b.t); set('lit', b.lit); set('inf', b.inf); set('crit', b.crit); store.set('tool-' + id, get()); toast('✓ تم تعبئة النص والأسئلة'); }; }
   if (id === 'strategy') { const s = $('app').querySelector('[data-k="strat"]'), st = $('app').querySelector('[data-k="steps"]'); s.addEventListener('change', () => { if (!st.value.trim() || Object.values(STRATS).includes(st.value.trim())) { st.value = STRATS[s.value]; store.set('tool-' + id, get()); } }); if (!st.value) st.value = STRATS[s.value]; }
   const fi = $('tImg'); if (fi) fi.onchange = () => { imgs.length = 0; [...fi.files].slice(0, 4).forEach(f => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'), k = Math.min(1, 900 / im.width); c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); imgs.push(c.toDataURL('image/jpeg', .8)); $('tImgs').textContent = `✓ ${ar(imgs.length)} صور`; }; im.src = r.result; }; r.readAsDataURL(f); }); };
   const doc = () => T.doc(Object.assign(get(), { img: imgs }));
@@ -42704,6 +42706,14 @@ const NAFS = {
   } }
 };
 const NAFS_L = ['أ', 'ب', 'ج', 'د'];
+const READ_BANK = [
+  { n: 'في المزرعة', c: 'الثالث الابتدائي', t: NAFS_P.r3a, lit: 'متى خرج سالم إلى المزرعة؟\nماذا فعل سالم في المزرعة؟\nأين وضع الأب التمر؟', inf: 'لماذا عاد سالم وأبوه فرحَين؟\nما الذي يدل على أن سالماً يحب مساعدة أبيه؟', crit: 'كيف تساعد أسرتك أنت؟\nاقترح عنواناً آخر للنص.' },
+  { n: 'النحلة النافعة', c: 'الثالث الابتدائي', t: NAFS_P.r3b, lit: 'ماذا تجمع النحلة من الأزهار؟\nماذا تصنع النحلة من الرحيق؟', inf: 'لماذا وُصفت النحلة بأنها نافعة؟\nما الفكرة الرئيسة للنص؟', crit: 'ماذا يحدث لو اختفى النحل من الأرض؟\nاذكر حشرة أخرى نافعة.' },
+  { n: 'سرّ الحياة', c: 'السادس الابتدائي', t: NAFS_P.r6a, lit: 'لماذا يُعدّ الماء سرّ الحياة؟\nما مظهر الإسراف المذكور في النص؟', inf: 'ما هدف الكاتب من النص؟\nما معنى «يُسرف» كما فهمتها من النص؟', crit: 'اقترح ثلاث طرق لترشيد الماء في مدرستك.\nهل توافق الكاتب؟ ولماذا؟' },
+  { n: 'السباق', c: 'السادس الابتدائي', t: NAFS_P.r6b, lit: 'لماذا كان خالد يتدرّب كل يوم؟\nماذا حدث لخالد في منتصف السباق؟', inf: 'ما الصفة التي يتحلّى بها خالد؟\nلماذا صفّق الجميع لخالد مع أنه سقط؟', crit: 'ماذا كنت ستفعل لو كنت مكان خالد؟\nما الدرس الذي تعلّمته من القصة؟' },
+  { n: 'نافذة القراءة', c: 'الثالث المتوسط', t: NAFS_P.r9a, lit: 'بمَ شبّه الكاتب القراءة؟\nما صفات القارئ الجاد؟', inf: 'كيف «تختصر القراءة الزمن»؟\nما العلاقة بين القراءة الناقدة والشخصية المستقلة؟', crit: 'هل يكفي أن نقرأ كثيراً لنصبح ناقدين؟ علّل.\nاقترح خطة قراءة شهرية لزملائك.' }
+];
+
 const nafsQs = (g, s) => NAFS[g].s[s].q.map(x => ({ q: x[0], o: x[1].slice(), a: x[2], sk: x[3], p: x[4] ? NAFS_P[x[4]] : '' }));
 const nafsPick = (qs, n) => { const a = qs.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } const r = n >= a.length ? a : a.slice(0, n); return r.some(x => x.p) ? r.sort((x, y) => (x.p || '~').localeCompare(y.p || '~')) : r; };
 function nafsSelects(sv) {
