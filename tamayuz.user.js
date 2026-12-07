@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         منصة التميز داخل مدرستي
 // @namespace    https://khaled-nashi.github.io/tamayuz/
-// @version      2026.12.7.751
+// @version      2026.12.7.82
 // @description  تظهر أزرار منصة التميز تلقائياً أعلى صفحات منصة مدرستي
 // @author       خالد ناشي السعدي
 // @match        https://schools.madrasati.sa/*
