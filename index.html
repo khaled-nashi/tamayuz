@@ -155,7 +155,8 @@ details.gd summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none
   <button id="homeBtn">الرئيسية</button>
 </header>
 <main id="app"></main>
-<footer>منصة التميز التعليمية • جميع الحقوق محفوظة ١٤٤٨هـ<br>وثيقة العمل الحر رقم <span dir="ltr">FL-773005365</span><br>للتواصل والدعم: <a href="https://wa.me/966535710014" target="_blank" rel="noopener" dir="ltr">٠٥٣٥٧١٠٠١٤</a></footer>
+<footer id="ftr">منصة التميز التعليمية • جميع الحقوق محفوظة ١٤٤٨هـ<br>وثيقة العمل الحر رقم <span dir="ltr">FL-773005365</span><br>للتواصل والدعم: <a href="https://wa.me/966535710014" target="_blank" rel="noopener" dir="ltr">٠٥٣٥٧١٠٠١٤</a></footer>
+<script>(function(){var f=document.getElementById("ftr"),a=document.getElementById("app");if(!f||!a)return;var u=function(){f.style.display=a.querySelector("footer.site")?"none":""};new MutationObserver(u).observe(a,{childList:true,subtree:true});u();})();</script>
 <div id="print"></div>
 <div class="toast" id="toast"></div>
 
