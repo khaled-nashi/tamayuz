@@ -41795,10 +41795,18 @@ const TOOLS2 = {
   styles: { n: 'أنماط التعلم', ic: '🧭', run(T) { renderOnline('sty'); } },
   qr: { n: 'كيواركود', ic: '🔳', run(T) {
     toolShell(T.n, `<div class="card"><h2>${T.ic} ${T.n}</h2><label class="f"><span>الرابط أو النص</span><textarea id="qT" style="min-height:80px">${esc(store.get('qrT', ''))}</textarea></label><label class="f"><span>عنوان تحت الرمز (اختياري)</span><input type="text" id="qL" value="${esc(store.get('qrL', ''))}"></label>
-      <div class="actions"><button class="btn p" id="qGo">إنشاء الرمز</button><button class="btn" id="qPr">🖨 طباعة</button></div><div id="qOut" style="text-align:center;margin-top:10px"></div></div>`);
+      <div class="actions"><button class="btn p" id="qGo">إنشاء الرمز</button><button class="btn" id="qPr">🖨 طباعة</button><button class="btn" id="qPs">📋 لصق الرابط</button></div>
+      <details style="margin-top:10px;background:#f3f6f9;border-radius:10px;padding:10px 12px"><summary style="cursor:pointer;font-weight:700">📎 عندك ملف (PDF أو صورة)؟ اضغط هنا</summary>
+      <p class="mut" style="margin:8px 0">الباركود يحتاج رابط، فارفع الملف أولًا وانسخ رابطه ثم الصقه فوق:</p>
+      <p style="margin:6px 0;font-weight:700">🍎 من الآيفون (iCloud):</p>
+      <ol style="margin:0 0 8px;padding-inline-start:22px;line-height:1.9"><li>افتح تطبيق «الملفات» وتأكد أن الملف داخل <b>iCloud Drive</b>.</li><li>اضغط مطوّلًا على الملف ← <b>مشاركة</b>.</li><li>اختر <b>تعاون</b> ثم <b>خيارات المشاركة</b> ← «أي شخص لديه الرابط» و«عرض فقط».</li><li>اضغط <b>نسخ الرابط</b>، وارجع هنا واضغط «📋 لصق الرابط».</li></ol>
+      <p style="margin:6px 0;font-weight:700">🟢 من قوقل درايف:</p>
+      <ol style="margin:0;padding-inline-start:22px;line-height:1.9"><li>افتح تطبيق Google Drive ← <b>+</b> ← <b>رفع</b> واختر الملف.</li><li>اضغط <b>⋮</b> بجانب الملف ← <b>مشاركة</b> ← «الوصول العام»: <b>أي شخص لديه الرابط</b>.</li><li>اضغط <b>نسخ الرابط</b>، وارجع هنا واضغط «📋 لصق الرابط».</li></ol></details>
+      <div id="qOut" style="text-align:center;margin-top:10px"></div></div>`);
     const mk = () => { const t = $('qT').value.trim(); if (!t) return ''; store.set('qrT', t); store.set('qrL', $('qL').value); const q = qrcode(0, 'M'); q.addData(unescape(encodeURIComponent(t))); q.make(); return `<div style="text-align:center">${q.createSvgTag({ cellSize: 6, margin: 2 })}<p style="font-size:16pt;font-weight:700">${esc($('qL').value)}</p></div>`; };
     $('qGo').onclick = () => $('qOut').innerHTML = mk() || '<p class="mut">اكتب الرابط أولاً.</p>';
     $('qPr').onclick = () => { const h = mk(); if (h) doPrint(h); };
+    $('qPs').onclick = async () => { try { const t = (await navigator.clipboard.readText()).trim(); if (t) { $('qT').value = t; $('qOut').innerHTML = mk(); } else toast('ما فيه رابط منسوخ'); } catch (e) { $('qT').focus(); toast('اضغط مطوّلًا داخل الخانة واختر «لصق»'); } };
   } },
   signs: { n: 'التوقيعات', ic: '✍️', run(T) {
     const sv = store.get('tool-signs', {});
