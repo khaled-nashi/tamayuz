@@ -41552,6 +41552,55 @@ function quizDoc(l) {
     l.quiz.map((q, i) => `<div class="q"><b>${ar(i + 1)}.</b> <bdi>${esc(q.q)}</bdi><div style="display:flex;gap:28px;margin-top:4px;padding-inline-start:16px">${q.o.map((o, k) => `<span>${LET[k]}) <bdi>${esc(o)}</bdi></span>`).join('')}</div></div>`).join('') +
     `<div class="sign"><span>المعلم: ${esc(profile.name)}</span><span>الدرجة: …… / ${ar(l.quiz.length)}</span></div>`;
 }
+// ---- شهادات PDF ثابتة المقاس (A4 عرضي) ----
+function pdfFromJpegs(pages) {
+  const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+  const put = x => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; };
+  const obj = (n, body) => { offs[n] = len; put(n + ' 0 obj\n'); body(); put('\nendobj\n'); };
+  const W = 841.89, H = 595.28, n = pages.length, kids = pages.map((_, i) => (3 + i * 3) + ' 0 R').join(' ');
+  put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  obj(1, () => put('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2, () => put(`<< /Type /Pages /Kids [${kids}] /Count ${n} >>`));
+  pages.forEach((pg, i) => {
+    const P = 3 + i * 3, C = P + 1, I = P + 2, cs = `q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
+    obj(P, () => put(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 ${I} 0 R >> >> /Contents ${C} 0 R >>`));
+    obj(C, () => { put(`<< /Length ${cs.length} >>\nstream\n`); put(cs); put('\nendstream'); });
+    obj(I, () => { put(`<< /Type /XObject /Subtype /Image /Width ${pg.w} /Height ${pg.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${pg.b.length} >>\nstream\n`); put(pg.b); put('\nendstream'); });
+  });
+  const total = 3 + n * 3, xref = len;
+  let x = `xref\n0 ${total}\n0000000000 65535 f \n`; for (let i = 1; i < total; i++) x += String(offs[i]).padStart(10, '0') + ' 00000 n \n';
+  put(x + `trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(parts, { type: 'application/pdf' });
+}
+function certFontCss() {
+  let css = ''; document.querySelectorAll('style').forEach(st => { (st.textContent.match(/@font-face\{font-family:Tajawal;[^}]+\}/g) || []).forEach(r => css += r); });
+  return css;
+}
+function svgToJpeg(svg, W, H) {
+  return new Promise((ok, no) => {
+    const im = new Image(), url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+    im.onload = async () => {
+      try { if (im.decode) await im.decode(); } catch (e) {}
+      await new Promise(r => setTimeout(r, 250));
+      const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.drawImage(im, 0, 0, W, H); URL.revokeObjectURL(url);
+      const d = atob(c.toDataURL('image/jpeg', 0.92).split(',')[1]), b = new Uint8Array(d.length); for (let i = 0; i < d.length; i++) b[i] = d.charCodeAt(i);
+      c.width = c.height = 1; ok({ w: W, h: H, b });
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); no(new Error('svg')); };
+    im.src = url;
+  });
+}
+async function certPdf(v) {
+  const names = nl2li(v.who); if (!names.length) { toast('اكتب اسماً واحداً على الأقل'); return null; }
+  const font = certFontCss(), W = 3508, H = 2480, pages = [];
+  for (const n of names) {
+    let svg = certSvg(v, n).replace(/style="[^"]*"/, `width="${W}" height="${H}" preserveAspectRatio="none"`);
+    svg = svg.replace(/(<svg[^>]*>)/, `$1<style>${font}</style>`);
+    pages.push(await svgToJpeg(svg, W, H));
+  }
+  return pdfFromJpegs(pages);
+}
 function doPrint(html) { $('print').innerHTML = html; setTimeout(() => { try { window.print(); } catch (e) { toast('الطباعة غير متاحة هنا'); } }, 50); }
 function doWord(html, name) {
   const css = `ol{list-style:arabic-indic}body{font-family:Tajawal,Arial;direction:rtl;font-size:13pt}h1{text-align:center;font-size:17pt}table{width:100%;border-collapse:collapse}th,td{border:1px solid #bbb;padding:6px;vertical-align:top;text-align:right}th{background:#eeeeee;width:24%}.meta{border-bottom:1px solid #bbb;margin-bottom:10px}.meta span{margin-left:24px}.line{border-bottom:1px dotted #999;height:22px}.sign span{margin-left:40px}`;
@@ -42099,6 +42148,24 @@ function formTool(id) {
   const fi = $('tImg'); if (fi) fi.onchange = () => { imgs.length = 0; [...fi.files].slice(0, 4).forEach(f => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'), k = Math.min(1, 900 / im.width); c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); imgs.push(c.toDataURL('image/jpeg', .8)); $('tImgs').textContent = `✓ ${ar(imgs.length)} صور`; }; im.src = r.result; }; r.readAsDataURL(f); }); };
   const doc = () => T.doc(Object.assign(get(), { img: imgs }));
   $('tPrint').onclick = () => doPrint(doc());
+  if (id === 'cert') {
+    const bx = document.createElement('div'); bx.className = 'card'; bx.style.cssText = 'border:2px solid #b08d3c;background:#fffaf0';
+    bx.innerHTML = `<b>📄 الشهادة بملف PDF جاهز للطباعة (مقاس A4 بالعرض — صفحة لكل اسم)</b><div class="actions"><button class="btn p" id="cPdf">📄 تجهيز ملف PDF</button></div><div id="cOut" class="mut">الأفضل للطباعة من الجوال: جهّز الملف ثم افتحه واطبعه من زر المشاركة.</div>`;
+    $('tPrint').closest('.card').after(bx);
+    $('tPrint').textContent = '🖨 طباعة مباشرة';
+    let lastUrl = '';
+    $('cPdf').onclick = async () => {
+      const b = $('cPdf'); b.disabled = true; b.textContent = '⏳ جاري التجهيز…';
+      try {
+        const blob = await certPdf(get()); if (!blob) return;
+        if (lastUrl) URL.revokeObjectURL(lastUrl); lastUrl = URL.createObjectURL(blob);
+        const fn = 'شهادات-' + new Date().toISOString().slice(0, 10) + '.pdf';
+        $('cOut').innerHTML = `<div class="actions">${navigator.canShare ? '<button class="btn p" id="cShare">✅ اطبع / شارك الملف</button>' : ''}<a class="btn ${navigator.canShare ? '' : 'p'}" href="${lastUrl}" target="_blank" download="${fn}" id="cOpen">📄 فتح ملف PDF</a></div><span>${navigator.canShare ? 'اضغط «اطبع / شارك الملف» ثم اختر «طباعة» أو احفظه في الملفات.' : 'افتح الملف ثم اطبعه.'}</span>`;
+        const sh = $('cShare'); if (sh) sh.onclick = async () => { try { const f = new File([blob], fn, { type: 'application/pdf' }); if (navigator.canShare({ files: [f] })) await navigator.share({ files: [f], title: 'شهادات' }); else $('cOpen').click(); } catch (e) {} };
+      } catch (e) { $('cOut').textContent = 'تعذّر تجهيز الملف، جرّب الطباعة المباشرة.'; }
+      finally { b.disabled = false; b.textContent = '📄 تجهيز ملف PDF'; }
+    };
+  }
   $('tWord').onclick = () => doWord(doc(), T.n);
   $('tClear').onclick = () => { store.set('tool-' + id, {}); formTool(id); };
 }
