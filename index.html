@@ -41399,6 +41399,7 @@ function renderLesson() {
     h += `<div class="actions"><button class="btn p" id="qPrint">🖨 طباعة الاختبار</button><button class="btn" id="qWord">⬇ ملف Word</button><a class="btn" href="https://khaled-nashi.github.io/tasheeh/" target="_blank" rel="noopener">📝 صحّحه بالمصحح الآلي</a></div><div class="card">`;
     l.quiz.forEach((q, i) => h += `<div class="q"><b>${ar(i + 1)}.</b> <bdi>${esc(q.q)}</bdi><div class="opts">${q.o.map((o, k) => `<span style="${k === q.a ? 'color:var(--ok);font-weight:700' : ''}">${LET[k]}) <bdi>${esc(o)}</bdi></span>`).join('')}</div></div>`);
     h += `<div class="msg s" style="margin-bottom:0">مفتاح الإجابة: ${l.quiz.map((q, i) => ar(i + 1) + '-' + LET[q.a]).join('  ')}</div></div>`;
+    h += mdlCard();
     h += `<div class="card mdrbox"><h2>🏫 إضافة الأسئلة إلى منصة مدرستي</h2>
       <p class="mut" style="margin-top:0">من مدرستي: بنك الأسئلة ← إدارة الأسئلة ← إضافة سؤال جديد (اختيار من متعدد). انسخ نص السؤال، ثم كل بديل في خانته، وحدد البديل المعلّم ✓ إجابةً صحيحة. بعدها أنشئ الاختبار أو الواجب من بنك الأسئلة.</p>
       <div class="actions" style="margin-bottom:8px"><a class="btn p" href="${'https://schools.madrasati.sa/'}" target="_blank" rel="noopener">فتح منصة مدرستي</a><button class="btn" id="qAllTxt">نسخ كل الأسئلة نصاً</button></div>` +
@@ -41421,6 +41422,7 @@ function renderLesson() {
   on('qAllTxt', () => copy(l.quiz.map((q, i) => `${ar(i + 1)}. ${q.q}\n` + q.o.map((o, k) => `   ${LET[k]}) ${o}`).join('\n')).join('\n\n') + '\n\nمفتاح الإجابة: ' + l.quiz.map((q, i) => ar(i + 1) + '-' + LET[q.a]).join('  ')));
   on('wHw', () => copy(`واجب: ${l.title}\n\n` + l.worksheet.map((q, i) => `${ar(i + 1)}. ${q}`).join('\n') + (l.homework ? `\n\n${l.homework}` : '')));
   on('qPrint', () => doPrint(quizDoc(l))); on('qWord', () => doWord(quizDoc(l), 'اختبار قصير - ' + l.title));
+  if ($('mdlC')) mdlBind(() => ({ title: l.title, Q: l.quiz, hdr: M => head(l, 'اختبار قصير') }));
 }
 
 // ---------- printable documents ----------
@@ -41435,6 +41437,47 @@ function prepDoc(l) {
 function wsDoc(l) {
   const big = lesson().g.id === 'g1';
   return (big ? '<div style="font-size:17pt;line-height:2.1">' : '<div>') + head(l, 'ورقة عمل') + `<p>اسم الطالب: ……………………………………  الفصل: ……………</p>` + l.worksheet.map((q, i) => `<div class="q"><b>${ar(i + 1)}.</b> <bdi>${esc(q)}</bdi><div class="line"></div></div>`).join('') + `<div class="sign"><span>المعلم: ${esc(profile.name)}</span><span>الدرجة: …… / ${ar(l.worksheet.length)}</span></div></div>`;
+}
+// ---- نماذج أ/ب/ج + طباعة بأسماء الطلاب + إرسال للمصحح الآلي ----
+const MDL_N = ['أ', 'ب', 'ج'];
+const mdlRand = str => { let h = 2166136261; for (const c of str) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } h |= 1; return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return (h >>> 0) / 4294967296; }; };
+const mdlShuf = (n, r) => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function mdlMake(title, Q, n, sq, so) {
+  return MDL_N.slice(0, n).map((nm, mi) => { const id = Q.map((_, i) => i); if (!mi) return { n: nm, perm: id, opt: Q.map(q => q.o.map((_, k) => k)) };
+    const r = mdlRand(title + '|' + nm + '|' + Q.length), perm = sq ? mdlShuf(Q.length, r) : id; return { n: nm, perm, opt: perm.map(qi => Q[qi].o.length && so ? mdlShuf(Q[qi].o.length, r) : Q[qi].o.map((_, k) => k)) }; });
+}
+const mdlKey = (Q, M) => M.perm.map((qi, p) => M.opt[p].indexOf(Q[qi].a));
+function mdlPaper(G, M, name, cls) {
+  const Q = G.Q;
+  return G.hdr(M) + `<div class="meta"><span>اسم الطالب: ${name ? '<b>' + esc(name) + '</b>' : '……………………………'}</span><span>الفصل: ${cls ? esc(cls) : '……'}</span>${G.n > 1 ? `<span>النموذج: <b>${M.n}</b></span>` : ''}<span>الدرجة: …… / ${ar(Q.length)}</span></div>` +
+    M.perm.map((qi, p) => { const q = Q[qi]; return `<div style="page-break-inside:avoid;margin-bottom:10px"><b>${ar(p + 1)}) <bdi>${esc(q.q)}</bdi></b>${q.o.length ? `<div style="display:flex;gap:22px;flex-wrap:wrap;margin-top:4px;padding-inline-start:14px">${M.opt[p].map((oi, k) => `<span>${LET[k]}) <bdi>${esc(q.o[oi])}</bdi></span>`).join('')}</div>` : '<div class="line"></div><div class="line"></div>'}</div>`; }).join('') +
+    `<div class="sign"><span>المعلم: ${esc((profile || {}).name || '')}</span><span>التوقيع: ……………</span></div>`;
+}
+const mdlKeys = G => `<h2>مفتاح الإجابة${G.n > 1 ? ' لكل نموذج' : ''}</h2>` + G.M.map(M => `<p><b>${G.n > 1 ? 'النموذج ' + M.n : ''}</b></p><table><tr>${mdlKey(G.Q, M).map((k, p) => `<td style="text-align:center">${ar(p + 1)}<br><b>${k >= 0 ? LET[k] : '—'}</b></td>`).join('')}</tr></table>`).join('');
+function mdlCard() {
+  const o = store.get('mdl', { n: 2, sq: 1, so: 1, src: '' });
+  return `<div class="card" id="mdlC"><h2>🧩 النماذج والطباعة بأسماء الطلاب</h2>
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><b>عدد النماذج:</b>${[1, 2, 3].map(k => `<button class="btn sm${o.n === k ? ' p' : ''}" data-mn="${k}">${k === 1 ? 'نموذج واحد' : ar(k) + ' (' + MDL_N.slice(0, k).join('، ') + ')'}</button>`).join('')}</div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px"><label><input type="checkbox" id="mdSq"${o.sq ? ' checked' : ''}> خلط ترتيب الأسئلة</label><label><input type="checkbox" id="mdSo"${o.so ? ' checked' : ''}> خلط ترتيب البدائل</label></div>
+    <label class="f"><span>الطلاب</span><select id="mdSrc"><option value="">قائمة طلابي</option>${CM.classes.map(c => `<option value="${c.id}"${o.src === c.id ? ' selected' : ''}>${esc(c.name)} (${ar(c.students.length)})</option>`).join('')}</select></label>
+    <p class="mut" id="mdInfo" style="font-size:13px;margin:6px 0"></p>
+    <div class="actions"><button class="btn p" id="mdNames">🖨 طباعة بأسماء الطلاب</button><button class="btn" id="mdModels">🖨 طباعة النماذج فقط</button><button class="btn" id="mdGrade">📝 أرسل للمصحح الآلي</button></div></div>`;
+}
+function mdlBind(get) {
+  const o = store.get('mdl', { n: 2, sq: 1, so: 1, src: '' }), sv = () => store.set('mdl', o);
+  const roster = () => { const c = CM.classes.find(x => x.id === o.src); return c ? { cls: c.name, N: c.students.map(x => x.n) } : { cls: '', N: String(names() || '').split('\n').map(x => x.replace(/^[\s\d٠-٩\-\.\)ـ]+/, '').trim()).filter(Boolean) }; };
+  const G = () => { const g = get(); if (!g) return null; const n = Math.min(o.n, 3); return { ...g, n, M: mdlMake(g.title, g.Q, n, o.sq, o.so) }; };
+  const info = () => { const R = roster(), g = G(); $('mdInfo').textContent = R.N.length ? `${ar(R.N.length)} طالباً${g && g.n > 1 ? ' — النماذج توزَّع بالتناوب حسب الكشف (أ، ب' + (g.n > 2 ? '، ج' : '') + '…)' : ''}` : 'ما فيه أسماء — أضف طلابك من «قائمة طلابي» أو الإدارة الصفية.'; };
+  $('mdlC').querySelectorAll('[data-mn]').forEach(b => b.onclick = () => { o.n = +b.dataset.mn; sv(); $('mdlC').querySelectorAll('[data-mn]').forEach(x => x.classList.toggle('p', +x.dataset.mn === o.n)); info(); });
+  $('mdSq').onchange = e => { o.sq = e.target.checked ? 1 : 0; sv(); }; $('mdSo').onchange = e => { o.so = e.target.checked ? 1 : 0; sv(); }; $('mdSrc').onchange = e => { o.src = e.target.value; sv(); info(); };
+  const brk = '<div style="page-break-after:always"></div>';
+  $('mdModels').onclick = () => { const g = G(); if (!g) return; doPrint(g.M.map(M => mdlPaper(g, M, '', '')).join(brk) + brk + mdlKeys(g)); };
+  $('mdNames').onclick = () => { const g = G(), R = roster(); if (!g) return; if (!R.N.length) return toast('أضف أسماء طلابك أولاً'); doPrint(R.N.map((nm, i) => mdlPaper(g, g.M[i % g.n], nm, R.cls)).join(brk) + brk + mdlKeys(g)); };
+  $('mdGrade').onclick = () => { const g = G(), R = roster(); if (!g) return; if (g.Q.some(q => q.o.length < 2)) return toast('المصحح الآلي يصحح أسئلة الاختيار من متعدد فقط');
+    const pay = { title: g.title, nQ: g.Q.length, nC: Math.max(...g.Q.map(q => q.o.length)), key: g.Q.map(q => q.a), models: g.n > 1 ? g.M : [], assign: g.n > 1 ? Object.fromEntries(R.N.map((nm, i) => [nm, i % g.n])) : {}, roster: R.N.join('\n'), cls: R.cls, t: Date.now() };
+    const d = btoa(unescape(encodeURIComponent(JSON.stringify(pay)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    window.open('https://khaled-nashi.github.io/tasheeh/#tmz=' + d, '_blank'); };
+  info();
 }
 function quizDoc(l) {
   return head(l, 'اختبار قصير') + `<p>اسم الطالب: ……………………………………  الفصل: ……………</p><p style="font-size:11pt">اختر الإجابة الصحيحة:</p>` +
@@ -41743,7 +41786,7 @@ const TOOLS2 = {
       <label class="f"><span>نوع الورقة</span><select id="xT">${['اختبار تشخيصي', 'اختبار قصير', 'اختبار نهاية وحدة', 'ورقة عمل'].map(o => `<option ${o === (preset || store.get('xT', 'اختبار قصير')) ? 'selected' : ''}>${o}</option>`).join('')}</select></label>
       <label class="f"><span>أقصى عدد أسئلة</span><input type="number" id="xN" value="${store.get('xN', 20)}" min="3" max="80"></label>
       <label><input type="checkbox" id="xK" checked> إضافة مفتاح الإجابة في صفحة منفصلة</label>
-      ${printBtns()}<p class="mut" id="xInfo"></p></div>`);
+      ${printBtns()}<p class="mut" id="xInfo"></p></div>${mdlCard()}`);
     const info = () => { const c = P.cur(); const n = c.units.reduce((a, u) => a + u.lessons.length, 0); $('xInfo').textContent = `${ar(c.units.length)} وحدات • ${ar(n)} درساً`; };
     P.bind(info);
     const doc = () => {
@@ -41757,6 +41800,10 @@ const TOOLS2 = {
       return head + body + key;
     };
     bindPrint(doc, 'اختبار');
+    mdlBind(() => { const c = P.cur(), type = $('xT').value, N = Math.max(3, +$('xN').value || 20); if (type === 'ورقة عمل') { toast('النماذج للاختبارات فقط — غيّر نوع الورقة'); return null; }
+      const Q = []; c.units.forEach(u => u.lessons.forEach(l => l.quiz.forEach(q => Q.push(q)))); const step = Math.max(1, Math.floor(Q.length / N)), pick = Q.filter((_, i) => i % step === 0).slice(0, N);
+      if (!pick.length) { toast('ما فيه أسئلة في الوحدات المختارة'); return null; }
+      return { title: type + ' – ' + c.S.name + ' – ' + (c.head || '').replace(/<[^>]+>/g, ' ').trim(), Q: pick, hdr: M => docHead(type + ' – ' + esc(c.S.name), c.head) }; });
   } },
   diag: { n: 'الاختبار التشخيصي', ic: '🩻', run(T) { renderOnline('diag'); } },
   lesonline: { n: 'الواجبات والاختبارات والأنشطة الإلكترونية', ic: '📝', run(T) { renderOnline('les'); } },
