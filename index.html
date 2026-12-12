@@ -41798,11 +41798,11 @@ const TOOLS2 = {
       <div class="actions"><button class="btn p" id="qGo">إنشاء الرمز</button><button class="btn" id="qPr">🖨 طباعة</button><button class="btn" id="qPs">📋 لصق الرابط</button></div>
       <div id="qOut" style="text-align:center;margin-top:10px"></div>
       <details style="margin-top:10px;background:#f3f6f9;border-radius:10px;padding:10px 12px"><summary style="cursor:pointer;font-weight:700">📎 عندك ملف (PDF أو صورة)؟ اضغط هنا</summary>
-      <p class="mut" style="margin:8px 0">الباركود يحتاج رابط، فارفع الملف أولًا وانسخ رابطه ثم الصقه فوق:</p>
-      <p style="margin:6px 0;font-weight:700">🍎 من الآيفون (iCloud):</p>
-      <ol style="margin:0 0 8px;padding-inline-start:22px;line-height:1.9"><li>افتح تطبيق «الملفات» وتأكد أن الملف داخل <b>iCloud Drive</b>.</li><li>اضغط مطوّلًا على الملف ← <b>مشاركة</b>.</li><li>اختر <b>تعاون</b> ثم <b>خيارات المشاركة</b> ← «أي شخص لديه الرابط» و«عرض فقط».</li><li>اختر <b>البريد</b> وأرسله لإيميلك، ثم افتح الرسالة من «المُرسَل» واضغط مطوّلًا على الملف ← <b>نسخ الرابط</b>.</li><li>ارجع هنا واضغط «📋 لصق الرابط».</li></ol>
-      <p style="margin:6px 0;font-weight:700">🟢 من قوقل درايف:</p>
-      <ol style="margin:0;padding-inline-start:22px;line-height:1.9"><li>افتح تطبيق Google Drive ← <b>+</b> ← <b>رفع</b> واختر الملف.</li><li>اضغط <b>⋮</b> بجانب الملف ← <b>مشاركة</b> ← «الوصول العام»: <b>أي شخص لديه الرابط</b>.</li><li>اضغط <b>نسخ الرابط</b>، وارجع هنا واضغط «📋 لصق الرابط».</li></ol></details></div>`);
+      <p class="mut" style="margin:8px 0">الباركود يحتاج رابط، فارفع الملف أولًا وانسخ رابطه ثم الصقه فوق. ⚠️ لا ترفع ملفات فيها أسماء طلاب أو درجاتهم، لأن الرابط يفتحه أي أحد.</p>
+      <p style="margin:6px 0;font-weight:700">🟢 من قوقل درايف (الأفضل — يفتح عند الجميع):</p>
+      <ol style="margin:0 0 8px;padding-inline-start:22px;line-height:1.9"><li>افتح تطبيق Google Drive ← <b>+</b> ← <b>رفع</b> واختر الملف.</li><li>اضغط <b>⋮</b> بجانب الملف ← <b>مشاركة</b> ← «الوصول العام»: <b>أي شخص لديه الرابط</b>.</li><li>اضغط <b>نسخ الرابط</b>، وارجع هنا واضغط «📋 لصق الرابط».</li></ol><p style="margin:6px 0;font-weight:700">🍎 من الآيفون (iCloud) — قد لا يفتح عند بعض أجهزة الآيفون:</p>
+      <ol style="margin:0;padding-inline-start:22px;line-height:1.9"><li>افتح تطبيق «الملفات» وتأكد أن الملف داخل <b>iCloud Drive</b>.</li><li>اضغط مطوّلًا على الملف ← <b>مشاركة</b>.</li><li>اختر <b>تعاون</b> ثم <b>خيارات المشاركة</b> ← «أي شخص لديه الرابط» و«عرض فقط».</li><li>اختر <b>البريد</b> وأرسله لإيميلك، ثم افتح الرسالة من «المُرسَل» واضغط مطوّلًا على الملف ← <b>نسخ الرابط</b>.</li><li>ارجع هنا واضغط «📋 لصق الرابط».</li></ol>
+      </details></div>`);
     const mk = () => { const t = $('qT').value.trim(); if (!t) return ''; store.set('qrT', t); store.set('qrL', $('qL').value); const q = qrcode(0, 'M'); q.addData(unescape(encodeURIComponent(t))); q.make(); return `<div style="text-align:center">${q.createSvgTag({ cellSize: 6, margin: 2 })}<p style="font-size:16pt;font-weight:700">${esc($('qL').value)}</p></div>`; };
     $('qGo').onclick = () => { $('qOut').innerHTML = mk() || '<p class="mut">اكتب الرابط أولاً.</p>'; $('qOut').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
     $('qPr').onclick = () => { const h = mk(); if (h) doPrint(h); };
@@ -43007,7 +43007,7 @@ function renderCM() {
         <div class="cmact"><button class="cmadd" data-ev="${s.id}">⊕ إضافة تقييم</button><button class="cmnote" data-nt="${s.id}">📝 ملاحظة${(D.notes[s.id] || []).length ? ' (' + ar(D.notes[s.id].length) + ')' : ''}</button></div></div>`; }).join('');
   } else if (tab === 'att') {
     const A = D.att[day] = D.att[day] || {}; const cnt = k => c.students.filter(s => (A[s.id] || 'ح') === k).length;
-    body = dateBar + `<div class="cmstat">${CM_ATT.map(a => `<span style="color:${a[2]}">${a[1]}: <b>${ar(cnt(a[0]))}</b></span>`).join('')}</div><button class="btn sm" id="allP" style="margin-bottom:8px">✓ الكل حاضر</button>` +
+    body = dateBar + `<div class="cmstat">${CM_ATT.map(a => `<span style="color:${a[2]}">${a[1]}: <b>${ar(cnt(a[0]))}</b></span>`).join('')}</div><div class="actions" style="margin:0 0 8px;flex-wrap:wrap"><button class="btn sm" id="allP">✓ الكل حاضر</button><button class="btn sm" id="tmsB">📥 ملف حضور Teams</button><button class="btn sm" id="attPr">🖨 تقرير اليوم PDF</button></div><input type="file" id="tmsF" accept=".csv,.txt,text/csv,text/plain" style="display:none">` +
       c.students.map(s => { const v = A[s.id] || 'ح'; return `<div class="cmcard"><div class="cmrow"><span class="cmav">👤</span><b class="cmname">${esc(s.n)}</b><span class="cmtag" style="background:${CM_ATT.find(a => a[0] === v)[2]}">${CM_ATT.find(a => a[0] === v)[1]}</span></div><div class="cmatt">${CM_ATT.map(a => `<button data-at="${s.id}|${a[0]}" style="${v === a[0] ? `background:${a[2]};color:#fff;border-color:${a[2]}` : ''}">${a[1]}</button>`).join('')}</div></div>`; }).join('');
   } else if (tab === 'grades') {
     const G = D.grades, sum = G.cols.reduce((a, x) => a + (+x[1] || 0), 0);
@@ -43030,6 +43030,9 @@ function renderCM() {
   q('[data-nt]').forEach(b => b.onclick = () => { const sid = b.dataset.nt, s = c.students.find(x => x.id === sid), L = D.notes[sid] = D.notes[sid] || []; const t = prompt(`ملاحظات ${s.n}:\n` + L.map(n => '• ' + n[1] + ' (' + cmDateLbl(n[0]) + ')').join('\n') + '\n\nأضف ملاحظة جديدة:'); if (t && t.trim()) { L.push([day, t.trim()]); cmSave(); renderCM(); } });
   q('[data-at]').forEach(b => b.onclick = () => { const [sid, v] = b.dataset.at.split('|'); D.att[day][sid] = v; cmSave(); renderCM(); });
   if ($('allP')) $('allP').onclick = () => { c.students.forEach(s => D.att[day][s.id] = 'ح'); cmSave(); renderCM(); };
+  if ($('tmsB')) { $('tmsB').onclick = () => $('tmsF').click(); $('tmsF').onchange = async e => { const f = e.target.files[0]; if (!f) return; const N = cmTeamsParse(await cmReadText(f)); e.target.value = ''; if (!N.length) return toast('ما لقيت أسماء في الملف — تأكد أنه ملف حضور Teams'); cmTeams(c, N, f.name); }; }
+  if ($('attPr')) $('attPr').onclick = () => { const A = D.att[day] || {}, n = k => c.students.filter(s => (A[s.id] || 'ح') === k).length;
+    doPrint(docHead('كشف الحضور والغياب – ' + esc(c.name), `<span>${cmDateLbl(day)}</span>`) + `<p><b>${CM_ATT.map(a => a[1] + ': ' + ar(n(a[0]))).join(' • ')}</b></p><table><tr><th style="width:7%">م</th><th>اسم الطالب</th><th style="width:20%">الحالة</th></tr>${c.students.map((s, i) => { const v = A[s.id] || 'ح'; return `<tr><td>${ar(i + 1)}</td><td>${esc(s.n)}</td><td${v !== 'ح' ? ' style="font-weight:700"' : ''}>${CM_ATT.find(a => a[0] === v)[1]}</td></tr>`; }).join('')}</table>` + docSign()); };
   q('[data-g]').forEach(i => i.onchange = () => { const [sid, k] = i.dataset.g.split('|'); const v = String(i.value).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫', '.'); const G = D.grades; G.vals[sid] = G.vals[sid] || {}; G.vals[sid][k] = v === '' ? null : Math.min(+v, +G.cols[k][1]); cmSave(); if (G.vals[sid][k] != null && String(G.vals[sid][k]) !== i.value) i.value = G.vals[sid][k]; const tr = i.closest('tr'); tr.lastElementChild.innerHTML = '<b>' + cmNum(G.cols.reduce((x, _, j) => x + (+G.vals[sid][j] || 0), 0)) + '</b>'; });
   if ($('gCols')) {
     $('gCols').onclick = () => { const t = prompt('اكتب البنود: كل بند في سطر بصيغة «اسم البند: الدرجة»', D.grades.cols.map(x => x[0] + ': ' + x[1]).join('\n')); if (!t) return; const cols = t.split('\n').map(l => l.split(/[:：]/)).filter(x => x[0].trim()).map(x => [x[0].trim(), +String(x[1] || 10).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)) || 10]); if (cols.length) { D.grades.cols = cols; cmSave(); renderCM(); } };
@@ -43039,6 +43042,50 @@ function renderCM() {
     $('gCsv').onclick = () => { const G = D.grades; const rows = [['م', 'اسم الطالب', ...G.cols.map(x => x[0] + ' (' + x[1] + ')'), 'المجموع'], ...c.students.map((s, i) => { const v = G.vals[s.id] || {}; return [i + 1, s.n, ...G.cols.map((_, k) => v[k] != null ? v[k] : ''), G.cols.reduce((a, _, k) => a + (+v[k] || 0), 0)]; })]; download(c.name + ' - الدرجات.csv', '﻿' + rows.map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(',')).join('\n'), 'text/csv'); };
   }
   q('[data-tl]').forEach(b => b.onclick = () => cmTool(c, b.dataset.tl));
+}
+// ---- استيراد حضور Microsoft Teams ----
+const cmReadText = f => f.arrayBuffer().then(b => { const u = new Uint8Array(b); if (u[0] === 0xFF && u[1] === 0xFE) return new TextDecoder('utf-16le').decode(b); if (u[0] === 0xFE && u[1] === 0xFF) return new TextDecoder('utf-16be').decode(b); if (u.length > 3 && u[1] === 0 && u[3] === 0) return new TextDecoder('utf-16le').decode(b); return new TextDecoder('utf-8').decode(b); });
+function cmTeamsParse(t) {
+  const L = t.replace(/^﻿/, '').split(/\r?\n/), out = [], seen = new Set();
+  const sp = l => (l.includes('\t') ? l.split('\t') : l.split(',')).map(x => x.trim().replace(/^"|"$/g, ''));
+  let col = -1, act = -1;
+  for (const l of L) {
+    if (!l.trim()) { col = -1; continue; }
+    const c = sp(l), low = c.map(x => x.toLowerCase());
+    const h = low.findIndex(x => x === 'name' || x === 'full name' || x === 'الاسم' || x === 'الاسم الكامل' || x === 'اسم المشارك');
+    if (h >= 0) { col = h; act = low.findIndex(x => x === 'role' || x === 'الدور'); continue; }
+    if (col < 0) continue;
+    const n = (c[col] || '').replace(/\s*\((guest|ضيف|unverified|خارجي)\)\s*/gi, ' ').replace(/\s+/g, ' ').trim();
+    if (!n || /^\d/.test(n)) continue;
+    if (act >= 0 && /organi[sz]er|presenter|منظم|مقدم/i.test(c[act] || '')) continue;
+    if (!seen.has(n)) { seen.add(n); out.push(n); }
+  }
+  return out;
+}
+const cmNorm = x => String(x).replace(/[ً-ْـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').toLowerCase().replace(/[^ء-يa-z0-9 ]/g, ' ').split(/\s+/).filter(w => w && w !== 'بن' && w !== 'بنت').map(w => w.replace(/^(ال|عبد ال)/, '')).join(' ');
+function cmMatch(name, students) {
+  const a = cmNorm(name).split(' ').filter(Boolean); if (!a.length) return null;
+  let best = null, bs = 0;
+  students.forEach(s => { const b = cmNorm(s.n).split(' '); let sc = 0; a.forEach((w, i) => { if (b.includes(w)) sc += i === 0 ? 2 : 1; }); if (a[0] && b[0] === a[0]) sc += 1; if (a.length > 1 && b[b.length - 1] === a[a.length - 1]) sc += 1; if (sc > bs) { bs = sc; best = s; } });
+  return bs >= 3 ? best : null;
+}
+function cmTeams(c, N, fname) {
+  const D = cmD(c.id), day = cmNav.day; CM.tmap = CM.tmap || {};
+  const pick = N.map(n => { const k = cmNorm(n), m = CM.tmap[k]; const s = (m && c.students.find(x => x.id === m)) || cmMatch(n, c.students); return { n, k, sid: s ? s.id : '' }; });
+  const ov = document.createElement('div'); ov.className = 'cmov';
+  const draw = () => {
+    const got = new Set(pick.map(p => p.sid).filter(Boolean)), miss = c.students.filter(s => !got.has(s.id));
+    ov.innerHTML = `<div class="cmsheet" style="max-height:88vh;overflow:auto"><div class="cmrow"><button class="cmi" data-x>✕</button><div style="flex:1;text-align:center"><b>📥 حضور Teams</b><br><small class="mut">${esc(fname)} • ${cmDateLbl(day)}</small></div></div>
+      <p style="margin:8px 0"><b style="color:#22a35a">حاضر: ${ar(got.size)}</b> • <b style="color:#e0457b">غائب: ${ar(miss.length)}</b> • <span class="mut">أسماء في الملف: ${ar(N.length)}</span></p>
+      <p class="mut" style="font-size:13px;margin:0 0 8px">راجع الأسماء: إذا الاسم في Teams مختلف (مثلاً بالإنجليزي) اختر الطالب الصحيح من القائمة، والمنصة تتذكره المرة الجاية.</p>
+      ${pick.map((p, i) => `<div class="cmcard" style="padding:8px 10px"><div style="font-size:13px;margin-bottom:4px">${p.sid ? '✅' : '⚠️'} <b dir="auto">${esc(p.n)}</b></div><select data-pk="${i}" style="width:100%"><option value="">— ليس من طلاب الفصل —</option>${c.students.map(s => `<option value="${s.id}"${s.id === p.sid ? ' selected' : ''}>${esc(s.n)}</option>`).join('')}</select></div>`).join('')}
+      ${miss.length ? `<p style="margin:10px 0 4px"><b>سيُسجَّلون غائبين:</b></p><p class="mut" style="font-size:13px;margin:0">${miss.map(s => esc(s.n)).join('، ')}</p>` : ''}
+      <div class="actions"><button class="btn p" id="tmOk">✓ اعتماد الحضور</button></div></div>`;
+    ov.querySelectorAll('[data-pk]').forEach(sel => sel.onchange = () => { pick[+sel.dataset.pk].sid = sel.value; draw(); });
+    ov.querySelector('#tmOk').onclick = () => { const A = D.att[day] = D.att[day] || {}; pick.forEach(p => { if (p.sid) CM.tmap[p.k] = p.sid; }); c.students.forEach(s => { if (got.has(s.id)) { if (A[s.id] !== 'ت') A[s.id] = 'ح'; } else if (A[s.id] !== 'س') A[s.id] = 'غ'; }); cmSave(); ov.remove(); toast(`✓ تم: ${ar(got.size)} حاضر، ${ar(miss.length)} غائب`); renderCM(); };
+  };
+  draw(); document.body.appendChild(ov);
+  ov.onclick = e => { if (e.target === ov || e.target.closest('[data-x]')) ov.remove(); };
 }
 function cmSheet(c, sid) {
   const s = c.students.find(x => x.id === sid), D = cmD(c.id), day = cmNav.day;
