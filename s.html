@@ -16,6 +16,10 @@ button.go{width:100%;border:0;border-radius:12px;background:#2f8f3a;color:#fff;f
 button.go:disabled{opacity:.6}
 .msg{text-align:center;padding:20px}.err{color:#b91c1c}
 .bar{height:8px;background:#e5e9ee;border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:#2f8f3a}
+.pv{background:#fff3cd;border-radius:10px;padding:8px;margin-bottom:8px;text-align:center;font-weight:700}.chips{display:flex;gap:6px;flex-wrap:wrap}.chips span{background:#eef2ff;color:#3949ab;border-radius:20px;padding:3px 12px;font-size:14px;font-weight:700}.warn{background:#fdecea;color:#9b1c1c;border-radius:10px;padding:8px 10px;font-size:15px}
+.qn{color:#6b7280;font-size:14px}.lt{display:inline-block;background:#eef2ff;color:#3949ab;border-radius:8px;padding:0 8px;font-weight:700}.fi{border:2px solid #dbe3ec}
+.tmr{position:sticky;top:0;z-index:5;background:#1e4f86;color:#fff;text-align:center;font-weight:700;font-size:20px;border-radius:0 0 14px 14px;padding:8px;margin:-14px -14px 12px}.tmr.lo{background:#b91c1c}
+.score{margin:14px auto;background:#eef8ee;border-radius:16px;padding:14px;font-size:22px}.score b{font-size:42px;color:#2f8f3a}.score small{display:block;color:#555}
 </style></head><body>
 <div class="top"><b id="ti">منصة التميز التعليمية</b><small id="su">جاري التحميل…</small></div>
 <div class="w" id="app"><div class="card msg">جاري تحميل الاختبار…</div></div>
@@ -30,7 +34,12 @@ function post(b) { var s = JSON.stringify(b); return fetch(U, { method: 'POST', 
 function fail(m) { $('app').innerHTML = '<div class="card msg err">' + esc(m) + '</div>'; $('su').textContent = ''; }
 if (!D || !TID) fail('الرابط ناقص. اطلب من معلمك الرابط مرة ثانية.');
 else get('a=test&t=' + encodeURIComponent(TID)).then(function (j) { if (!j.ok) return fail(j.err || 'تعذر فتح الاختبار'); DEF = j.def; draw(); }).catch(function () { fail('تعذر الاتصال. تأكد من الإنترنت ثم أعد فتح الرابط.'); });
-function draw() {
+var O = null; try { if (P.get('o')) O = JSON.parse(decodeURIComponent(escape(atob(P.get('o').replace(/-/g, '+').replace(/_/g, '/'))))); } catch (e) { O = null; }
+var PV = P.get('pv') === '1', EN = !!(O && O.en), FE = !!(O && O.fe);
+var Tx = function (a, e) { return EN ? e : a; }, nn = function (n) { return EN ? String(n) : ar(n); };
+if (EN) { document.documentElement.dir = 'ltr'; document.documentElement.lang = 'en'; }
+function draw() { if (O) return drawF(); drawOld(); }
+function drawOld() {
   var sty = DEF.kind === 'sty';
   $('ti').textContent = DEF.title; $('su').textContent = [DEF.subj, DEF.cls].filter(Boolean).join(' • ');
   var h = '<div class="card"><b>اسمك</b>' + (DEF.names && DEF.names.length ? '<select id="nm"><option value="">-- اختر اسمك --</option>' + DEF.names.map(function (n) { return '<option>' + esc(n) + '</option>'; }).join('') + '</select>' : '<input id="nm" placeholder="اكتب اسمك الثلاثي">') + '</div>';
@@ -53,5 +62,85 @@ function draw() {
       $('app').innerHTML = '<div class="card msg"><div style="font-size:54px">✅</div><b>تم إرسال إجاباتك بنجاح</b><br>شكراً ' + esc(nm) + (j.score != null ? '<br><br>درجتك: <b>' + ar(j.score) + ' من ' + ar(j.total) + '</b>' : '') + '</div>';
     }).catch(function () { b.disabled = false; b.textContent = 'إرسال الإجابات'; alert('تعذر الإرسال. تأكد من الإنترنت وحاول مرة ثانية.'); });
   };
+}
+
+// ======== اختبارات «تميز فورمز» ========
+var ORD = [], STARTED = false, SENT = false, TMR = null, NM = '', XTRA = '';
+function fmtT(v) { try { return new Date(v).toLocaleString(EN ? 'en-GB' : 'ar-SA', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return v; } }
+function drawF() {
+  $('ti').textContent = DEF.title; $('su').textContent = [O.sc, O.sb, O.gr, DEF.cls].filter(Boolean).join(' • ');
+  var now = Date.now();
+  if (O.fr && now < new Date(O.fr).getTime()) return fail(Tx('الاختبار يبدأ في ', 'The test opens on ') + fmtT(O.fr));
+  if (O.to && now > new Date(O.to).getTime()) return fail(Tx('انتهت فترة الاختبار في ', 'The test closed on ') + fmtT(O.to));
+  var LK = 'tmzf_' + TID; try { if (!PV && O.lk && localStorage.getItem(LK)) return fail(Tx(FE ? 'سبق أن سلّمتِ هذا الاختبار من هذا الجهاز.' : 'سبق أن سلّمت هذا الاختبار من هذا الجهاز.', 'You have already submitted this test on this device.')); } catch (e) {}
+  var nq = DEF.qs.length, h = '<div class="card">' + (PV ? '<div class="pv">' + Tx('👁 معاينة المعلم — لن تُرسل الإجابات', '👁 Teacher preview — answers will not be sent') + '</div>' : '') + (O.ds ? '<p>' + esc(O.ds) + '</p>' : '') +
+    '<div class="chips"><span>❓ ' + nn(nq) + Tx(' سؤال', ' questions') + '</span>' + (O.tm ? '<span>⏱️ ' + nn(O.tm) + Tx(' دقيقة', ' min') + '</span>' : '') + (O.to ? '<span>📅 ' + Tx('حتى ', 'until ') + fmtT(O.to) + '</span>' : '') + '</div>' +
+    (O.lk ? '<p class="warn">🔒 ' + Tx(FE ? 'تنبيه: إذا خرجتِ من صفحة الاختبار سيُسلَّم تلقائياً.' : 'تنبيه: إذا خرجت من صفحة الاختبار سيُسلَّم تلقائياً.', 'Warning: leaving this page will submit the test automatically.') + '</p>' : '') + '</div>';
+  h += '<div class="card"><b>' + Tx(FE ? 'اسمكِ' : 'اسمك', 'Your name') + '</b>' + (DEF.names && DEF.names.length ? '<select id="nm"><option value="">' + Tx(FE ? '-- اختاري اسمكِ --' : '-- اختر اسمك --', '-- Choose your name --') + '</option>' + DEF.names.map(function (n) { return '<option>' + esc(n) + '</option>'; }).join('') + '</select>' : '<input id="nm" placeholder="' + Tx('الاسم الثلاثي', 'Full name') + '">') +
+    (O.em ? '<b style="display:block;margin-top:10px">' + Tx('البريد في منصة مدرستي', 'Madrasati email') + '</b><input id="em" dir="ltr" type="email" placeholder="name@moe.gov.sa">' : '') +
+    (O.ex || []).map(function (l, k) { return '<b style="display:block;margin-top:10px">' + esc(l) + '</b><input data-ex="' + k + '">'; }).join('') +
+    '<br><br><button class="go" id="st">' + Tx(FE ? 'ابدئي الاختبار' : 'ابدأ الاختبار', 'Start the test') + '</button></div>';
+  $('app').innerHTML = h;
+  $('st').onclick = function () {
+    NM = $('nm').value.trim(); if (!NM) { alert(Tx('اكتب الاسم أولاً', 'Please enter your name')); return $('nm').focus(); }
+    var x = []; if (O.em) { var em = ($('em').value || '').trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { alert(Tx('اكتب بريدك في مدرستي بشكل صحيح', 'Enter a valid Madrasati email')); return $('em').focus(); } x.push(em); }
+    var bad = null; document.querySelectorAll('[data-ex]').forEach(function (e) { var v = e.value.trim(); if (!v && bad == null) bad = e; x.push(O.ex[+e.dataset.ex] + ': ' + v); }); if (bad) { alert(Tx('أكمل البيانات المطلوبة', 'Please complete all fields')); return bad.focus(); }
+    XTRA = x.join(' | '); startF();
+  };
+}
+function startF() {
+  STARTED = true; var nq = DEF.qs.length; ORD = DEF.qs.map(function (_, i) { return i; }); if (O.sh) for (var i = ORD.length - 1; i > 0; i--) { var r = Math.floor(Math.random() * (i + 1)), t = ORD[i]; ORD[i] = ORD[r]; ORD[r] = t; }
+  ANS = DEF.qs.map(function () { return null; }); var TY = O.ty || [];
+  var h = (O.tm ? '<div class="tmr" id="tmr"></div>' : '') + ORD.map(function (i, n) { var q = DEF.qs[i], ty = TY[i] || (q.o && q.o.length ? 'mc' : 'es');
+    var body = ty === 'tf' ? '<div class="yn">' + (q.o.length ? q.o : [Tx('صح', 'True'), Tx('خطأ', 'False')]).map(function (o, k) { return '<label class="o" data-q="' + i + '" data-v="' + k + '">' + (k ? '✗ ' : '✓ ') + esc(o) + '</label>'; }).join('') + '</div>'
+      : ty === 'mc' ? q.o.map(function (o, k) { return '<label class="o" data-q="' + i + '" data-v="' + k + '"><span class="lt">' + (EN ? 'ABCDEF' : 'أبجدهو')[k] + '</span> ' + esc(o) + '</label>'; }).join('')
+      : ty === 'fill' ? '<input class="fi" data-t="' + i + '" placeholder="' + Tx('اكتب الإجابة', 'Type your answer') + '">' : '<textarea class="ta" data-t="' + i + '" placeholder="' + Tx('اكتب إجابتك', 'Write your answer') + '"></textarea>';
+    return '<div class="card q"><div class="qn">' + Tx('السؤال ', 'Question ') + nn(n + 1) + Tx(' من ', ' of ') + nn(nq) + '</div><b>' + esc(q.q) + '</b>' + body + '</div>'; }).join('');
+  h += '<div class="card"><div id="pr"></div><div class="bar"><i id="pb" style="width:0"></i></div><br><button class="go" id="send">' + Tx(FE ? 'تسليم الإجابات' : 'تسليم الإجابات', 'Submit') + '</button></div>';
+  $('app').innerHTML = h; window.scrollTo(0, 0);
+  var prog = function () { var n = ANS.filter(function (x) { return x != null; }).length; $('pr').textContent = Tx('أجبت ', 'Answered ') + nn(n) + Tx(' من ', ' of ') + nn(nq); $('pb').style.width = (n / nq * 100) + '%'; }; prog();
+  document.querySelectorAll('[data-t]').forEach(function (t) { t.oninput = function () { ANS[+t.dataset.t] = t.value.trim() || null; prog(); }; });
+  document.querySelectorAll('.o').forEach(function (el) { el.onclick = function () { var i = +el.dataset.q; ANS[i] = +el.dataset.v; document.querySelectorAll('.o[data-q="' + i + '"]').forEach(function (x) { x.classList.toggle('on', x === el); }); prog(); }; });
+  if (O.tm) { var end = Date.now() + O.tm * 60000; var tick = function () { var s = Math.max(0, Math.round((end - Date.now()) / 1000)); $('tmr').textContent = '⏱️ ' + nn(Math.floor(s / 60)) + ':' + nn(('0' + s % 60).slice(-2)); $('tmr').classList.toggle('lo', s < 60); if (!s) { clearInterval(TMR); sendF(true, Tx('انتهى الوقت', 'Time is up')); } }; tick(); TMR = setInterval(tick, 1000); }
+  if (O.lk && !PV) document.addEventListener('visibilitychange', function () { if (document.hidden && STARTED && !SENT) sendF(true, Tx('خرجت من صفحة الاختبار', 'You left the test page')); });
+  $('send').onclick = function () { sendF(false); };
+}
+function efNorm(s) { return String(s == null ? '' : s).replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/\s+/g, ' ').trim().toLowerCase(); }
+function efH(t) { var x = 5381, s = efNorm(t); for (var i = 0; i < s.length; i++) x = ((x << 5) + x + s.charCodeAt(i)) | 0; return (x >>> 0).toString(36); }
+function sendF(auto, why) {
+  if (SENT) return; var miss = ANS.filter(function (x) { return x == null; }).length;
+  if (!auto && miss) { if (O.rq) { alert(Tx('أجب على جميع الأسئلة قبل التسليم. باقي ', 'Please answer all questions. Remaining: ') + nn(miss)); var f = document.querySelector('.q'); var k = ORD.find(function (i) { return ANS[i] == null; }); var el = document.querySelector('[data-q="' + k + '"],[data-t="' + k + '"]'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (!confirm(Tx('لم تجب على ', 'You did not answer ') + nn(miss) + Tx(' سؤال. هل تريد التسليم؟', ' question(s). Submit anyway?'))) return; }
+  SENT = true; if (TMR) clearInterval(TMR);
+  var ANS2 = ANS.map(function (v, i) { var h = (O.fh || [])[i]; return h && v != null && h.indexOf(efH(v)) >= 0 ? '\u2713' : v; }); var b = $('send'); if (b) { b.disabled = true; b.textContent = Tx('جاري الإرسال…', 'Sending…'); }
+  var name = (NM + (XTRA ? ' | ' + XTRA : '')).slice(0, 80);
+  if (PV) return doneF({ ok: 1, score: null, total: DEF.qs.length }, why);
+  var tries = 0, go = function () { post({ a: 'submit', t: TID, name: name, ans: ANS2 }).then(function (j) { if (!j.ok) { SENT = false; if (b) { b.disabled = false; b.textContent = Tx('تسليم الإجابات', 'Submit'); } return alert(j.err || Tx('تعذر الإرسال', 'Could not send')); } try { if (O.lk) localStorage.setItem('tmzf_' + TID, '1'); } catch (e) {} doneF(j, why); })
+    .catch(function () { if (++tries < 3) return setTimeout(go, 2000); SENT = false; if (b) { b.disabled = false; b.textContent = Tx('تسليم الإجابات', 'Submit'); } alert(Tx('تعذر الإرسال. تأكد من الإنترنت وحاول مرة ثانية.', 'Could not send. Check your connection and try again.')); }); }; go();
+}
+function doneF(j, why) {
+  var TY = O.ty || [], graded = DEF.qs.filter(function (q, i) { return TY[i] !== 'es'; }).length, pp = +O.pp || 1, sc = j.score != null ? j.score * pp : null, tot = graded * pp, pc = tot && sc != null ? Math.round(sc / tot * 100) : null;
+  var h = '<div class="card msg">' + (why ? '<p class="warn">' + esc(why) + Tx(' — تم التسليم تلقائياً', ' — submitted automatically') + '</p>' : '') + '<div style="font-size:54px">✅</div><b>' + Tx('تم إرسال إجاباتك بنجاح', 'Your answers were submitted') + '</b><br>' + Tx(FE ? 'شكراً لكِ ' : 'شكراً لك ', 'Thank you ') + esc(NM) +
+    (sc != null ? '<div class="score"><b>' + nn(sc) + '</b> / ' + nn(tot) + '<small>' + nn(pc) + (EN ? '%' : '٪') + '</small></div>' : '') +
+    (O.ce && sc != null ? '<button class="go" id="cert" style="background:#b8860b">🏅 ' + Tx(FE ? 'حمّلي شهادتكِ' : 'حمّل شهادتك', 'Download your certificate') + '</button>' : '') + '</div>';
+  $('app').innerHTML = h; window.scrollTo(0, 0); if ($('cert')) $('cert').onclick = function () { certF(sc, tot, pc); };
+}
+function certF(sc, tot, pc) {
+  var W = 1600, H = 1130, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); var g = x.createLinearGradient(0, 0, W, 0); g.addColorStop(0, '#0f5e57'); g.addColorStop(1, '#3f9a8a');
+  x.fillStyle = g; x.beginPath(); x.moveTo(W, 0); x.lineTo(W * 0.45, 0); x.quadraticCurveTo(W * 0.75, 120, W, 160); x.fill(); x.beginPath(); x.moveTo(0, H); x.lineTo(W * 0.55, H); x.quadraticCurveTo(W * 0.25, H - 120, 0, H - 160); x.fill();
+  x.strokeStyle = '#c9a227'; x.lineWidth = 10; x.strokeRect(40, 40, W - 80, H - 80); x.strokeStyle = '#3f9a8a'; x.lineWidth = 3; x.strokeRect(62, 62, W - 124, H - 124);
+  x.textAlign = 'center'; x.direction = EN ? 'ltr' : 'rtl'; var F = '"Geeza Pro","Al Bayan","Segoe UI",Tahoma,sans-serif';
+  var T = function (t, y, s, c2, b) { x.font = (b ? '700 ' : '400 ') + s + 'px ' + F; x.fillStyle = c2; x.fillText(t, W / 2, y); };
+  T(EN ? 'Certificate of Excellence' : 'شهادة شكر وتقدير', 300, 96, '#b8860b', 1);
+  T(EN ? 'This certificate is proudly presented to' : (FE ? 'يسرّنا أن نقدّم الشكر والتقدير للطالبة' : 'يسرّنا أن نقدّم الشكر والتقدير للطالب'), 420, 42, '#374151');
+  T(NM, 540, 84, '#0f5e57', 1);
+  T((EN ? 'for completing "' : (FE ? 'لإتمامها «' : 'لإتمامه «')) + DEF.title + (EN ? '"' : '»'), 650, 40, '#374151');
+  T((EN ? 'Score: ' : 'بدرجة ') + nn(sc) + ' / ' + nn(tot) + '  (' + nn(pc) + (EN ? '%' : '٪') + ')', 730, 44, '#b8860b', 1);
+  T(EN ? 'Wishing you continued success' : (FE ? 'متمنين لها دوام التوفيق والنجاح' : 'متمنين له دوام التوفيق والنجاح'), 810, 36, '#374151');
+  if (O.tch) T((EN ? 'Teacher: ' : (FE ? 'المعلمة: ' : 'المعلم: ')) + O.tch, 950, 34, '#1f2937', 1);
+  T([O.sc, new Date().toLocaleDateString(EN ? 'en-GB' : 'ar-SA')].filter(Boolean).join('  •  '), 1010, 28, '#6b7280');
+  var u = c.toDataURL('image/png'), a = document.createElement('a'); a.href = u; a.download = 'certificate.png';
+  var w = window.open(); if (w) { w.document.write('<title>' + esc(DEF.title) + '</title><body style="margin:0;background:#333"><img src="' + u + '" style="width:100%"><p style="color:#fff;text-align:center;font-family:sans-serif">' + Tx('اضغط مطولاً على الشهادة ← حفظ في الصور', 'Long-press the image to save it') + '</p></body>'); } else a.click();
 }
 </script></body></html>
