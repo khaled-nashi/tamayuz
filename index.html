@@ -41488,7 +41488,9 @@ function mdlLayout(Q, M) {
   }
   return { ok: true, items, pos };
 }
-function mdlSvg(G, M, mi, name, cls) {
+const SID_X = b => 40 + b * 6.2, SID_Y = 283.5, SID_B = 10;
+function sidBits(id) { const b = []; for (let i = 0; i < SID_B; i++) b.push((id >> i) & 1); b.push(b.reduce((a, c) => a + c, 0) % 2 ? 0 : 1); return b; }
+function mdlSvg(G, M, mi, name, cls, sid) {
   const L = mdlLayout(G.Q, M); if (!L.ok) return null;
   const e = x => esc(String(x)), F = "Tajawal,'DejaVu Sans',sans-serif", t = G.title.length > 60 ? G.title.slice(0, 58) + '…' : G.title;
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" style="width:100%;height:auto;display:block" font-family="${F}" direction="rtl"><rect width="210" height="297" fill="#fff"/>`;
@@ -41505,6 +41507,7 @@ function mdlSvg(G, M, mi, name, cls) {
   L.items.forEach((it, qn) => { s += `<rect x="22" y="${it.y.toFixed(1)}" width="166" height="${it.h.toFixed(1)}" fill="none" stroke="#555" stroke-width=".3"/><rect x="179" y="${it.y.toFixed(1)}" width="9" height="${it.h.toFixed(1)}" fill="#ececec" stroke="#555" stroke-width=".3"/><text x="183.5" y="${(it.y + it.h / 2 + 1.6).toFixed(1)}" font-size="4.6" font-weight="700" text-anchor="middle">${ar(qn + 1)}</text>`;
     it.lines.forEach((ln, j) => s += `<text x="176" y="${(it.y + 5.4 + j * 5.4).toFixed(1)}" font-size="4.1" font-weight="700" text-anchor="start">${e('\u200F' + ln + '\u200F')}</text>`);
     it.P.forEach(([x, y], k) => s += `<circle cx="${x}" cy="${y}" r="3" fill="#fff" stroke="#888" stroke-width=".35"/><text x="${x}" y="${(y + 1.1).toFixed(1)}" font-size="2.9" fill="#999" text-anchor="middle">${LET[k]}</text><text x="${(x - 4.6).toFixed(1)}" y="${(y + 1.3).toFixed(1)}" font-size="3.8" text-anchor="start">${e('\u200F' + it.opts[k] + '\u200F')}</text>`); });
+  if (sid > 0 && sid < (1 << SID_B)) { sidBits(sid).forEach((v, b) => { if (v) s += `<rect x="${(SID_X(b) - 2).toFixed(1)}" y="${SID_Y - 2}" width="4" height="4" fill="#000"/>`; }); s += `<text x="150" y="${SID_Y + 1}" font-size="2.6" fill="#888" text-anchor="start">${e(RL + 'رمز الطالب • لا تكتب هنا')}</text>`; }
   s += `<text x="105" y="292" font-size="2.6" fill="#999" text-anchor="middle">منصة التميز التعليمية • يُصحَّح بالمصحّح الآلي</text></svg>`;
   return s;
 }
@@ -41538,11 +41541,11 @@ function mdlBind(get) {
   $('mhLogo').onchange = e => { const f = e.target.files[0]; if (!f) return; const im = new Image(), u = URL.createObjectURL(f); im.onload = () => { const k = Math.min(1, 360 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); MH.logo = c.toDataURL('image/png'); mhSv(); mhShow(); toast('✓ حُفظ الشعار'); }; im.src = u; e.target.value = ''; };
   const brk = '<div style="page-break-after:always"></div>';
   const IN = g => o.ly !== 'sep', okIn = g => { if (g.Q.some(q => q.o.length < 2)) { toast('الإجابة على ورقة الأسئلة للاختيار من متعدد فقط — اختر «ورقة إجابة منفصلة»'); return false; } if (g.M.some(M => !mdlLayout(g.Q, M).ok)) { toast('الأسئلة كثيرة على صفحة واحدة — قلّل عدد الأسئلة أو اختر «ورقة إجابة منفصلة»'); return false; } return true; };
-  const paper = (g, mi, nm, cls) => IN(g) ? `<div style="page-break-inside:avoid">${mdlSvg(g, g.M[mi], mi, nm, cls)}</div>` : mdlPaper(g, g.M[mi], nm, cls);
+  const paper = (g, mi, nm, cls, sid) => IN(g) ? `<div style="page-break-inside:avoid">${mdlSvg(g, g.M[mi], mi, nm, cls, sid)}</div>` : mdlPaper(g, g.M[mi], nm, cls);
   $('mdModels').onclick = () => { const g = G(); if (!g || (IN(g) && !okIn(g))) return; doPrint(g.M.map((M, mi) => paper(g, mi, '', '')).join(brk) + brk + mdlKeys(g)); };
-  $('mdNames').onclick = () => { const g = G(), R = roster(); if (!g || (IN(g) && !okIn(g))) return; if (!R.N.length) return toast('أضف أسماء طلابك أولاً'); doPrint(R.N.map((nm, i) => paper(g, i % g.n, nm, R.cls)).join(brk) + brk + mdlKeys(g)); };
+  $('mdNames').onclick = () => { const g = G(), R = roster(); if (!g || (IN(g) && !okIn(g))) return; if (!R.N.length) return toast('أضف أسماء طلابك أولاً'); doPrint(R.N.map((nm, i) => paper(g, i % g.n, nm, R.cls, i + 1)).join(brk) + brk + mdlKeys(g)); };
   $('mdGrade').onclick = () => { const g = G(), R = roster(); if (!g) return; if (g.Q.some(q => q.o.length < 2)) return toast('المصحح الآلي يصحح أسئلة الاختيار من متعدد فقط');
-    const pay = { title: g.title, nQ: g.Q.length, nC: Math.max(...g.Q.map(q => q.o.length)), key: g.Q.map(q => q.a), models: g.n > 1 ? g.M : [], assign: g.n > 1 ? Object.fromEntries(R.N.map((nm, i) => [nm, i % g.n])) : {}, layouts: IN(g) && g.M.every(M => mdlLayout(g.Q, M).ok) ? g.M.map(M => mdlLayout(g.Q, M).pos) : [], roster: R.N.join('\n'), cls: R.cls, t: Date.now() };
+    const pay = { title: g.title, nQ: g.Q.length, nC: Math.max(...g.Q.map(q => q.o.length)), key: g.Q.map(q => q.a), models: g.n > 1 ? g.M : [], assign: g.n > 1 ? Object.fromEntries(R.N.map((nm, i) => [nm, i % g.n])) : {}, layouts: IN(g) && g.M.every(M => mdlLayout(g.Q, M).ok) ? g.M.map(M => mdlLayout(g.Q, M).pos) : [], roster: R.N.join('\n'), ids: IN(g) ? R.N.slice() : [], cls: R.cls, t: Date.now() };
     const d = btoa(unescape(encodeURIComponent(JSON.stringify(pay)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     window.open('https://khaled-nashi.github.io/tasheeh/#tmz=' + d, '_blank'); };
   info();
