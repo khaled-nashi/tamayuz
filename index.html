@@ -41068,7 +41068,7 @@ const GO = new URLSearchParams(location.search).get('go');
 if (GO === 'olmk') { try { window.__OLMK = JSON.parse(decodeURIComponent(escape(atob(new URLSearchParams(location.search).get('d').replace(/-/g, '+').replace(/_/g, '/'))))); } catch (e) {} nav = { view: 'tool', tool: 'lesonline' }; }
 if (GO === 'olimp') { try { const M = JSON.parse(decodeURIComponent(escape(atob(new URLSearchParams(location.search).get('d').replace(/-/g, '+').replace(/_/g, '/'))))), S = store.get('olt', { cls: [], tests: [] }); M.forEach(t => { if (S.tests.some(x => x.id === t.id)) return; let c = S.cls.find(x => x.name === t.clsName); if (!c) { c = { id: 'c' + Math.random().toString(36).slice(2, 9), name: t.clsName, names: [] }; S.cls.push(c); } t.cls = c.id; S.tests.push(t); }); store.set('olt', S); } catch (e) {} nav = { view: 'tool', tool: 'lesonline' }; }
 if (GO === 'namesimp') { try { const d = (location.hash.match(/d=([^&]+)/) || [])[1]; const N = decodeURIComponent(escape(atob(d.replace(/-/g, '+').replace(/_/g, '/')))).split('\n').map(x => x.trim()).filter(Boolean); const cur = String(store.get('names', '')).split('\n').map(x => x.trim()).filter(Boolean); N.forEach(n => { if (!cur.includes(n)) cur.push(n); }); store.set('names', cur.join('\n')); window.__NIMP = N.length; history.replaceState(null, '', location.pathname); } catch (e) {} nav = { view: 'tool', tool: 'names' }; }
-if (GO && GO !== 'olmk' && GO !== 'olimp' && GO !== 'namesimp') { if (GO === 'guide' || GO === 'tools' || GO === 'home' || GO === 'cm') nav = { view: GO }; else if (/^tool-/.test(GO)) nav = { view: 'tool', tool: GO.slice(5) }; }
+if (GO && GO !== 'olmk' && GO !== 'olimp' && GO !== 'namesimp') { if (GO === 'guide' || GO === 'tools' || GO === 'home' || GO === 'cm' || GO === 'grader' || GO === 'profile') nav = { view: GO }; else if (/^tool-/.test(GO)) nav = { view: 'tool', tool: GO.slice(5) }; }
 function go(v) { nav = v; render(); window.scrollTo(0, 0); }
 $('homeBtn').onclick = () => go({ view: 'home' });
 
@@ -41088,6 +41088,7 @@ function render() {
   if (v === 'cm') return renderCM();
   if (v === 'mdr') return renderMdr();
   if (v === 'profile') return renderProfile();
+  if (v === 'grader') return renderGrader();
 }
 window.addEventListener('hashchange', render);
 
@@ -41396,7 +41397,7 @@ function renderLesson() {
     l.worksheet.forEach((q, i) => h += `<div class="q"><b>${ar(i + 1)}.</b> <bdi>${esc(q)}</bdi></div>`);
     h += '</div>';
   } else {
-    h += `<div class="actions"><button class="btn p" id="qPrint">🖨 طباعة الاختبار</button><button class="btn" id="qWord">⬇ ملف Word</button><a class="btn" href="https://khaled-nashi.github.io/tasheeh/" target="_blank" rel="noopener">📝 صحّحه بالمصحح الآلي</a></div><div class="card">`;
+    h += `<div class="actions"><button class="btn p" id="qPrint">🖨 طباعة الاختبار</button><button class="btn" id="qWord">⬇ ملف Word</button><a class="btn" onclick="go({ view: \'grader\' })">📝 صحّحه بالمصحح الآلي</a></div><div class="card">`;
     l.quiz.forEach((q, i) => h += `<div class="q"><b>${ar(i + 1)}.</b> <bdi>${esc(q.q)}</bdi><div class="opts">${q.o.map((o, k) => `<span style="${k === q.a ? 'color:var(--ok);font-weight:700' : ''}">${LET[k]}) <bdi>${esc(o)}</bdi></span>`).join('')}</div></div>`);
     h += `<div class="msg s" style="margin-bottom:0">مفتاح الإجابة: ${l.quiz.map((q, i) => ar(i + 1) + '-' + LET[q.a]).join('  ')}</div></div>`;
     h += mdlCard();
@@ -41547,7 +41548,7 @@ function mdlBind(get) {
   $('mdGrade').onclick = () => { const g = G(), R = roster(); if (!g) return; if (g.Q.some(q => q.o.length < 2)) return toast('المصحح الآلي يصحح أسئلة الاختيار من متعدد فقط');
     const pay = { title: g.title, nQ: g.Q.length, nC: Math.max(...g.Q.map(q => q.o.length)), key: g.Q.map(q => q.a), models: g.n > 1 ? g.M : [], assign: g.n > 1 ? Object.fromEntries(R.N.map((nm, i) => [nm, i % g.n])) : {}, layouts: IN(g) && g.M.every(M => mdlLayout(g.Q, M).ok) ? g.M.map(M => mdlLayout(g.Q, M).pos) : [], roster: R.N.join('\n'), ids: IN(g) ? R.N.slice() : [], cls: R.cls, t: Date.now() };
     const d = btoa(unescape(encodeURIComponent(JSON.stringify(pay)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    window.open('https://khaled-nashi.github.io/tasheeh/#tmz=' + d, '_blank'); };
+    go({ view: 'grader', h: '#tmz=' + d }); };
   info();
 }
 function quizDoc(l) {
@@ -41856,7 +41857,7 @@ const LIVETOOLS = {
   parents: { n: 'رسائل أولياء الأمور', ic: '💬' }
 };
 const EXTTOOLS = [
-  { id: 'x-tasheeh', n: 'المصحّح الآلي', ic: '📝', url: 'https://khaled-nashi.github.io/tasheeh/' },
+  { id: 'x-tasheeh', n: 'المصحّح الآلي', ic: '📝', gv: 'grader' },
   { id: 'x-nafs', n: 'محلل اختبارات نافس', ic: '📊', url: 'https://khaled-nashi.github.io/nafs/' },
   { id: 'x-school', n: 'تحليل واقع المدرسة', ic: '🏫', url: 'https://khaled-nashi.github.io/school/' },
   { id: 'x-noor', n: 'نظام نور', ic: '🎓', url: 'https://noor.moe.gov.sa/' },
@@ -42108,9 +42109,10 @@ const ALLTOOLS = () => [
 
 function renderTools() {
   $('app').innerHTML = `<div class="crumb"><a data-h>الرئيسية</a> ‹ أدوات المعلم</div><div class="tgrid" id="tgr"><label class="tt srch"><i>🔍</i><input id="tsq" placeholder="ابحث عن خدمة"></label>` +
-    ALLTOOLS().map((t, i) => { const lab = `<i class="tic">${t.ic}</i><span>${ar(i + 1)}- ${t.n}</span>`; return t.url ? `<a class="tt" style="background:${TCOL[i % TCOL.length]}" href="${t.url}" target="_blank" rel="noopener">${lab}</a>` : `<a class="tt" style="background:${TCOL[i % TCOL.length]}" data-tool="${t.id}">${lab}</a>`; }).join('') + '</div>';
+    ALLTOOLS().map((t, i) => { const lab = `<i class="tic">${t.ic}</i><span>${ar(i + 1)}- ${t.n}</span>`; return t.gv ? `<a class="tt" style="background:${TCOL[i % TCOL.length]}" data-gv="${t.gv}">${lab}</a>` : t.url ? `<a class="tt" style="background:${TCOL[i % TCOL.length]}" href="${t.url}" target="_blank" rel="noopener">${lab}</a>` : `<a class="tt" style="background:${TCOL[i % TCOL.length]}" data-tool="${t.id}">${lab}</a>`; }).join('') + '</div>';
   $('app').querySelector('[data-h]').onclick = () => go({ view: 'home' });
   $('app').querySelectorAll('[data-tool]').forEach(a => a.onclick = () => go({ view: 'tool', tool: a.dataset.tool }));
+  $('app').querySelectorAll('[data-gv]').forEach(a => a.onclick = () => go({ view: a.dataset.gv }));
   $('tsq').oninput = e => { const q = e.target.value.trim(); $('tgr').querySelectorAll('.tt:not(.srch)').forEach(t => t.style.display = !q || t.textContent.includes(q) ? '' : 'none'); };
 }
 function toolShell(title, body) {
@@ -43408,6 +43410,11 @@ function cmEdit(c) {
   if (c) $('cDel').onclick = () => { if (confirm('حذف الفصل وكل بياناته؟')) { CM.classes = CM.classes.filter(x => x !== c); delete CM.data[c.id]; cmSave(); cmHome(); } };
 }
 
+// ---------- المصحّح الآلي داخل المنصة (نفس التخزين في أيقونة المنصة) ----------
+function renderGrader() {
+  $('app').innerHTML = `<div class="crumb"><a data-h>الرئيسية</a> ‹ 📝 المصحّح الآلي</div><iframe id="grF" title="المصحّح الآلي" src="https://khaled-nashi.github.io/tasheeh/${nav.h || ''}" allow="camera" style="display:block;width:100%;height:calc(100vh - 150px);min-height:560px;border:1px solid #e3e6e3;border-radius:14px;background:#fff"></iframe>`;
+  $('app').querySelector('[data-h]').onclick = () => go({ view: 'home' });
+}
 // ---------- tools / profile ----------
 function renderProfile() {
   $('app').innerHTML = `<div class="crumb"><a data-h>الرئيسية</a> ‹ حسابي</div><div class="card">
