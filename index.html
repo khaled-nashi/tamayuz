@@ -146,6 +146,7 @@ details.gd summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none
 }
 .cmpt{width:100%;border-collapse:collapse;font-size:13px;line-height:1.6}.cmpt th,.cmpt td{border:1px solid #e8d9a8;padding:6px 5px;text-align:center;vertical-align:middle}.cmpt th{background:#fdf1cc}.cmpt td:first-child{font-weight:700;background:#fff8e1;width:22%}
 .bgs{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-top:8px;background:#fff}.bgs>span{font-size:26px}.bgs b{display:block}.bgs em{font-style:normal;color:#2b6c9e;font-size:13px}.bgs small{color:var(--mut);line-height:1.7}
+.frb{border:2px solid #2f8f73;background:linear-gradient(135deg,#effaf5,#fff)}.frg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.frt{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;background:#fff;border:1px solid #cfe9df;border-radius:14px;padding:12px 8px;cursor:pointer;text-decoration:none;color:inherit}.frt span{font-size:30px}.frt b{font-size:14.5px}.frt small{color:var(--mut);font-size:12px}
 .plg{border:2px solid #4aa8d8;background:linear-gradient(135deg,#f0f9fe,#fff)}.plgh{display:flex;gap:10px;align-items:center}.plgh>span{font-size:30px}.plgh div{flex:1}.plgh b{display:block;font-size:17px}.plgh small{color:var(--mut);line-height:1.6}.plgh em{font-style:normal;font-size:28px;font-weight:800;color:#1e7fb8;min-width:44px;text-align:center}.plgg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-top:10px}.plgg div{border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:#fff;display:flex;gap:6px;align-items:center;opacity:.6}.plgg div.on{opacity:1;border-color:#9fd3ef;background:#f3fafe}.plgg b{font-size:18px;color:#1e7fb8;min-width:22px;text-align:center}.plgg small{font-size:11.5px;line-height:1.4}.pfa{background:#e3f3fc;color:#1e7fb8;border-radius:20px;padding:1px 8px;font-size:12px}.pfal{background:#f3fafe;border:1px dashed #9fd3ef;border-radius:10px;padding:8px 10px;margin:6px 0}.pfal ul{margin:4px 0 0;padding-inline-start:18px;line-height:1.8;font-size:13.5px}
 .sbw{margin:10px 0;text-align:center}.sbt{font-size:12px;color:#666;margin-bottom:4px}.sbb{display:flex;justify-content:space-around;align-items:center;background:#f2f2f2;border:2px solid #222;border-radius:30px;padding:6px 4px;direction:rtl}.sbi{width:40px;height:34px;display:grid;place-items:center;border-radius:50%;font-size:18px;color:#222}.sbi.on{outline:3px solid #e0533d;outline-offset:2px;background:#fff;color:#0a64d6}.sbl{font-size:13px;color:#e0533d;font-weight:700;margin-top:6px}.srw{display:flex;justify-content:space-around;direction:rtl;background:#f7f7f7;border-radius:16px;padding:8px 2px}.sri{display:flex;flex-direction:column;align-items:center;font-size:11px;gap:3px;width:23%}.sri i{font-style:normal;width:40px;height:40px;border-radius:50%;background:#e9e9ec;display:grid;place-items:center;font-size:18px}.sri.on{font-weight:800;color:#e0533d}.sri.on i{outline:3px solid #e0533d;background:#fff;color:#222}
 .scw{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:3px;margin:10px 0;direction:rtl}.scw em{font-style:normal;color:#2b6c9e;font-weight:800;font-size:16px}.scp{min-width:0;background:#f2f2f7;border:2px solid #222;border-radius:16px;padding:8px 4px 10px;align-self:stretch}.sch{font-weight:800;font-size:13px;text-align:center;margin-bottom:6px}.scr{display:flex;justify-content:space-between;align-items:center;gap:3px;background:#fff;border-radius:9px;padding:6px 5px;margin-top:4px;font-size:11px;line-height:1.4}.scr.on{outline:2.5px solid #e0533d;font-weight:700}.scr b{color:#999}.scs{flex:none;width:30px;height:18px;border-radius:9px;background:#34c759;position:relative}.scs::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff}
@@ -41084,6 +41085,7 @@ $('homeBtn').onclick = () => go({ view: 'home' });
 function render() {
   if (location.hash === '#admin') return renderAdmin();
   if (/^#p=/.test(location.hash)) return renderPage(location.hash.slice(3));
+  if (!hasAccess() && nav.view === 'tool' && FREE_TOOLS.some(x => x[0] === nav.tool)) return renderFree();
   if (!hasAccess()) return renderLogin();
   $('hdr').classList.remove('hidden');
   const v = nav.view;
@@ -41261,6 +41263,21 @@ function bindSubscribe() {
   box.querySelectorAll('input').forEach(i => i.addEventListener('input', upd)); box.querySelectorAll('input[name=pk]').forEach(i => i.addEventListener('change', upd)); upd();
 }
 
+// ---------- أدوات مجانية للجميع (بدون اشتراك) ----------
+const FREE_TOOLS = [['cert', '🏅', 'شهادات شكر وتفوق', 'بأسماء طلابك وجاهزة للطباعة'], ['random', '🎯', 'اختيار طالب عشوائي', 'قرعة ممتعة في الحصة'], ['groups', '👥', 'تقسيم المجموعات', 'وزّع طلابك بضغطة'], ['timer', '⏱️', 'المؤقت الصفي', 'مؤقت كبير للنشاط والاختبار'], ['qr', '🔳', 'صانع الكيوآر', 'حوّل أي رابط لباركود'], ['charter', '📜', 'ميثاق الصف', 'جاهز للطباعة والتعليق']];
+const freeBox = () => `<div class="card frb"><h2 style="margin-top:0">🎁 أدوات مجانية للجميع</h2><p class="mut" style="margin-top:-4px">استخدمها الحين بدون اشتراك وبدون تسجيل</p><div class="frg">${FREE_TOOLS.map(t => `<a class="frt" data-free="${t[0]}"><span>${t[1]}</span><b>${t[2]}</b><small>${t[3]}</small></a>`).join('')}</div></div>`;
+const bindFree = () => document.querySelectorAll('[data-free]').forEach(a => a.onclick = () => go({ view: 'tool', tool: a.dataset.free }));
+function renderFree() {
+  if (!profile) profile = { name: '', school: '' };
+  $('hdr').classList.add('hidden');
+  renderTool();
+  const b = document.createElement('div'); b.className = 'card'; b.style.cssText = 'border:2px solid #f2c14e;background:#fffbeb;text-align:center';
+  b.innerHTML = `<b>🎁 أداة مجانية من منصة التميز التعليمية</b><p class="mut" style="margin:4px 0 8px">وفيه أكثر: تحضير جاهز يتعبّى في مدرستي، مصحّح آلي، اختبارات إلكترونية، وخطط علاجية تلقائية.</p><button class="btn" id="frTry" style="background:#f2c14e;border-color:#f2c14e;color:#1f2937;font-weight:800">جرّب المنصة كاملة شهر مجاناً ←</button> <button class="btn" id="frMore">🎁 الأدوات المجانية</button>`;
+  $('app').prepend(b);
+  const cr = $('app').querySelector('.crumb'); if (cr) cr.remove();
+  $('frTry').onclick = () => { go({ view: 'home' }); setTimeout(() => { const t = $('tryBox'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120); };
+  $('frMore').onclick = () => { go({ view: 'home' }); setTimeout(() => { const t = document.querySelector('.frb'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120); };
+}
 function renderLogin() {
   $('hdr').classList.add('hidden');
   const total = DATA.subjects.reduce((a, s) => a + s.grades.reduce((b, g) => b + g.terms.reduce((c, t) => c + t.units.reduce((d, u) => d + u.lessons.length, 0), 0), 0), 0);
@@ -41295,6 +41312,7 @@ function renderLogin() {
     <div class="fld" style="margin-bottom:0"><div class="h"><b>التهيئة</b></div>${fieldHtml(sample, 'intro', 'text')}</div>
   </div>
 
+  ${freeBox()}
   <h2 style="text-align:center;margin:22px 0 12px">باقات الاشتراك</h2>
   ${subscribeBox()}
 
@@ -41311,6 +41329,7 @@ function renderLogin() {
   </div></div>` + siteFooter();
   bindSubscribe();
   $('toLogin').onclick = () => $('loginBox').scrollIntoView({ behavior: 'smooth' });
+  bindFree();
   if ($('toTry')) $('toTry').onclick = () => { $('tryBox').scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => $('tName') && $('tName').focus(), 400); };
   if ($('tGo')) $('tGo').onclick = () => { const name = $('tName').value.trim(); if (!name) return $('tMsg').innerHTML = '<div class="msg e">اكتب اسمك.</div>'; if (!store.get('trial0', 0)) store.set('trial0', Date.now()); profile = { name, school: $('tSchool').value.trim(), code: 'TRIAL' }; store.set('profile', profile); toast('🎁 بدأت تجربتك المجانية — ' + TRIAL_LBL); go(EMB || GO ? nav : { view: 'home' }); };
   $('toSub').onclick = () => $('subBox').scrollIntoView({ behavior: 'smooth' });
