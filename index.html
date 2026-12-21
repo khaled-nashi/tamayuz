@@ -41076,6 +41076,8 @@ function hasAccess() { return !!profile && (validCode(profile.code) || (profile.
 function validCode(c) { const m = String(c).toUpperCase().replace(/\s/g, '').match(/^TMZ-?([A-Z2-9]{4})-?([A-Z2-9]{4})$/); return !!m && sig(m[1]) === m[2] && !RVK.includes(cnorm(c)); }
 const rvLoad = () => fetch('revoked.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : []).then(L => { if (!Array.isArray(L)) return RVK; RVK = L.map(cnorm); try { localStorage.setItem('tmz-rv', JSON.stringify(RVK)); } catch (e) {} return RVK; }).catch(() => RVK);
 rvLoad().then(() => { if (typeof profile !== 'undefined' && profile && profile.code && RVK.includes(cnorm(profile.code))) { try { localStorage.removeItem('tmz-profile'); } catch (e) {} location.hash = ''; location.reload(); } });
+// يفتح تدريب نافس للمشترك دون أن يكتب كوده مرة أخرى
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="https://khaled-nashi.github.io/nafs3/"]'); if (a) a.href = 'https://khaled-nashi.github.io/nafs3/' + (profile && validCode(profile.code) ? '#c-' + cnorm(profile.code) : ''); }, true);
 const ADMIN_HASH = 3826362033; // كلمة مرور المشرف
 
 // ================= STATE / ROUTER =================
@@ -41382,6 +41384,7 @@ function renderHome() {
       <a class="tile" data-go="guide"><span class="ic">📗</span><b>دليل المعلم</b><span>استراتيجيات وتقويم وتربية خاصة</span></a>
       <a class="tile" data-go="kg"><span class="ic">🧸</span><b>الروضة</b><span>وحدات وتحضير وأنشطة و English</span></a>
       <a class="tile" data-go="tools"><span class="ic">🧰</span><b>أدوات المعلم</b><span>المصحح الآلي وغيره</span></a>
+      <a class="tile" href="https://khaled-nashi.github.io/nafs3/" target="_blank" rel="noopener" style="text-decoration:none"><span class="ic">🎯</span><b>تدريب نافس</b><span>رياضيات ثالث لك ولطلابك</span></a>
       <a class="tile" href="#p=bag" style="text-decoration:none"><span class="ic">📚</span><b>حقيبة السجلات</b><span>٤٠ سجلاً للمعلم والإدارة</span></a>
       <a class="tile" href="#p=sub" style="text-decoration:none"><span class="ic">💳</span><b>الاشتراك والتفعيل</b><span>${DISC_ON ? 'خصم ٣٠٪ الآن' : 'الباقات والتجديد'}</span></a>
       <a class="tile" data-go="profile"><span class="ic">👤</span><b>حسابي</b><span>الاسم والمدرسة</span></a>
@@ -41970,6 +41973,7 @@ const LIVETOOLS = {
 const EXTTOOLS = [
   { id: 'x-tasheeh', n: 'المصحّح الآلي', ic: '📝', gv: 'grader' },
   { id: 'x-nafs', n: 'محلل اختبارات نافس', ic: '📊', url: 'https://khaled-nashi.github.io/nafs/' },
+  { id: 'x-nafs3', n: 'تدريب نافس: رياضيات ثالث', ic: '🎯', url: 'https://khaled-nashi.github.io/nafs3/' },
   { id: 'x-school', n: 'تحليل واقع المدرسة', ic: '🏫', url: 'https://khaled-nashi.github.io/school/' },
   { id: 'x-noor', n: 'نظام نور', ic: '🎓', url: 'https://noor.moe.gov.sa/' },
   { id: 'x-books', n: 'الكتب الدراسية (منصة عين)', ic: '📕', url: 'https://ien.edu.sa/' },
