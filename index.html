@@ -41076,8 +41076,6 @@ function hasAccess() { return !!profile && (validCode(profile.code) || (profile.
 function validCode(c) { const m = String(c).toUpperCase().replace(/\s/g, '').match(/^TMZ-?([A-Z2-9]{4})-?([A-Z2-9]{4})$/); return !!m && sig(m[1]) === m[2] && !RVK.includes(cnorm(c)); }
 const rvLoad = () => fetch('revoked.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : []).then(L => { if (!Array.isArray(L)) return RVK; RVK = L.map(cnorm); try { localStorage.setItem('tmz-rv', JSON.stringify(RVK)); } catch (e) {} return RVK; }).catch(() => RVK);
 rvLoad().then(() => { if (typeof profile !== 'undefined' && profile && profile.code && RVK.includes(cnorm(profile.code))) { try { localStorage.removeItem('tmz-profile'); } catch (e) {} location.hash = ''; location.reload(); } });
-// يفتح تدريب نافس للمشترك دون أن يكتب كوده مرة أخرى
-document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="https://khaled-nashi.github.io/nafs3/"]'); if (a) a.href = 'https://khaled-nashi.github.io/nafs3/' + (profile && validCode(profile.code) ? '#c-' + cnorm(profile.code) : ''); }, true);
 const ADMIN_HASH = 3826362033; // كلمة مرور المشرف
 
 // ================= STATE / ROUTER =================
@@ -41128,6 +41126,8 @@ const LOGO_SVG = '<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/
 // ---------- الاشتراك والصفحات العامة ----------
 const PAGES = {
   cred: ['🛡️ التوثيقات الرسمية', `<p class="mut">منصة التميز التعليمية تعمل بشكل نظامي وموثّق. هذه التوثيقات الرسمية الحالية:</p>
+  <div class="crd"><div class="cri">🏛️</div><div><b>شهادة توثيق التجارة الإلكترونية</b><small>صادرة من المركز السعودي للأعمال – وزارة التجارة</small>
+  <table class="crt"><tr><td>رقم التوثيق</td><td dir="ltr"><b>0000358384</b></td></tr><tr><td>الممنوحة لـ</td><td>منصة التميز التعليمية</td></tr><tr><td>تاريخ الإصدار</td><td>٢٢ ديسمبر ٢٠٢٦م</td></tr><tr><td>حالة التوثيق</td><td><span class="crok">✔ ساري</span></td></tr><tr><td>صالحة حتى</td><td>٩ ديسمبر ٢٠٢٧م</td></tr></table></div></div>
   <div class="crd"><div class="cri">🪪</div><div><b>وثيقة العمل الحر</b><small>صادرة من منصة العمل الحر – وزارة الموارد البشرية والتنمية الاجتماعية</small>
   <table class="crt"><tr><td>رقم الوثيقة</td><td dir="ltr"><b>FL-773005365</b></td></tr><tr><td>صاحب الوثيقة</td><td>خالد ناشي السعدي</td></tr><tr><td>التخصص</td><td>برمجة وتطوير المواقع الإلكترونية</td></tr><tr><td>حالة الوثيقة</td><td><span class="crok">✔ فعّالة</span></td></tr><tr><td>صالحة حتى</td><td>٩ ديسمبر ٢٠٢٧م</td></tr></table></div></div>
   <div class="crd"><div class="cri">🛍️</div><div><b>متجر رسمي على منصة سلة</b><small>البيع والدفع يتم عبر متجرنا الرسمي في سلة</small>
@@ -41384,7 +41384,6 @@ function renderHome() {
       <a class="tile" data-go="guide"><span class="ic">📗</span><b>دليل المعلم</b><span>استراتيجيات وتقويم وتربية خاصة</span></a>
       <a class="tile" data-go="kg"><span class="ic">🧸</span><b>الروضة</b><span>وحدات وتحضير وأنشطة و English</span></a>
       <a class="tile" data-go="tools"><span class="ic">🧰</span><b>أدوات المعلم</b><span>المصحح الآلي وغيره</span></a>
-      <a class="tile" href="https://khaled-nashi.github.io/nafs3/" target="_blank" rel="noopener" style="text-decoration:none"><span class="ic">🎯</span><b>تدريب نافس</b><span>ثالث وسادس لك ولطلابك</span></a>
       <a class="tile" href="#p=bag" style="text-decoration:none"><span class="ic">📚</span><b>حقيبة السجلات</b><span>٤٠ سجلاً للمعلم والإدارة</span></a>
       <a class="tile" href="#p=sub" style="text-decoration:none"><span class="ic">💳</span><b>الاشتراك والتفعيل</b><span>${DISC_ON ? 'خصم ٣٠٪ الآن' : 'الباقات والتجديد'}</span></a>
       <a class="tile" data-go="profile"><span class="ic">👤</span><b>حسابي</b><span>الاسم والمدرسة</span></a>
@@ -41973,7 +41972,6 @@ const LIVETOOLS = {
 const EXTTOOLS = [
   { id: 'x-tasheeh', n: 'المصحّح الآلي', ic: '📝', gv: 'grader' },
   { id: 'x-nafs', n: 'محلل اختبارات نافس', ic: '📊', url: 'https://khaled-nashi.github.io/nafs/' },
-  { id: 'x-nafs3', n: 'تدريب نافس: ثالث وسادس', ic: '🎯', url: 'https://khaled-nashi.github.io/nafs3/' },
   { id: 'x-school', n: 'تحليل واقع المدرسة', ic: '🏫', url: 'https://khaled-nashi.github.io/school/' },
   { id: 'x-noor', n: 'نظام نور', ic: '🎓', url: 'https://noor.moe.gov.sa/' },
   { id: 'x-books', n: 'الكتب الدراسية (منصة عين)', ic: '📕', url: 'https://ien.edu.sa/' },
