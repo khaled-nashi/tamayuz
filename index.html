@@ -43822,6 +43822,7 @@ function renderAdminPanel() {
     <div class="row"><input type="text" id="rvIn" placeholder="TMX-XXXX-XXX-XXXX" style="direction:ltr"><button class="btn" id="rvAdd" style="flex:0 0 auto;background:#b91c1c;color:#fff;border-color:#b91c1c">إيقاف</button></div>
     <div id="rvList" style="margin-top:8px"></div><button class="btn p" id="rvDl" style="margin-top:8px">⬇ تحميل ملف revoked.json</button>
     <h2 style="margin-top:18px">🔎 فحص كود</h2><div class="row"><input type="text" id="aChk" placeholder="الكود" style="direction:ltr"><button class="btn" id="aChkB" style="flex:0 0 auto">فحص</button></div><div id="aChkM"></div>
+    <h2 style="margin-top:18px">🔐 تغيير كلمة المرور</h2><p class="mut" style="font-size:13px">اكتب كلمة المرور الجديدة مرتين، وأرسل «رمز التغيير» اللي يطلع لـ Claude. لا ترسل كلمة المرور نفسها.</p><input type="password" id="pw1" placeholder="كلمة المرور الجديدة (٨ خانات أو أكثر)" style="margin-bottom:6px;direction:ltr"><input type="password" id="pw2" placeholder="أعد كتابتها" style="margin-bottom:6px;direction:ltr"><button class="btn" id="pwGo">إنشاء رمز التغيير</button><div id="pwM"></div>
     <div class="row" style="margin-top:14px"><a class="btn" href="#">خروج</a></div></div>`;
   const setExp = ms => { expMs = ms; $('xD').value = iso(ms); $('xH').innerHTML = `⏳ ينتهي: <b>${hij(ms)}</b> (${D(Math.round((ms - today0()) / 864e5))} يوم)`; };
   setExp(expMs);
@@ -43866,6 +43867,7 @@ function renderAdminPanel() {
   $('rvAdd').onclick = () => { const c = cnorm($('rvIn').value); if (!/^TMZ[A-Z2-9]{8}$/.test(c) && !/^TMX[A-Z2-9]{11}$/.test(c)) return toast('اكتب الكود كاملاً'); if (!RL.includes(c)) RL.push(c); REG.forEach(r => { if (cnorm(r.c) === c) r.st = 'rv'; }); saveReg(); $('rvIn').value = ''; drawRv(); draw(); toast('✓ أُضيف — حمّل الملف وارفعه'); };
   $('rvDl').onclick = () => download('revoked.json', JSON.stringify(RL.map(fmt), null, 1), 'application/json');
   drawRv(); draw();
+  $('pwGo').onclick = () => { const a = $('pw1').value, c = $('pw2').value; if (a.length < 8) { $('pwM').innerHTML = '<div class="msg e">لازم ٨ خانات أو أكثر</div>'; return; } if (a !== c) { $('pwM').innerHTML = '<div class="msg e">الكلمتين مو متطابقتين</div>'; return; } const h = 'PW-' + fnv(a); $('pwM').innerHTML = '<div class="msg s">رمز التغيير: <b dir="ltr">' + h + '</b> — نسخته لك، أرسله لـ Claude</div>'; copy(h); $('pw1').value = $('pw2').value = ''; };
   $('aChkB').onclick = () => { const v = $('aChk').value, x = codeExp(v); $('aChkM').innerHTML = RVK.includes(cnorm(v)) || RL.includes(cnorm(v)) ? '<div class="msg e">⛔ كود موقوف</div>' : x ? (Date.now() <= x ? `<div class="msg s">✓ كود صحيح • ينتهي ${hij(x)}</div>` : `<div class="msg e">⏳ كود منتهي بتاريخ ${hij(x)}</div>`) : validCode(v) ? '<div class="msg s">✓ كود صحيح (دائم – قديم)</div>' : '<div class="msg e">كود غير صحيح</div>'; };
 }
 
