@@ -41082,7 +41082,7 @@ const hij = ms => { try { return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-uma
 function validCode(c) { const u = String(c || '').toUpperCase().replace(/\s/g, ''); if (RVK.includes(cnorm(u))) return false; const m = u.match(/^TMZ-?([A-Z2-9]{4})-?([A-Z2-9]{4})$/); if (m) return sig(m[1]) === m[2]; const x = codeExp(u); return !!x && Date.now() <= x; }
 const rvLoad = () => fetch('revoked.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : []).then(L => { if (!Array.isArray(L)) return RVK; RVK = L.map(cnorm); try { localStorage.setItem('tmz-rv', JSON.stringify(RVK)); } catch (e) {} return RVK; }).catch(() => RVK);
 rvLoad().then(() => { if (typeof profile !== 'undefined' && profile && profile.code && RVK.includes(cnorm(profile.code))) { try { localStorage.removeItem('tmz-profile'); } catch (e) {} location.hash = ''; location.reload(); } });
-const ADMIN_HASH = 3826362033; // كلمة مرور المشرف
+const ADMIN_HASH = 439768; // كلمة مرور المشرف
 
 // ================= STATE / ROUTER =================
 let profile = store.get('profile', null);
