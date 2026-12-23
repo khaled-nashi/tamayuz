@@ -43793,10 +43793,10 @@ function renderAdminPanel() {
   const D = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   const today0 = () => { const t = new Date(Date.now() + 3 * 36e5); return Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()); };
   const iso = ms => new Date(ms).toISOString().slice(0, 10);
-  let REG = store.get('reg', []);
-  let RL = (store.get('rv-admin', null) || RVK).slice();
+  let REG = store.get('codes-reg', []); if (!Array.isArray(REG)) REG = [];
+  let RL = (store.get('rv-admin', null) || RVK).filter(x => typeof x === 'string');
   const fmt = c => c.length === 11 ? c.slice(0, 3) + '-' + c.slice(3, 7) + '-' + c.slice(7) : c.length === 14 ? c.slice(0, 3) + '-' + c.slice(3, 7) + '-' + c.slice(7, 10) + '-' + c.slice(10) : c;
-  const saveReg = () => store.set('reg', REG);
+  const saveReg = () => store.set('codes-reg', REG);
   const saveRv = () => store.set('rv-admin', RL);
   const isExp = r => r.exp && Date.now() > r.exp;
   const stOf = r => r.st === 'rv' ? 'rv' : isExp(r) ? 'ex' : r.st;
