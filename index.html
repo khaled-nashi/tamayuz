@@ -43827,6 +43827,7 @@ function renderAdminPanel() {
   $('xD').onchange = () => { const v = $('xD').value; if (!v) return; const [y, m, d] = v.split('-').map(Number); setExp(Date.UTC(y, m - 1, d)); };
   $('xQ').querySelectorAll('[data-dd]').forEach(b => b.onclick = () => setExp(today0() + +b.dataset.dd * 864e5));
   $('xGen').onclick = () => { if (expMs <= today0()) return toast('اختر تاريخ بعد اليوم'); const n = Math.max(1, Math.min(100, +$('xN').value || 5)); for (let i = 0; i < n; i++) { const c = makeCodeX(expMs); REG.unshift({ c, exp: codeExp(c), st: 'av', n: '', p: '', sc: '', d: 0, at: Date.now() }); } saveReg(); F = 'av'; draw(); toast('✓ أُضيف ' + D(n) + ' كود للسجل'); };
+  let ED = -1;
   const draw = () => {
     const cnt = { av: 0, sent: 0, ex: 0, rv: 0 }; REG.forEach(r => cnt[stOf(r)]++);
     $('rgSum').innerHTML = Object.keys(cnt).map(k => `<span style="background:${ST[k][1]};color:${ST[k][2]};border-radius:20px;padding:4px 12px;font-weight:700;font-size:14px">${ST[k][0]}: ${D(cnt[k])}</span>`).join('');
@@ -43838,9 +43839,13 @@ function renderAdminPanel() {
       <div class="mut" style="font-size:13px;margin:4px 0">⏳ ينتهي: ${hij(r.exp)}${r.d ? ' • 📤 أُرسل: ' + hij(r.d) : ''}</div>
       ${s === 'av' ? `<input data-k="n" data-i="${i}" placeholder="اسم المعلم" value="${esc(r.n)}" style="margin-bottom:6px"><input data-k="p" data-i="${i}" placeholder="الجوال 05xxxxxxxx" inputmode="tel" dir="ltr" value="${esc(r.p)}" style="margin-bottom:6px"><input data-k="sc" data-i="${i}" placeholder="المدرسة (اختياري)" value="${esc(r.sc)}" style="margin-bottom:6px">
         <div class="row"><button class="btn p" data-wa="${i}">📤 إرسال بالواتساب</button><button class="btn sm" data-cp="${i}">📋 نسخ الرسالة</button></div>`
+      : ED === i ? `<input data-k="n" data-i="${i}" placeholder="اسم المعلم" value="${esc(r.n)}" style="margin-bottom:6px"><input data-k="p" data-i="${i}" placeholder="الجوال 05xxxxxxxx" inputmode="tel" dir="ltr" value="${esc(r.p)}" style="margin-bottom:6px"><input data-k="sc" data-i="${i}" placeholder="المدرسة (اختياري)" value="${esc(r.sc)}" style="margin-bottom:6px">
+        <div class="row"><button class="btn p" data-ok="${i}">✔ حفظ</button></div>`
       : `<div style="font-size:14px">👤 ${esc(r.n || '—')} ${r.p ? '• <span dir="ltr">' + esc(r.p) + '</span>' : ''} ${r.sc ? '• ' + esc(r.sc) : ''}</div>
-        <div class="row" style="margin-top:6px">${s === 'rv' ? `<button class="btn sm" data-un="${i}">↩︎ إعادة تفعيل</button>` : `${s === 'sent' ? `<button class="btn sm" data-wa="${i}">📤 إعادة الإرسال</button>` : ''}<button class="btn sm" data-rv="${i}" style="color:#b91c1c">⛔ إيقاف</button>`}</div>`}</div>`; }).join('') : '<p class="mut">لا توجد أكواد هنا. ولّد أكواد من فوق 👆</p>';
+        <div class="row" style="margin-top:6px"><button class="btn sm" data-ed="${i}">✏️ تعديل</button>${s === 'rv' ? `<button class="btn sm" data-un="${i}">↩︎ إعادة تفعيل</button>` : `${s === 'sent' ? `<button class="btn sm" data-wa="${i}">📤 إعادة الإرسال</button>` : ''}<button class="btn sm" data-rv="${i}" style="color:#b91c1c">⛔ إيقاف</button>`}</div>`}</div>`; }).join('') : '<p class="mut">لا توجد أكواد هنا. ولّد أكواد من فوق 👆</p>';
     const B = $('rgList');
+    B.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { ED = +b.dataset.ed; draw(); });
+    B.querySelectorAll('[data-ok]').forEach(b => b.onclick = () => { ED = -1; draw(); toast('✓ تم الحفظ'); });
     B.querySelectorAll('[data-k]').forEach(e => e.oninput = () => { REG[+e.dataset.i][e.dataset.k] = e.value.trim(); saveReg(); });
     B.querySelectorAll('[data-wa]').forEach(b => b.onclick = () => { const r = REG[+b.dataset.wa]; if (!r.n) return toast('اكتب اسم المعلم'); const ph = phoneIntl(r.p); if (ph.length < 11) return toast('اكتب جوال المعلم صحيح'); r.st = 'sent'; r.d = r.d || Date.now(); saveReg(); window.open('https://wa.me/' + ph + '?text=' + encodeURIComponent(msgOf(r)), '_blank'); draw(); });
     B.querySelectorAll('[data-cp]').forEach(b => b.onclick = () => { const r = REG[+b.dataset.cp]; if (!r.n) return toast('اكتب اسم المعلم'); r.st = 'sent'; r.d = r.d || Date.now(); saveReg(); copy(msgOf(r)); draw(); });
