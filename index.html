@@ -41097,7 +41097,7 @@ function go(v) { nav = v; render(); window.scrollTo(0, 0); }
 $('homeBtn').onclick = () => go({ view: 'home' });
 
 function render() {
-  if (!window.__adm0) { window.__adm0 = 1; if (/[?&]admin\b/.test(location.search) && location.hash !== '#admin') location.hash = '#admin'; }
+  if (!window.__adm0) { window.__adm0 = 1; if (/[?&]admin\b/.test(location.search)) { document.querySelectorAll('link[rel="manifest"],meta[name="apple-mobile-web-app-capable"]').forEach(x => x.remove()); document.title = 'إدارة الأكواد'; if (location.hash !== '#admin') location.hash = '#admin'; } }
   if (location.hash === '#admin') return renderAdmin();
   if (/^#p=/.test(location.hash)) return renderPage(location.hash.slice(3));
   if (!hasAccess() && nav.view === 'tool' && FREE_TOOLS.some(x => x[0] === nav.tool)) return renderFree();
