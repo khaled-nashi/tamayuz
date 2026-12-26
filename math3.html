@@ -93,16 +93,28 @@ const near=(ans,extra=[])=>{const c=new Set();extra.forEach(x=>{if(x!==ans&&x>=0
  const cand=shuf([ans+1,ans-1,ans+10,ans-10,ans+2,ans-2,ans+100,ans-100,ans+5,ans-5]);for(const x of cand){if(c.size>=3)break;if(x>=0&&x!==ans)c.add(x)}
  return [...c].slice(0,3)};
 const mk=(q,ans,wrong,hint,sol,fmt=A)=>{const opts=shuf([ans,...wrong]);return{q,opts:opts.map(fmt),ans:opts.indexOf(ans),hint,sol}};
+const AW=(()=>{const U=['','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة'],T=['','عشرة','عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'],H=['','مئة','مئتان','ثلاثمئة','أربعمئة','خمسمئة','ستمئة','سبعمئة','ثمانمئة','تسعمئة'];
+const u99=n=>{if(n<10)return U[n];if(n===10)return 'عشرة';if(n===11)return 'أحد عشر';if(n===12)return 'اثنا عشر';if(n<20)return U[n-10]+' عشر';const t=Math.floor(n/10),o=n%10;return o?U[o]+' و'+T[t]:T[t]};
+const u999=n=>{const h=Math.floor(n/100),r=n%100;return [h?H[h]:'',r?u99(r):''].filter(Boolean).join(' و')};
+return n=>{if(n===0)return 'صفر';const th=Math.floor(n/1000),r=n%1000;let a='';
+ if(th===1)a='ألف';else if(th===2)a='ألفان';else if(th>=3&&th<=10)a=u99(th)+' آلاف';else if(th>10)a=u999(th)+' ألفاً';
+ return [a,r?u999(r):''].filter(Boolean).join(' و')}})();
+
+
+const uq=a=>a.filter((x,i)=>a.indexOf(x)===i);
 const placeName=['الآحاد','العشرات','المئات','الألوف','عشرات الألوف'];
 const rnd10=n=>Math.round(n/10)*10,rnd100=n=>Math.round(n/100)*100,rnd1000=n=>Math.round(n/1000)*1000;
 const em=['🍎','⭐','🚗','🎈','⚽','🍪','📘','🌸','🐟','✏️'];
 
 // ===== الفصل الأول: القيمة المنزلية =====
 const C1=[
+()=>{const th=R(1,9),h=R(0,9),t=R(1,9),o=R(0,9),n=th*1000+h*100+t*10+o;return mk(`اكتب العدد بالصيغة القياسية:<span class="big" style="font-size:24px">${AW(n)}</span>`,n,uq([th*1000+h*100+o*10+t,th*100+h*10+t,th*1000+t*100+h*10+o,n+1000]).filter(x=>x!==n&&x>0).slice(0,3),'اكتب رقم الألوف ثم المئات ثم العشرات ثم الآحاد، وضع صفراً للمنزلة الفارغة.',`${AW(n)} = ${A(n)}`)},
+()=>{let n,ds;do{n=R(1000,9999);ds=String(n)}while(new Set(ds).size<4||ds.includes('0'));const sw=(i,j)=>{const a=ds.split('');[a[i],a[j]]=[a[j],a[i]];return +a.join('')};const ok=AW(n),o=shuf(uq([ok,AW(sw(2,3)),AW(sw(0,1)),AW(sw(1,2))]));return{q:`الصيغة اللفظية للعدد:<span class="big">${A(n)}</span>`,opts:o,ans:o.indexOf(ok),hint:'اقرأ العدد من اليسار: الألوف، ثم المئات، ثم الآحاد والعشرات.',sol:`${A(n)} = ${ok}`,one:1}},
+()=>{const n=pick(NAMES),d=pick([2,5,10]),a=R(1,5)*d,ans=a+3*d;return mk(`يقرأ ${n} ${A(a)} صفحات يوم السبت، و${A(a+d)} يوم الأحد، و${A(a+2*d)} يوم الإثنين. إذا استمر على هذا النمط، كم صفحة يقرأ يوم الثلاثاء؟`,ans,near(ans,[ans+d,a+2*d,ans-1]),'أفهم، أخطط، أحل، أتحقق: كم يزيد كل يوم؟',`يزيد ${A(d)} كل يوم ← ${A(a+2*d)} + ${A(d)} = ${A(ans)}`)},
 ()=>{const d=pick([2,3,5,10,100]),dec=Math.random()<.35,a=dec?R(6,15)*d:R(1,20)*d;const s=[0,1,2,3].map(i=>dec?a-i*d:a+i*d);const ans=dec?a-4*d:a+4*d;
  return mk(`أكمل النمط:<span class="big">${s.map(A).join(' ، ')} ، ؟</span>`,ans,near(ans,[ans+d,ans-d,dec?ans-2*d:ans+2*d].filter(x=>x!==ans)),
  `انظر كم ${dec?'ننقص':'نزيد'} في كل مرة من عدد إلى الذي يليه.`,`القاعدة: ${dec?'اطرح':'أضف'} ${A(d)} ← ${A(s[3])} ${dec?'−':'+'} ${A(d)} = ${A(ans)}`)},
-()=>{const n=R(1000,99999),s=String(n),k=R(0,s.length-1),dig=+s[s.length-1-k];if(dig===0||s.split(String(dig)).length>2)return C1[1]();const ans=dig*10**k;
+()=>{let n,s,k,dig;do{n=R(1000,99999);s=String(n);k=R(0,s.length-1);dig=+s[s.length-1-k]}while(dig===0||s.split(String(dig)).length>2);const ans=dig*10**k;
  return mk(`ما قيمة الرقم <b style="color:#d64545">${A(dig)}</b> في العدد:<span class="big">${A(n)}</span>`,ans,[10**(k+1)*dig,k>0?10**(k-1)*dig:dig*1000,dig===ans?dig*10:dig].filter((x,i,a)=>x!==ans&&a.indexOf(x)===i).concat(near(ans)).filter((x,i,a)=>a.indexOf(x)===i).slice(0,3),
  'حدّد منزلة الرقم: آحاد، عشرات، مئات، ألوف...','الرقم '+A(dig)+' في منزلة '+placeName[k]+'، فقيمته '+A(ans))},
 ()=>{const th=R(1,9),h=R(0,9),t=R(0,9),o=R(1,9),ans=th*1000+h*100+t*10+o;const parts=[th*1000,h*100,t*10,o].filter(x=>x>0);
@@ -119,6 +131,7 @@ const C1=[
 
 // ===== الفصل الثاني: الجمع =====
 const C2=[
+()=>{const S=[['يريد فهد أن يعرف تقريباً كم ريالاً يحتاج لشراء ٣ كتب.','تقدير'],['يريد البائع أن يحسب المبلغ الذي سيدفعه سعد بالضبط.','جواب دقيق'],['يريد خالد أن يعرف هل تكفيه ١٠٠ ريال لشراء لعبتين.','تقدير'],['يريد المعلم أن يكتب عدد طلاب المدرسة في السجل.','جواب دقيق'],['يريد ناصر أن يعرف تقريباً كم صفحة قرأ هذا الأسبوع.','تقدير'],['يريد أمين المكتبة أن يعرف عدد الكتب بالضبط.','جواب دقيق'],['يريد عمر أن يعرف تقريباً كم دقيقة يحتاج للوصول إلى المدرسة.','تقدير'],['يريد المحاسب أن يرد الباقي لماجد بعد الشراء.','جواب دقيق']];const x=pick(S),o=['جواب دقيق','تقدير'];return{q:'هل تحتاج المسألة إلى جواب دقيق أم يكفي التقدير؟<br><span style="font-weight:500">'+x[0]+'</span>',opts:o,ans:o.indexOf(x[1]),hint:'كلمة «تقريباً» أو «هل يكفي» تعني أن التقدير يكفي.',sol:'الجواب: '+x[1]}},
 ()=>{const a=R(12,95),b=R(12,95),t=pick([0,1]);if(t){const ans=a;return mk(`أكمل:<span class="big">${A(a)} + ${A(b)} = ${A(b)} + ؟</span>`,ans,near(ans,[b,a+b]),'خاصية الإبدال: تغيير ترتيب الأعداد لا يغيّر الناتج.',`${A(a)} + ${A(b)} = ${A(b)} + ${A(a)}`)}
  const ans=a;return mk(`<span class="big">${A(a)} + ٠ = ؟</span>`,ans,[0,a+1,a*10],'خاصية العنصر المحايد: أي عدد + صفر = العدد نفسه.',`${A(a)} + ٠ = ${A(a)}`)},
 ()=>{let a=R(11,89),b=R(11,89);if(a%10===5)a++;if(b%10===5)b++;const ans=rnd10(a)+rnd10(b);
@@ -134,6 +147,7 @@ const C2=[
 
 // ===== الفصل الثالث: الطرح =====
 const C3=[
+()=>{const n=pick(NAMES),a=R(320,890),b=R(110,a-150),d=a-b,ok=Math.random()<.5;const cl=ok?d+pick([-2,0,3]):pick([d+300,Math.abs(d-250)+20,a+b]);const good=Math.abs(cl-d)<=10,o=['معقولة','غير معقولة'];return{q:`مع ${n} ${A(a)} ريالاً، اشترى دراجة بـ ${A(b)} ريالاً، وقال: بقي معي ${A(cl)} ريالاً. هل إجابته معقولة؟`,opts:o,ans:good?0:1,hint:'قدّر: قرّب العددين ثم اطرح، وقارن بإجابته.',sol:`${A(a)} − ${A(b)} = ${A(d)}، فإجابته ${good?'معقولة':'غير معقولة'}`}},
 ()=>{const a=R(41,98),b=R(12,a-10);const ans=a-b;const wrong=Math.abs(Math.floor(a/10)-Math.floor(b/10))*10+Math.abs(a%10-b%10);
  return mk(`<span class="big">${A(a)} − ${A(b)} = ؟</span>`,ans,near(ans,[wrong!==ans?wrong:ans+10,ans-10]),'إذا كان رقم آحاد العدد الأول أصغر، أعد التجميع: خذ عشرة من العشرات.',`${A(a)} − ${A(b)} = ${A(ans)}`)},
 ()=>{let a=R(51,98),b=R(11,a-20);if(a%10===5)a++;if(b%10===5)b++;const ans=rnd10(a)-rnd10(b);
@@ -151,6 +165,8 @@ const C3=[
 // ===== الفصل الرابع: الضرب (١) =====
 const grid=(r,c,e)=>`<span class="grid" style="grid-template-columns:repeat(${c},auto)">${(e).repeat(r*c).match(/(\p{Extended_Pictographic}\uFE0F?)/gu).map(x=>`<span>${x}</span>`).join('')}</span>`;
 const C4=[
+()=>{const n=pick(NAMES),g=R(3,9),k=pick([4,5,6]),p=R(3,9),o=shuf(['سعر العلبة','عدد العلب','عدد الأقلام في كل علبة']);return{q:`اشترى ${n} ${A(g)} علب، في كل علبة ${A(k)} أقلام، وسعر العلبة ${A(p)} ريالات. ما المعلومة <b>الزائدة</b> لمعرفة عدد الأقلام؟`,opts:o,ans:o.indexOf('سعر العلبة'),hint:'نحتاج فقط عدد العلب وعدد الأقلام في كل علبة.',sol:`سعر العلبة زائد. عدد الأقلام = ${A(g)} × ${A(k)} = ${A(g*k)}`}},
+()=>{const n=pick(NAMES),k=pick([4,5,6,8]),o=shuf(['عدد الرفوف','عدد الكتب في كل رف','سعر الكتاب']);return{q:`في مكتبة ${n} رفوف، في كل رف ${A(k)} كتب. ما المعلومة <b>الناقصة</b> لمعرفة عدد الكتب كلها؟`,opts:o,ans:o.indexOf('عدد الرفوف'),hint:'لنضرب نحتاج عددين: عدد المجموعات وعدد ما في كل مجموعة.',sol:'ينقصنا عدد الرفوف'}},
 ()=>{const r=R(2,4),c=R(2,6),e=pick(em);const ans=r*c;const opts=shuf([`${A(r)} × ${A(c)} = ${A(ans)}`,`${A(r)} + ${A(c)} = ${A(r+c)}`,`${A(r)} × ${A(c+1)} = ${A(r*(c+1))}`,`${A(r+1)} × ${A(c)} = ${A((r+1)*c)}`]);
  return{q:`أي جملة ضرب تمثّل الشبكة؟<br>${grid(r,c,e)}`,opts,ans:opts.indexOf(`${A(r)} × ${A(c)} = ${A(ans)}`),hint:'عدد الصفوف × عدد الأعمدة.',sol:`${A(r)} صفوف، في كل صف ${A(c)} ← ${A(r)} × ${A(c)} = ${A(ans)}`,one:1}},
 ()=>{const a=pick([2,4,5,10]),b=R(1,10);const ans=a*b;return mk(`<span class="big">${A(a)} × ${A(b)} = ؟</span>`,ans,near(ans,[a+b,a*(b+1),a*(b-1)].filter(x=>x>0)),a===2?'الضرب في ٢ هو مضاعفة العدد.':a===4?'الضرب في ٤: ضاعف العدد مرتين.':a===5?'نواتج الضرب في ٥ تنتهي بـ ٠ أو ٥.':'الضرب في ١٠: ضع صفراً على يمين العدد.',`${A(a)} × ${A(b)} = ${A(ans)}`)},
