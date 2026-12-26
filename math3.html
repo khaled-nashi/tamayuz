@@ -102,7 +102,7 @@ const C1=[
 ()=>{const d=pick([2,3,5,10,100]),dec=Math.random()<.35,a=dec?R(6,15)*d:R(1,20)*d;const s=[0,1,2,3].map(i=>dec?a-i*d:a+i*d);const ans=dec?a-4*d:a+4*d;
  return mk(`أكمل النمط:<span class="big">${s.map(A).join(' ، ')} ، ؟</span>`,ans,near(ans,[ans+d,ans-d,dec?ans-2*d:ans+2*d].filter(x=>x!==ans)),
  `انظر كم ${dec?'ننقص':'نزيد'} في كل مرة من عدد إلى الذي يليه.`,`القاعدة: ${dec?'اطرح':'أضف'} ${A(d)} ← ${A(s[3])} ${dec?'−':'+'} ${A(d)} = ${A(ans)}`)},
-()=>{const n=R(1000,99999),s=String(n),k=R(0,s.length-1),dig=+s[s.length-1-k];if(dig===0)return C1[1]();const ans=dig*10**k;
+()=>{const n=R(1000,99999),s=String(n),k=R(0,s.length-1),dig=+s[s.length-1-k];if(dig===0||s.split(String(dig)).length>2)return C1[1]();const ans=dig*10**k;
  return mk(`ما قيمة الرقم <b style="color:#d64545">${A(dig)}</b> في العدد:<span class="big">${A(n)}</span>`,ans,[10**(k+1)*dig,k>0?10**(k-1)*dig:dig*1000,dig===ans?dig*10:dig].filter((x,i,a)=>x!==ans&&a.indexOf(x)===i).concat(near(ans)).filter((x,i,a)=>a.indexOf(x)===i).slice(0,3),
  'حدّد منزلة الرقم: آحاد، عشرات، مئات، ألوف...','الرقم '+A(dig)+' في منزلة '+placeName[k]+'، فقيمته '+A(ans))},
 ()=>{const th=R(1,9),h=R(0,9),t=R(0,9),o=R(1,9),ans=th*1000+h*100+t*10+o;const parts=[th*1000,h*100,t*10,o].filter(x=>x>0);
