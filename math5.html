@@ -73,6 +73,7 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 .cf{position:fixed;top:-30px;font-size:26px;pointer-events:none;animation:cf 2.4s ease-in forwards;z-index:9}@keyframes cf{to{transform:translateY(110vh) rotate(540deg)}}
 .toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:var(--navy);color:#fff;border-radius:14px;padding:10px 18px;opacity:0;transition:.3s;pointer-events:none}.toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.em{font-size:1.2em;line-height:1.6;letter-spacing:1px}.big .em{font-size:.55em}.bt{display:inline-flex;gap:7px;align-items:flex-end;direction:ltr;vertical-align:middle}.bt .r{display:block;width:13px;height:110px;background:repeating-linear-gradient(#90caf9 0 10px,#1565c0 10px 11px);border:1px solid #1565c0}.bt .os{display:flex;flex-direction:column-reverse;flex-wrap:wrap;height:65px;gap:3px;margin-right:10px}.bt .o{display:block;width:12px;height:12px;background:#ffcc80;border:1px solid #e65100}.tl{vertical-align:middle}.gr{margin:6px auto;border-collapse:collapse;font-size:1.05em}.big .gr{font-size:.8em}.gr td{padding:2px 4px;white-space:nowrap}.bar{display:inline-flex;direction:rtl;border-right:2px solid #333}.bar i{display:block;width:12px;height:16px;border:1px solid #bbb;background:#f6f6f6}.bar i.f{background:#81c784}.ax{display:inline-flex;direction:rtl;font-size:.7em;margin-right:-12px}.ax b{width:24px;text-align:center;font-weight:normal}
 .frc{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 3px;font-size:.92em}.frc i{font-style:normal;padding:0 3px}.frc i:first-child{border-bottom:2.5px solid currentColor}
 sup{font-size:.6em}
 </style>
@@ -231,7 +232,13 @@ return {grade:'الصف الخامس الابتدائي',key:'g5',chapters:[
 
 })();
 
-const tok=s=>String(s).replace(/⟦([^/⟧]+)\/([^⟧]+)⟧/g,'<span class="frc"><i>$1</i><i>$2</i></span>').replace(/⟪([^^⟫]+)\^([^⟫]+)⟫/g,'$1<sup>$2</sup>');
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const EM=(e,n)=>{let h='';for(let i=0;i<n;i++){h+=e;if(i%10===9&&i<n-1)h+='<br>';else if(i%5===4)h+='&nbsp;&nbsp;'}return '<span class="em">'+h+'</span>'};
+const BT=(t,o)=>'<span class="bt">'+'<i class="r"></i>'.repeat(t)+'<span class="os">'+'<i class="o"></i>'.repeat(o)+'</span></span>';
+const TL=n=>{let x=4,h='';for(let g=0;g<Math.floor(n/5);g++){for(let k=0;k<4;k++)h+=`<line x1="${x+k*9}" y1="2" x2="${x+k*9}" y2="38"/>`;h+=`<line x1="${x-4}" y1="32" x2="${x+31}" y2="8" stroke="#c62828"/>`;x+=46}for(let k=0;k<n%5;k++)h+=`<line x1="${x+k*9}" y1="2" x2="${x+k*9}" y2="38"/>`;return `<svg class="tl" width="${x+(n%5)*9+4}" height="40" stroke="#1f2a30" stroke-width="3">${h}</svg>`};
+const GR=sp=>'<table class="gr">'+sp.split('|').map(r=>{const [l,v]=r.split('=');return `<tr><td>${l}:</td><td><span class="bar">${'<i class="f"></i>'.repeat(+v)}${'<i></i>'.repeat(12-v)}</span></td></tr>`}).join('')+'<tr><td></td><td><span class="ax">'+[0,2,4,6,8,10,12].map(k=>'<b>'+AR(k)+'</b>').join('')+'</span></td></tr></table>';
+const PG=sp=>'<table class="gr">'+sp.split('|').map(r=>{const [l,e,v]=r.split('=');return `<tr><td>${l}:</td><td style="text-align:right">${e.repeat(+v)}</td></tr>`}).join('')+'</table>';
+const tok=s=>String(s).replace(/⟨E:([^:⟩]+):(\d+)⟩/g,(m,e,n)=>EM(e,+n)).replace(/⟨B:(\d+):(\d+)⟩/g,(m,t,o)=>BT(+t,+o)).replace(/⟨T:(\d+)⟩/g,(m,n)=>TL(+n)).replace(/⟨G:([^⟩]+)⟩/g,(m,x)=>GR(x)).replace(/⟨P:([^⟩]+)⟩/g,(m,x)=>PG(x)).replace(/⟦([^/⟧]+)\/([^⟧]+)⟧/g,'<span class="frc"><i>$1</i><i>$2</i></span>').replace(/⟪([^^⟫]+)\^([^⟫]+)⟫/g,'$1<sup>$2</sup>');
 const fq=s=>{const p=String(s).split('\n');return tok(p[0])+(p.length>1?'<span class="big">'+p.slice(1).map(tok).join('<br>')+'</span>':'')};
 const WR=g=>()=>{const x=g();const o=shuf(x.opts.map((t,i)=>[t,i]));return{q:fq(x.q),opts:o.map(z=>tok(z[0])),ans:o.findIndex(z=>z[1]===0),hint:tok(x.hint),sol:tok(x.sol),one:x.opts.some(t=>String(t).length>18)?1:0}};
 const CH=BANK.chapters.map(c=>c[1].map(WR));const [C1,C2,C3,C4,C5,C6]=CH;
@@ -247,7 +254,7 @@ function home(){
  const tot=ST.reduce((s,x)=>s+(best[x.k]||0),0);
  $('app').innerHTML=`<div class="hdr"><div class="rk">🚀</div><h1>رحلة الكواكب</h1><p>مراجعة الرياضيات • الصف الخامس الابتدائي</p><p>الفصل الدراسي الأول ١٤٤٨هـ</p><a class="brand" href="https://tamayuz-edu.com/" target="_blank" rel="noopener">⭐ منصة التميز التعليمية</a></div>
  <div class="card"><div class="name"><span style="font-size:26px">👦</span><input id="nm" placeholder="اكتب اسمك يا بطل" maxlength="40" value="${name.replace(/"/g,'&quot;')}"></div></div>
- <div class="pl">${ST.map((x,i)=>`<button class="pc ${x.c}" data-i="${i}"><span class="pi">${x.i}</span><b>${i<5?'كوكب '+x.t:x.t}</b><small>${x.d}</small><span class="ss">${starTxt(best[x.k]||0)}</span></button>`).join('')}</div>
+ <div class="pl">${ST.map((x,i)=>`<button class="pc ${x.c}" data-i="${i}"><span class="pi">${x.i}</span><b>${x.k!=='mx'?'كوكب '+x.t:x.t}</b><small>${x.d}</small><span class="ss">${starTxt(best[x.k]||0)}</span></button>`).join('')}</div>
  <div class="tot">مجموع نجومك: ${A(tot)} من ${A(ST.length*3)} ⭐</div>
  <div class="card"><b style="font-size:19px">كيف نلعب؟ 🎮</b><ol class="how"><li>اختر كوكباً، ثم <b>🎮 تدريب</b> أو <b>📝 اختبار الفصل</b>.</li><li>إذا أخطأت يظهر لك تلميح، وتحاول مرة ثانية.</li><li>الإجابة من أول مرة = ١٠ نقاط، ومن ثاني مرة = ٥ نقاط.</li><li>الأسئلة تتغيّر في كل مرة، فالعب أكثر من مرة وتدرّب!</li><li>في النهاية أرسل نتيجتك لمعلمك 📲</li></ol></div>
  <div class="foot">من إعداد <b>منصة التميز التعليمية</b><br>اختبارات محاكية وأوراق عمل مجانية للمعلمين:<br><a href="https://tamayuz-edu.com/#p=free" target="_blank" rel="noopener">tamayuz-edu.com</a></div>`;
@@ -260,17 +267,17 @@ function gen(st,N){const gs=st.g?st.g:CH;let out=[],seen=new Set(),g=0;
  if(st.g){const order=[];while(order.length<N*4)order.push(...shuf(st.g.map((_,i)=>i)));let i=0;while(out.length<N&&g++<2000)push(st.g[order[i++%order.length]]())}
  else{let i=0;while(out.length<N&&g++<2000){push(pick(gs[i%gs.length])());i++}out=shuf(out)}
  return out}
-function menu(i){const st=ST[i],best=store.get('best',{}),tb=store.get('tbest',{});const ttl=i<5?'كوكب '+st.t:st.t;
+function menu(i){const st=ST[i],best=store.get('best',{}),tb=store.get('tbest',{});const ttl=st.k!=='mx'?'كوكب '+st.t:st.t;
  $('app').innerHTML=`<div class="top"><button id="bk">🏠</button><h2>${ttl}</h2><span></span></div>
  <div class="card" style="text-align:center"><div style="font-size:56px">${st.i}</div><p style="margin:4px 0 10px;font-size:16px;line-height:1.8">${st.d}</p>
  <button class="nx g" id="mT">🎮 تدريب <small style="font-weight:500">(${A(NQ)} أسئلة مع تلميحات)</small></button><div style="margin:4px 0 6px">${starTxt(best[st.k]||0)}</div>
- <button class="nx" id="mX">📝 ${i<5?'اختبار الفصل':'الاختبار الشامل'} <small style="font-weight:500">(${A(NT)} سؤالاً بدون تلميحات)</small></button><div style="margin:6px 0 10px;color:#555">${tb[st.k]!=null?'أفضل درجة: <b>'+A(tb[st.k])+' / '+A(NT)+'</b>':'لم تختبر بعد'}</div>
+ <button class="nx" id="mX">📝 ${st.k!=='mx'?'اختبار الفصل':'الاختبار الشامل'} <small style="font-weight:500">(${A(NT)} سؤالاً بدون تلميحات)</small></button><div style="margin:6px 0 10px;color:#555">${tb[st.k]!=null?'أفضل درجة: <b>'+A(tb[st.k])+' / '+A(NT)+'</b>':'لم تختبر بعد'}</div>
  ${st.pdf?`<a class="nx" style="display:block;text-decoration:none;background:#6b7a90;box-shadow:0 5px 0 #46526a;line-height:56px;padding:0" href="${st.pdf}" target="_blank" rel="noopener">🖨️ للمعلم: الاختبار الورقي + التظليل</a>`:''}</div>`;
  $('bk').onclick=home;$('mT').onclick=()=>start(i,'p');$('mX').onclick=()=>start(i,'t');scrollTo(0,0)}
 function start(i,mode){const st=ST[i],N=mode==='t'?NT:NQ;S={i,st,mode,N,qs:gen(st,N),n:0,pts:0,first:0,tries:0,wrong:[],done:false};q()}
 function q(){
  const x=S.qs[S.n],NQ=S.N,pct=S.n/NQ*100;
- $('app').innerHTML=`<div class="top"><button id="bk">🏠</button><h2>${S.mode==='t'?'📝 ':''}${S.i<5?'كوكب '+S.st.t:S.st.t}</h2><span class="sc">${S.mode==='t'?A(S.n)+'/'+A(NQ):A(S.pts)+' ⭐'}</span></div>
+ $('app').innerHTML=`<div class="top"><button id="bk">🏠</button><h2>${S.mode==='t'?'📝 ':''}${S.st.k!=='mx'?'كوكب '+S.st.t:S.st.t}</h2><span class="sc">${S.mode==='t'?A(S.n)+'/'+A(NQ):A(S.pts)+' ⭐'}</span></div>
  <div class="track"><i style="width:${pct}%"></i><span style="inset-inline-start:calc(${pct}% - ${pct>5?30:0}px)">🚀</span></div>
  <div class="qn">السؤال ${A(S.n+1)} من ${A(NQ)}</div>
  <div class="card"><div class="q">${x.q}</div><div class="ops ${x.one||x.opts.some(o=>o.length>14)?'one':''}" id="ops">${x.opts.map((o,j)=>`<button class="op" data-j="${j}">${o}</button>`).join('')}</div><div id="fb"></div></div>`;
@@ -295,7 +302,7 @@ function ansr(b){
 function next(){S.n++;if(S.n<S.N)q();else (S.mode==='t'?endT():end())}
 function end(){
  const NQ=S.N,pct=Math.round(S.pts/(NQ*10)*100),st=starsOf(pct),best=store.get('best',{});if(st>(best[S.st.k]||0)){best[S.st.k]=st;store.set('best',best)}
- const name=store.get('name','')||'';const title=S.i<5?'كوكب '+S.st.t:'التحدي الكبير';
+ const name=store.get('name','')||'';const title=S.st.k!=='mx'?'كوكب '+S.st.t:'التحدي الكبير';
  const msg=`نتيجتي في «رحلة الكواكب» 🚀\nمراجعة رياضيات الصف الخامس\n${name?'الطالب: '+name+'\n':''}${title}: ${A(S.pts)} من ${A(NQ*10)} نقطة (${A(pct)}٪)\n${starTxt(st)}\nأجبت من أول محاولة: ${A(S.first)} من ${A(NQ)}\n\nجرّبها أنت بعد 👇\nhttps://tamayuz-edu.com/math5.html`;
  $('app').innerHTML=`<div class="top"><button id="bk">🏠</button><h2>${title}</h2><span class="sc">${A(S.pts)} ⭐</span></div>
  <div class="card end"><div style="font-size:60px">${st===3?'🏆':st===2?'🥈':st===1?'🎖️':'💪'}</div><div class="stars">${starTxt(st)}</div><div class="pts">${A(S.pts)} / ${A(NQ*10)}</div>
@@ -310,7 +317,7 @@ function end(){
  if(st>=2)burst(30);scrollTo(0,0);
 }
 function endT(){const NQ=S.N,sc=S.pts,pct=Math.round(sc/NQ*100),st=starsOf(pct),tb=store.get('tbest',{});if(tb[S.st.k]==null||sc>tb[S.st.k]){tb[S.st.k]=sc;store.set('tbest',tb)}
- const name=store.get('name','')||'',title=(S.i<5?'اختبار الفصل: ':'')+S.st.t;
+ const name=store.get('name','')||'',title=(S.st.k!=='mx'?'اختبار الفصل: ':'')+S.st.t;
  const msg=`نتيجتي في «رحلة الكواكب» 🚀\nرياضيات الصف الخامس\n${name?'الطالب: '+name+'\n':''}📝 ${title}\nالدرجة: ${A(sc)} من ${A(NQ)} (${A(pct)}٪)\n${starTxt(st)}\n\nhttps://tamayuz-edu.com/math5.html`;
  $('app').innerHTML=`<div class="top"><button id="bk">🏠</button><h2>📝 ${title}</h2><span></span></div>
  <div class="card end"><div style="font-size:60px">${st===3?'🏆':st===2?'🥈':st===1?'🎖️':'💪'}</div><div class="pts">${A(sc)} / ${A(NQ)}</div><div class="stars">${starTxt(st)}</div>

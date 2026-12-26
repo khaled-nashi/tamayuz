@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلة الكواكب – مراجعة رياضيات الصف الثاني | منصة التميز التعليمية</title>
+<meta name="description" content="لعبة مراجعة مجانية لرياضيات الصف الثاني الابتدائي – الفصل الدراسي الأول ١٤٤٨هـ، أسئلة متجددة في كل مرة، من منصة التميز التعليمية.">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--navy:#1d3557;--sky:#0f1e3d;--gold:#f2c14e;--ok:#1f9d55;--bad:#d64545;--card:#fff;--soft:#eef4fb;--line:#d5e2ef}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:var(--sky);color:var(--navy);min-height:100vh;
+background-image:radial-gradient(circle at 15% 20%,#fff8 1px,transparent 2px),radial-gradient(circle at 70% 10%,#fff6 1px,transparent 2px),radial-gradient(circle at 40% 60%,#fff5 1px,transparent 2px),radial-gradient(circle at 85% 75%,#fff7 1px,transparent 2px),linear-gradient(#0f1e3d,#1e3a6e);background-size:180px 180px,230px 230px,200px 200px,260px 260px,100% 100%;background-attachment:fixed}
+.wrap{max-width:720px;margin:auto;padding:14px 14px 40px}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+.hdr{text-align:center;color:#fff;padding:10px 0 6px}
+.hdr .rk{font-size:56px;display:inline-block;animation:fl 2.4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px) rotate(-4deg)}}
+.hdr h1{margin:4px 0 2px;font-size:30px}
+.hdr p{margin:2px 0;opacity:.9}
+.brand{display:inline-block;margin-top:8px;background:#ffffff1f;border:1px solid #ffffff40;color:#fff;border-radius:20px;padding:4px 14px;font-size:14px;text-decoration:none}
+.card{background:var(--card);border-radius:20px;padding:16px;margin:14px 0;box-shadow:0 6px 0 #0003}
+.name{display:flex;gap:8px;align-items:center}
+.name input{flex:1;font:inherit;font-size:18px;padding:10px 12px;border:2px solid var(--line);border-radius:14px}
+.pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:620px){.pl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pc{border:0;border-radius:20px;padding:14px 10px 12px;color:#fff;text-align:center;box-shadow:0 6px 0 #0004;position:relative;min-height:150px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pc:active{transform:translateY(3px);box-shadow:0 3px 0 #0004}
+.pc .pi{font-size:44px;line-height:1}
+.pc b{font-size:17px;line-height:1.35}
+.pc small{opacity:.95;font-size:13px;line-height:1.4}
+.pc .ss{margin-top:auto;font-size:20px;letter-spacing:2px}
+.p1{background:linear-gradient(135deg,#ff8a5b,#e0503c)}.p2{background:linear-gradient(135deg,#4fc3f7,#1e88e5)}.p3{background:linear-gradient(135deg,#81c784,#2e9d4f)}
+.p4{background:linear-gradient(135deg,#ba8cf2,#7b4fd6)}.p5{background:linear-gradient(135deg,#ffcf5c,#e09a10)}.p6{background:linear-gradient(135deg,#f06292,#c2185b)}
+.p6{background:linear-gradient(135deg,#4dd0c4,#13897d)}.pmx{background:linear-gradient(135deg,#f06292,#c2185b);grid-column:1/-1;min-height:110px}
+.tot{text-align:center;color:#fff;font-size:17px;margin-top:6px}
+.top{display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:6px}
+.top button{background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:14px;padding:8px 14px}
+.top h2{flex:1;margin:0;font-size:19px;text-align:center}
+.top .sc{background:var(--gold);color:var(--navy);border-radius:14px;padding:6px 12px;font-weight:800}
+.track{position:relative;height:34px;background:#ffffff1a;border-radius:20px;margin:6px 0 4px;overflow:hidden}
+.track i{position:absolute;inset-block:0;inset-inline-start:0;background:linear-gradient(90deg,#f2c14e,#ffdf8a);border-radius:20px;transition:width .5s}
+.track span{position:absolute;top:1px;font-size:26px;transition:inset-inline-start .5s;transform:scaleX(-1)}
+.qn{color:#fff;text-align:center;font-size:15px;opacity:.9}
+.q{font-size:22px;font-weight:700;line-height:1.8;text-align:center;margin:4px 0 14px}
+.q .big{font-size:34px;letter-spacing:1px;display:block;margin-top:6px}
+.q .grid{display:inline-grid;gap:4px;font-size:28px;line-height:1;margin:8px auto;padding:8px;background:var(--soft);border-radius:14px}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ops.one{grid-template-columns:1fr}
+.op{min-height:64px;border:3px solid var(--line);background:#fff;border-radius:16px;font-size:23px;font-weight:700;color:var(--navy);box-shadow:0 5px 0 var(--line);padding:6px 8px;line-height:1.5}
+.op:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.op.y{border-color:var(--ok);background:#e6f6ec;box-shadow:0 5px 0 var(--ok)}
+.op.n{border-color:var(--bad);background:#fdecec;box-shadow:none;opacity:.75}
+.op:disabled{cursor:default}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.fb{border-radius:16px;padding:12px 14px;margin-top:14px;font-size:18px;line-height:1.8}
+.fb.h{background:#fff6dc;border:2px dashed var(--gold)}
+.fb.s{background:#e9f7ef;border:2px solid #9fd9b3}
+.fb.w{background:#fdecec;border:2px solid #f2b3b3}
+.fb b{font-size:20px}
+.nx{display:block;width:100%;margin-top:14px;min-height:56px;border:0;border-radius:16px;background:var(--navy);color:#fff;font-size:20px;font-weight:800;box-shadow:0 5px 0 #0b1a30}
+.nx.g{background:var(--gold);color:var(--navy);box-shadow:0 5px 0 #b8891a}
+.end{text-align:center}
+.end .stars{font-size:54px;letter-spacing:6px;margin:6px 0}
+.end .pts{font-size:40px;font-weight:800}
+.end p{font-size:18px;line-height:1.8;margin:6px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}.row .nx{font-size:17px;min-height:52px}
+.wa{background:#25d366;box-shadow:0 5px 0 #128c4a}
+.how{font-size:16px;line-height:1.9;margin:0;padding-inline-start:22px}
+.foot{text-align:center;color:#fff;opacity:.9;font-size:14px;line-height:1.9;margin-top:18px}
+.foot a{color:var(--gold)}
+.cf{position:fixed;top:-30px;font-size:26px;pointer-events:none;animation:cf 2.4s ease-in forwards;z-index:9}@keyframes cf{to{transform:translateY(110vh) rotate(540deg)}}
+.toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:var(--navy);color:#fff;border-radius:14px;padding:10px 18px;opacity:0;transition:.3s;pointer-events:none}.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.em{font-size:1.2em;line-height:1.6;letter-spacing:1px}.big .em{font-size:.55em}.bt{display:inline-flex;gap:7px;align-items:flex-end;direction:ltr;vertical-align:middle}.bt .r{display:block;width:13px;height:110px;background:repeating-linear-gradient(#90caf9 0 10px,#1565c0 10px 11px);border:1px solid #1565c0}.bt .os{display:flex;flex-direction:column-reverse;flex-wrap:wrap;height:65px;gap:3px;margin-right:10px}.bt .o{display:block;width:12px;height:12px;background:#ffcc80;border:1px solid #e65100}.tl{vertical-align:middle}.gr{margin:6px auto;border-collapse:collapse;font-size:1.05em}.big .gr{font-size:.8em}.gr td{padding:2px 4px;white-space:nowrap}.bar{display:inline-flex;direction:rtl;border-right:2px solid #333}.bar i{display:block;width:12px;height:16px;border:1px solid #bbb;background:#f6f6f6}.bar i.f{background:#81c784}.ax{display:inline-flex;direction:rtl;font-size:.7em;margin-right:-12px}.ax b{width:24px;text-align:center;font-weight:normal}
+.frc{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 3px;font-size:.92em}.frc i{font-style:normal;padding:0 3px}.frc i:first-child{border-bottom:2.5px solid currentColor}
+sup{font-size:.6em}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+
+
+
+
+
+const store={get(k,d){try{const v=localStorage.getItem('tmz-g2-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('tmz-g2-'+k,JSON.stringify(v))}catch(e){}}};
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
+// خيارات قريبة من الإجابة
+let s0=(Date.now()%2147483000)+1;const rnd=()=>{s0=(s0*16807)%2147483647;return s0/2147483647};
+const seed=v=>{s0=v};
+const A=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace(/\./g,'٫');
+const R=(a,b)=>a+Math.floor(rnd()*(b-a+1));
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const NAMES=['سعد','فهد','خالد','عبدالله','محمد','فيصل','سلمان','ناصر','عمر','يوسف','ماجد','تركي','بدر','راكان','زياد','مشعل'];
+// distractors: unique, non-negative, != ans
+const near=(ans,extra=[],step=1)=>{const c=[];const add=x=>{if(typeof x==='number'&&isFinite(x)&&x>=0&&x!==ans&&!c.includes(x)&&Number.isInteger(x*100))c.push(Math.round(x*1000)/1000)};
+ extra.forEach(add);shuf([ans+step,ans-step,ans+10*step,ans-10*step,ans+2*step,ans-2*step,ans+100*step,ans-100*step,ans+5*step]).forEach(x=>{if(c.length<3)add(x)});return c.slice(0,3)};
+// item: [q, [correct, w1, w2, w3]] — numbers formatted
+const it=(q,ans,wr,fmt=A)=>[q,[ans,...wr.slice(0,3)].map(fmt)];
+const its=(q,opts)=>[q,opts];
+// build N items cycling through generators, unique by question text
+function make(gens,N=20){const out=[],seen=new Set();let i=0,guard=0;const order=[];while(order.length<N*3)order.push(...shuf(gens.map((_,k)=>k)));
+ while(out.length<N&&guard<5000){guard++;const g=gens[order[i++%order.length]];const x=g();const key=x[0]+'|'+x[1][0];if(seen.has(key))continue;
+  if(new Set(x[1]).size!==x[1].length||x[1].length<2)continue;seen.add(key);out.push(x)}
+ if(out.length<N)throw new Error('not enough items');return out}
+// object-style items (for shared game+paper banks)
+const ob=(q,ans,wr,hint,sol,fmt=A)=>({q,opts:[ans,...wr.slice(0,3)].map(fmt),hint,sol});
+const obs=(q,opts,hint,sol)=>({q,opts,hint,sol});
+const dec=(n,d=2)=>{let s=(n/10**d).toFixed(d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return A(s)}; // n integer scaled by 10^d
+const fr=(a,b)=>`⟦${A(a)}/${A(b)}⟧`;
+const ex=(b,e)=>`⟪${A(b)}^${A(e)}⟫`;
+const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a/gcd(a,b)*b;
+const uq=a=>a.filter((x,i)=>a.indexOf(x)===i);
+function makeO(gens,N=20){const out=[],seen=new Set();let i=0,guard=0;const order=[];while(order.length<N*4)order.push(...shuf(gens.map((_,k)=>k)));
+ while(out.length<N&&guard<8000){guard++;const x=gens[order[i++%order.length]]();const key=x.q+'|'+x.opts[0];if(seen.has(key))continue;
+  if(new Set(x.opts).size!==x.opts.length||x.opts.length<2||x.opts.some(o=>/NaN|undefined|-/.test(o)))continue;seen.add(key);out.push([x.q,x.opts])}
+ if(out.length<N)throw new Error('not enough');return out}
+
+const BANK=(()=>{
+const U=['','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة'],T=['','عشرة','عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'];
+const W99=n=>{if(n===100)return 'مئة';if(n<10)return U[n];if(n===10)return 'عشرة';if(n===11)return 'أحد عشر';if(n===12)return 'اثنا عشر';if(n<20)return U[n-10]+' عشر';const t=Math.floor(n/10),o=n%10;return o?U[o]+' و'+T[t]:T[t]};
+// count noun grammar: [مفرد, مثنى, جمع(3-10), تمييز(11+)]
+const C=(n,w)=>n===1?w[0]+' واحد':n===2?w[1]:n<=10?A(n)+' '+w[2]:A(n)+' '+w[3];
+const CF=(n,w)=>n===1?w[0]+' واحدة':n===2?w[1]:n<=10?A(n)+' '+w[2]:A(n)+' '+w[3];
+const QL=['قلم','قلمان','أقلام','قلماً'],BK=['كتاب','كتابان','كتب','كتاباً'],BL=['كرة','كرتان','كرات','كرة'],CR=['سيارة','سيارتان','سيارات','سيارة'],ST=['نجمة','نجمتان','نجوم','نجمة'],BR=['عصفور','عصفوران','عصافير','عصفوراً'],ST2=['ملصق','ملصقان','ملصقات','ملصقاً'];
+const OB=(q,ans,wr,h,so)=>ob(q,ans,uq(wr.filter(x=>typeof x==='number'&&x!==ans&&x>=0&&isFinite(x))),h,so);
+const OBS=(q,o,h,so)=>obs(q,uq(o),h,so);
+const CMP=['أكبر من','أصغر من','يساوي'],cmpw=(a,b)=>a>b?'أكبر من':a<b?'أصغر من':'يساوي';
+const NE=n=>{const c=[n+1,n-1,n+10,n-10,n+2].filter(x=>x>=0&&x!==n);return c};
+// ===== الفصل ١: العدد والأنماط =====
+const C1=[
+()=>{const t=R(1,9),o=R(1,9);const n=t*10+o;return OB(`ما العدد الذي يمثله النموذج؟\n⟨B:${t}:${o}⟩`,n,[o*10+t,t+o,n+10],'كل عمود = ١٠ (عشرة)، وكل مكعب = ١ (آحاد).',`${A(t)} عشرات و${A(o)} آحاد = ${A(n)}`)},
+()=>{const t=R(3,9),o=R(3,9);const n=t*10+o;return OB(`${A(t)} عشرات و${A(o)} آحاد = ......`,n,[o*10+t,t+o,n+1],'العشرات في اليسار والآحاد في اليمين.',`${A(t)} عشرات و${A(o)} آحاد = ${A(n)}`)},
+()=>{let t,o;do{t=R(1,9);o=R(1,9)}while(t===o);const n=t*10+o;const k=pick([0,1]);return OB(`كم عدد ${k?'العشرات':'الآحاد'} في العدد ${A(n)}؟`,k?t:o,[k?o:t,n,t+o],'الرقم الأيمن آحاد، والرقم الأيسر عشرات.',`${A(n)} = ${A(t)} عشرات و${A(o)} آحاد`)},
+()=>{let t,o;do{t=R(2,9);o=R(2,9)}while(t===o);const n=t*10+o;const k=pick([0,1]);const d=k?t:o,v=k?t*10:o;return OB(`ما قيمة الرقم ${A(d)} في العدد ${A(n)}؟`,v,[k?t:o*10,n,d+10],'الرقم في منزلة العشرات قيمته بالعشرات.',`الرقم ${A(d)} في منزلة ${k?'العشرات':'الآحاد'} ← قيمته ${A(v)}`)},
+()=>{const t=R(1,9),o=R(1,9);const n=t*10+o;return OBS(`الصيغة التحليلية للعدد ${A(n)} هي:`,[`${A(t*10)} + ${A(o)}`,`${A(o*10)} + ${A(t)}`,`${A(t)} + ${A(o)}`,`${A(t*10)} + ${A(o*10)}`],'اكتب قيمة كل رقم ثم اجمع.',`${A(n)} = ${A(t*10)} + ${A(o)}`)},
+()=>{let n;do{n=R(21,99)}while(n%10===0||Math.floor(n/10)===n%10);const r=n%10*10+Math.floor(n/10);return OBS(`العدد «${W99(n)}» يُكتب بالأرقام:`,[A(n),A(r),A(Math.floor(n/10)*10),A(n+10>99?n-10:n+10)],'نكتب العشرات أولاً (يساراً) ثم الآحاد.',`${W99(n)} = ${A(n)}`)},
+()=>{let n;do{n=R(13,99)}while(n%10===0||Math.floor(n/10)===n%10);const r=n%10*10+Math.floor(n/10);return OBS(`العدد ${A(n)} يُقرأ:`,[W99(n),W99(r),W99(n+10>99?n-10:n+10),W99(Math.floor(n/10)*10)],'نقرأ الآحاد ثم العشرات: خمسة وثلاثون.',`${A(n)} = ${W99(n)}`)},
+()=>{let a,b;do{a=R(10,99);b=R(10,99)}while(a===b);if(R(0,3)===0)b=a%10*10+Math.floor(a/10);if(a===b)b=a+1;return OBS(`أكمل بما يناسب:\n${A(a)} ...... ${A(b)}`,[cmpw(a,b),...CMP.filter(x=>x!==cmpw(a,b))],'قارن العشرات أولاً، فإن تساوت فقارن الآحاد.',`${A(a)} ${cmpw(a,b)} ${A(b)}`)},
+()=>{const s=uq([R(10,99),R(10,99),R(10,99)]);if(s.length<3)return C1[8]();const o=[...s].sort((x,y)=>x-y);const L=v=>v.map(A).join(' ، ');return OBS('الأعداد مرتبة من الأصغر إلى الأكبر:',[L(o),L([...o].reverse()),L([o[1],o[0],o[2]]),L([o[0],o[2],o[1]])],'قارن العشرات أولاً ثم الآحاد.',L(o))},
+()=>{const n=R(11,98);const k=pick(['قبل','بعد','بين']);if(k==='بين')return OB(`العدد الذي يقع بين ${A(n-1)} و ${A(n+1)} هو:`,n,[n+2,n-2,n+10],'العدد الذي بينهما يأتي بعد الأول مباشرة.',`${A(n-1)} ، ${A(n)} ، ${A(n+1)}`);return OB(`العدد الذي يأتي ${k} ${A(n)} مباشرة هو:`,k==='قبل'?n-1:n+1,[k==='قبل'?n+1:n-1,n+10,n-10],k==='قبل'?'العدد الذي قبله أصغر بواحد.':'العدد الذي بعده أكبر بواحد.',`${k==='قبل'?A(n-1):A(n+1)}`)},
+()=>{const st=pick([2,5,10]);const a=st*R(1,4);const s=[a,a+st,a+2*st,a+3*st];return OB(`أكمل النمط:\n${s.map(A).join(' ، ')} ، ......`,a+4*st,[a+4*st+1,a+3*st+1,a+5*st],`النمط يزيد ${A(st)} في كل مرة.`,`${A(a+3*st)} + ${A(st)} = ${A(a+4*st)}`)},
+()=>{const st=pick([2,5,10]);const a=st*R(6,9);const s=[a,a-st,a-2*st];return OB(`أكمل النمط:\n${s.map(A).join(' ، ')} ، ......`,a-3*st,[a-3*st+1,a-2*st+st*2,a-4*st].filter(x=>x>=0),`النمط ينقص ${A(st)} في كل مرة.`,`${A(a-2*st)} − ${A(st)} = ${A(a-3*st)}`)},
+()=>{const n=R(12,88);return OB(`في لوحة المئة، العدد الذي تحت ${A(n)} مباشرة هو:`,n+10,[n+1,n-10,n+11],'كل صف في لوحة المئة يزيد ١٠.',`${A(n)} + ١٠ = ${A(n+10)}`)},
+()=>{const t=R(4,8),o=R(1,9);const n=t*10+o;return OB(`عدد أكبر من ${A(t*10)} وأصغر من ${A(t*10+10)}، رقم آحاده ${A(o)}. ما العدد؟`,n,[o*10+t,n+10,(t-1)*10+o],'العشرات معروفة من الحدود، والآحاد معطاة.',`العدد = ${A(n)}`)},
+()=>{const e=pick(['🍎','⭐','🔵','🌸']);const n=pick([18,22,27,31,38,42]);const ests=[10,20,30,40,50];const best=ests.reduce((a,b)=>Math.abs(b-n)<Math.abs(a-n)?b:a);return OBS(`قدّر عدد الأشياء في الصورة:\n⟨E:${e}:${n}⟩`,[`حوالي ${A(best)}`,...ests.filter(x=>x!==best).slice(0,3).map(x=>`حوالي ${A(x)}`)],'كل صف فيه ١٠، عُدّ الصفوف تقريباً.',`العدد الفعلي ${A(n)} ← حوالي ${A(best)}`)}];
+// ===== الفصل ٢: حقائق الجمع واستراتيجياته =====
+const C2=[
+()=>{const a=R(2,9);let b;do{b=R(1,9)}while(b===a);return OB(`${A(a)} + ${A(b)} = ${A(b)} + ......`,a,[b,a+b,a+1],'خاصية الإبدال: تغيير ترتيب الأعداد لا يغير الناتج.',`${A(a)} + ${A(b)} = ${A(b)} + ${A(a)}`)},
+()=>{const a=R(3,18);return OB(`${A(a)} + ٠ = ......`,a,[0,a+1,a*10],'جمع الصفر لا يغير العدد.',`${A(a)} + ٠ = ${A(a)}`)},
+()=>{const a=R(4,15),b=R(1,3);return OB(`اجمع بالعد التصاعدي:\n${A(a)} + ${A(b)} = ......`,a+b,NE(a+b),`ابدأ من ${A(a)} وعُدّ ${A(b)} للأمام.`,`${A(a)} ← ${[...Array(b)].map((_,i)=>A(a+i+1)).join(' ← ')}`)},
+()=>{const a=R(2,9);return OB(`جمع العدد ونفسه:\n${A(a)} + ${A(a)} = ......`,2*a,[2*a+1,2*a-1,a+1],'جمع العدد ونفسه = ضعف العدد.',`${A(a)} + ${A(a)} = ${A(2*a)}`)},
+()=>{const a=R(3,9),d=pick([1,-1]);const b=a+d;return OB(`${A(a)} + ${A(b)} = ......`,a+b,[2*a,2*b,a+b+2],`استعمل: ${A(a)} + ${A(a)} = ${A(2*a)} ثم ${d>0?'أضف':'اطرح'} ١.`,`${A(a)} + ${A(a)} = ${A(2*a)} ← ${A(a+b)}`)},
+()=>{const a=pick([9,8]),b=R(3,9);const s=a+b,need=10-a;return OB(`استعمل تكوين العشرة:\n${A(a)} + ${A(b)} = ......`,s,[s+1,s-1,10],`خذ ${A(need)} من ${A(b)} لتكوّن ١٠ مع ${A(a)}.`,`${A(a)} + ${A(need)} = ١٠ ثم ١٠ + ${A(b-need)} = ${A(s)}`)},
+()=>{const a=R(1,9),b=R(1,9),c=R(1,9);const s=a+b+c;return OB(`${A(a)} + ${A(b)} + ${A(c)} = ......`,s,NE(s),'ابحث عن عددين مجموعهما ١٠ أو عددين متساويين واجمعهما أولاً.',`${A(a)} + ${A(b)} + ${A(c)} = ${A(s)}`)},
+()=>{const n=pick(NAMES);const a=R(3,9),b=R(3,9);return OB(`مع ${n} ${C(a,QL)}، وأعطاه أبوه ${C(b,QL)}. كم قلماً معه الآن؟`,a+b,[a+b+1,a+b-1,Math.abs(a-b)],'كلمة «أعطاه» تعني أن العدد زاد ← نجمع.',`${A(a)} + ${A(b)} = ${A(a+b)}`)},
+()=>{const e=pick(['🍎','⭐','🐟','🌸']);const a=R(2,7),b=R(2,7);return OB(`كم المجموع؟\n⟨E:${e}:${a}⟩   +   ⟨E:${e}:${b}⟩`,a+b,[a+b+1,a+b-1,a*b>18?a+b+2:a*b],'عُدّ المجموعتين معاً.',`${A(a)} + ${A(b)} = ${A(a+b)}`)},
+()=>{const a=R(2,9),b=R(1,9);return OBS(`أي الجمل العددية الآتية صحيحة؟`,uq([`${A(a)} + ${A(b)} = ${A(b)} + ${A(a)}`,`${A(a)} + ${A(b)} = ${A(a)} + ${A(b+1)}`,`${A(a)} + ٠ = ٠`,`${A(a)} + ${A(b)} = ${A(a+b+1)}`]),'تغيير ترتيب الأعداد لا يغير الناتج.',`${A(a)} + ${A(b)} = ${A(b)} + ${A(a)} = ${A(a+b)}`)}];
+// ===== الفصل ٣: حقائق الطرح واستراتيجياته =====
+const C3=[
+()=>{const a=R(6,18),b=R(1,3);return OB(`اطرح بالعد التنازلي:\n${A(a)} − ${A(b)} = ......`,a-b,NE(a-b).concat([a+b]),`ابدأ من ${A(a)} وعُدّ ${A(b)} للخلف.`,`${A(a)} ← ${[...Array(b)].map((_,i)=>A(a-i-1)).join(' ← ')}`)},
+()=>{const a=R(3,18);const k=pick([0,1]);return OB(`${A(a)} − ${k?A(a):'٠'} = ......`,k?0:a,[k?a:0,1,a+1],'طرح الصفر لا يغير العدد، وطرح العدد كله يعطي صفراً.',k?`${A(a)} − ${A(a)} = ٠`:`${A(a)} − ٠ = ${A(a)}`)},
+()=>{const a=R(2,9);return OB(`${A(2*a)} − ${A(a)} = ......`,a,[a+1,a-1,2*a],`استعمل حقيقة جمع العدد ونفسه: ${A(a)} + ${A(a)} = ${A(2*a)}.`,`${A(2*a)} − ${A(a)} = ${A(a)}`)},
+()=>{const a=R(3,9);let b;do{b=R(2,9)}while(b===a);const s=a+b;return OB(`إذا كان ${A(a)} + ${A(b)} = ${A(s)}، فإن ${A(s)} − ${A(b)} = ......`,a,[b,s,a+1],'الجمع والطرح عمليتان مترابطتان.',`${A(s)} − ${A(b)} = ${A(a)}`)},
+()=>{const a=R(2,9),b=R(2,9);const s=a+b;return OB(`أوجد العدد المفقود:\n${A(a)} + ...... = ${A(s)}`,b,[s,a,b+1].filter(x=>x!==b),'اطرح العدد المعروف من الناتج.',`${A(s)} − ${A(a)} = ${A(b)}`)},
+()=>{const a=R(2,9),b=R(1,a-1>1?a-1:1);const s=a+b;return OB(`أوجد العدد المفقود:\n${A(s)} − ...... = ${A(a)}`,b,[s,a,b+1].filter(x=>x!==b),'ما العدد الذي إذا طرحناه بقي الناتج؟',`${A(s)} − ${A(b)} = ${A(a)}`)},
+()=>{let a,b;do{a=R(3,9);b=R(2,9)}while(a===b);const s=a+b;return OBS(`أي الحقائق الآتية ليست من الحقائق المترابطة للأعداد ${A(a)} ، ${A(b)} ، ${A(s)}؟`,[`${A(a)} + ${A(s)} = ${A(a+s)}`,`${A(a)} + ${A(b)} = ${A(s)}`,`${A(s)} − ${A(a)} = ${A(b)}`,`${A(s)} − ${A(b)} = ${A(a)}`],'الحقائق المترابطة تستعمل الأعداد الثلاثة نفسها.',`الحقائق المترابطة: ${A(a)} + ${A(b)} ، ${A(b)} + ${A(a)} ، ${A(s)} − ${A(a)} ، ${A(s)} − ${A(b)}`)},
+()=>{const n=pick(NAMES);const a=R(11,18),b=R(3,9);return OB(`مع ${n} ${C(a,ST2)}، أعطى صديقه ${C(b,ST2)}. كم ملصقاً بقي معه؟`,a-b,[a+b,a-b+1,a-b-1],'كلمة «أعطى» تعني أن العدد نقص ← نطرح.',`${A(a)} − ${A(b)} = ${A(a-b)}`)},
+()=>{const e=pick(['🎈','🐦','🍪']);const a=R(6,12),b=R(2,5);return OB(`في الصورة ⟨E:${e}:${a}⟩\nإذا ذهب منها ${A(b)}، فكم يبقى؟`,a-b,[a+b,a-b+1,a-b-1],'عُدّ الكل، ثم اطرح ما ذهب.',`${A(a)} − ${A(b)} = ${A(a-b)}`)},
+()=>{const t=R(2,5),s=R(7,12);const a=(s+t)/2;if(!Number.isInteger(a))return C3[9]();const b=s-a;return OBS(`عددان مجموعهما ${A(s)} والفرق بينهما ${A(t)}. ما العددان؟ (أخمّن وأتحقق)`,uq([`${A(a)} و ${A(b)}`,`${A(a+1)} و ${A(b-1)}`,`${A(s)} و ${A(t)}`,`${A(a-1)} و ${A(b+1)}`]),'خمّن عددين مجموعهما الناتج، ثم تحقّق من الفرق.',`${A(a)} + ${A(b)} = ${A(s)} ، ${A(a)} − ${A(b)} = ${A(t)}`)}];
+// ===== الفصل ٤: تمثيل البيانات وقراءتها =====
+const FR=[['التفاح','🍎'],['الموز','🍌'],['العنب','🍇'],['البرتقال','🍊']];
+const C4=[
+()=>{const n=R(6,17);return OB(`كم عدد الإشارات في جدول الإشارات؟\n⟨T:${n}⟩`,n,[n+1,n-1,n+5],'كل حزمة فيها خط مائل = ٥.',`العدد = ${A(n)}`)},
+()=>{const f=shuf(FR).slice(0,3);const v=uq([R(2,8),R(2,8),R(2,8)]);if(v.length<3)return C4[1]();const k=R(0,2);return OB(`التمثيل بالصور لفواكه يحبها الطلاب:\n⟨P:${f.map((x,i)=>x[0]+'='+x[1]+'='+v[i]).join('|')}⟩\nكم طالباً يحب ${f[k][0]}؟`,v[k],v.filter((_,i)=>i!==k).concat([v[k]+1,v[k]-1]),'عُدّ الصور في صف الفاكهة المطلوبة.',`${f[k][0]}: ${A(v[k])}`)},
+()=>{const f=shuf(FR).slice(0,3);const v=uq([R(2,8),R(2,8),R(2,8)]);if(v.length<3)return C4[2]();const mx=v.indexOf(Math.max(...v));return OBS(`التمثيل بالصور:\n⟨P:${f.map((x,i)=>x[0]+'='+x[1]+'='+v[i]).join('|')}⟩\nأي الفواكه اختارها أكثر الطلاب؟`,[f[mx][0],...f.filter((_,i)=>i!==mx).map(x=>x[0])],'الصف الأطول فيه أكثر عدد.',`${f[mx][0]}: ${A(v[mx])}`)},
+()=>{const f=shuf(FR).slice(0,2);let a,b;do{a=R(3,9);b=R(2,8)}while(a===b);return OB(`التمثيل بالصور:\n⟨P:${f[0][0]}=${f[0][1]}=${a}|${f[1][0]}=${f[1][1]}=${b}⟩\nكم الفرق بين العددين؟`,Math.abs(a-b),[a+b,Math.abs(a-b)+1,Math.max(a,b)],'اطرح العدد الأصغر من العدد الأكبر.',`${A(Math.max(a,b))} − ${A(Math.min(a,b))} = ${A(Math.abs(a-b))}`)},
+()=>{const g=[['كرة القدم',R(4,12)],['السباحة',R(4,12)],['الجري',R(4,12)]];if(new Set(g.map(x=>x[1])).size<3)return C4[4]();const k=R(0,2);return OB(`في التمثيل بالأعمدة لرياضة يحبها الطلاب:\n⟨G:${g.map(x=>x[0]+'='+x[1]).join('|')}⟩\nكم طالباً يحب ${g[k][0]}؟`,g[k][1],g.filter((_,i)=>i!==k).map(x=>x[1]).concat([g[k][1]+1]),'اقرأ طول العمود المطلوب.',`${g[k][0]}: ${A(g[k][1])}`)},
+()=>{const g=[['السبت',R(3,12)],['الأحد',R(3,12)],['الإثنين',R(3,12)]];if(new Set(g.map(x=>x[1])).size<3)return C4[5]();const s=g.reduce((a,x)=>a+x[1],0);return OB(`عدد الكتب التي قرأها الطلاب:\n${g.map(x=>`${x[0]}: ${A(x[1])}`).join('   ')}\nكم كتاباً قرؤوا في الأيام الثلاثة؟`,s,[s+1,s-1,s+10],'اجمع الأعداد الثلاثة.',`${g.map(x=>A(x[1])).join(' + ')} = ${A(s)}`)},
+()=>{const e=pick([['🔴','أحمر'],['🔵','أزرق'],['🟢','أخضر']]);const n=R(4,8);const k=pick([0,1]);return OBS(`في كيس ⟨E:${e[0]}:${n}⟩ فقط.\nسحب كرة ${k?'لونها '+e[1]:'لونها أصفر'} حدث:`,[k?'أكيد':'مستحيل',k?'مستحيل':'أكيد','ممكن'],'إذا كانت كل الكرات بلون واحد فسحب هذا اللون أكيد، وسحب غيره مستحيل.',k?`كل الكرات ${e[1]} ← أكيد`:`لا توجد كرة صفراء ← مستحيل`)},
+()=>{let a,b;do{a=R(2,8);b=R(2,8)}while(a===b);const mx=a>b;const ask=pick(['أكثر','أقل']);const ansR=(ask==='أكثر')===mx;return OBS(`في كيس ⟨E:🔴:${a}⟩ ⟨E:🔵:${b}⟩\nأي اللونين سحبه ${ask} إمكانية؟`,[ansR?'الأحمر':'الأزرق',ansR?'الأزرق':'الأحمر','متساويان'],'اللون الذي عدده أكثر سحبه أكثر إمكانية.',`الأحمر ${A(a)} ، الأزرق ${A(b)}`)},
+()=>{const ev=pick([['تشرق الشمس غداً','أكيد'],['يطير الفيل في السماء','مستحيل'],['يكون اليوم بعد السبت هو الأحد','أكيد'],['تتحول السمكة إلى قطة','مستحيل']]);return OBS(`الحدث: «${ev[0]}» هو حدث:`,[ev[1],ev[1]==='أكيد'?'مستحيل':'أكيد'],'الأكيد يحدث دائماً، والمستحيل لا يحدث أبداً.',`${ev[0]} ← ${ev[1]}`)}];
+// ===== الفصل ٥: جمع الأعداد المكونة من رقمين =====
+const C5=[
+()=>{const a=R(1,8),b=R(1,9-a);return OB(`${A(a*10)} + ${A(b*10)} = ......`,(a+b)*10,[a+b,(a+b)*10+10,(a+b)*100],`استعمل الحقيقة ${A(a)} + ${A(b)} = ${A(a+b)}.`,`${A(a)} عشرات + ${A(b)} عشرات = ${A(a+b)} عشرات = ${A((a+b)*10)}`)},
+()=>{const a=R(12,59),b=pick([10,20,30]);return OB(`اجمع بالعد التصاعدي بالعشرات:\n${A(a)} + ${A(b)} = ......`,a+b,[a+b+1,a+b/10,a+b+10],'عُدّ عشرات للأمام.',`${A(a)} ← ${[...Array(b/10)].map((_,i)=>A(a+10*(i+1))).join(' ← ')}`)},
+()=>{let a,b;do{a=R(11,85);b=R(1,9)}while(a%10+b>=10);return OB(`${A(a)} + ${A(b)} = ......`,a+b,[a+b+10,a+b+1,a+b-1],'اجمع الآحاد، ثم انزل العشرات.',`${A(a)} + ${A(b)} = ${A(a+b)}`)},
+()=>{let a,b;do{a=R(11,68);b=R(11,30)}while(a%10+b%10>=10||a+b>99);return OB(`${A(a)} + ${A(b)} = ......`,a+b,[a+b+10,a+b+1,a+b-10],'اجمع الآحاد، ثم العشرات.',`${A(a)} + ${A(b)} = ${A(a+b)}`)},
+()=>{let a,b;do{a=R(15,79);b=R(3,9)}while(a%10+b<10||a+b>99);return OB(`اجمع بإعادة التجميع:\n${A(a)} + ${A(b)} = ......`,a+b,[a+b-10,a+b+1,a+b+10],'الآحاد أكثر من ٩ ← نكوّن عشرة وننقلها للعشرات.',`${A(a%10)} + ${A(b)} = ${A(a%10+b)} ← ${A(a)} + ${A(b)} = ${A(a+b)}`)},
+()=>{let a,b;do{a=R(15,59);b=R(15,39)}while(a%10+b%10<10||a+b>99);return OB(`${A(a)} + ${A(b)} = ......`,a+b,[a+b-10,a+b+10,a+b+1],'اجمع الآحاد، وإذا زادت عن ٩ فأعد التجميع.',`${A(a)} + ${A(b)} = ${A(a+b)}`)},
+()=>{let a,b;do{a=R(12,58);b=R(12,38)}while(a%10===5||b%10===5||a+b>99);const e=Math.round(a/10)*10+Math.round(b/10)*10;return OB(`قدّر ناتج الجمع بالتقريب إلى أقرب عشرة:\n${A(a)} + ${A(b)}`,e,[e+10,e-10,a+b].filter(x=>x!==e),'قرّب كل عدد إلى أقرب عشرة ثم اجمع.',`${A(Math.round(a/10)*10)} + ${A(Math.round(b/10)*10)} = ${A(e)}`)},
+()=>{let a,b,c;do{a=R(11,35);b=R(11,30);c=R(11,30)}while(a+b+c>99);const s=a+b+c;return OB(`${A(a)} + ${A(b)} + ${A(c)} = ......`,s,[s+10,s-10,s+1],'اجمع عددين أولاً، ثم أضف الثالث.',`${A(a)} + ${A(b)} + ${A(c)} = ${A(s)}`)},
+()=>{const n=pick(NAMES);let a,b;do{a=R(15,49);b=R(12,39)}while(a+b>99);return OB(`جمع ${n} ${C(a,ST2)} يوم السبت، و${C(b,ST2)} يوم الأحد. كم ملصقاً جمع في اليومين؟`,a+b,[a+b+10,a+b-10,a+b+1],'نجمع العددين.',`${A(a)} + ${A(b)} = ${A(a+b)}`)},
+()=>{const n=pick(NAMES);const a=R(12,40),b=R(11,30);const s=a+b;return OB(`مع ${n} بعض الريالات، وأعطاه أبوه ${A(b)} ريالاً، فأصبح معه ${A(s)} ريالاً. كم ريالاً كان معه؟ (أحل عكسياً)`,a,[s+b,a+10,a+1],'ابدأ من النهاية واطرح ما أُعطي له.',`${A(s)} − ${A(b)} = ${A(a)}`)}];
+// ===== الفصل ٦: طرح الأعداد المكونة من رقمين =====
+const C6=[
+()=>{const a=R(3,9),b=R(1,a-1);return OB(`${A(a*10)} − ${A(b*10)} = ......`,(a-b)*10,[a-b,(a-b)*10+10,(a+b)*10],`استعمل الحقيقة ${A(a)} − ${A(b)} = ${A(a-b)}.`,`${A(a)} عشرات − ${A(b)} عشرات = ${A((a-b)*10)}`)},
+()=>{const a=R(45,99),b=pick([10,20,30]);return OB(`اطرح بالعد التنازلي بالعشرات:\n${A(a)} − ${A(b)} = ......`,a-b,[a-b+1,a-b/10,a+b>99?a-b-10:a+b],'عُدّ عشرات للخلف.',`${A(a)} ← ${[...Array(b/10)].map((_,i)=>A(a-10*(i+1))).join(' ← ')}`)},
+()=>{let a,b;do{a=R(25,99);b=R(11,a-10)}while(a%10<b%10);return OB(`${A(a)} − ${A(b)} = ......`,a-b,[a-b+10,a-b+1,a+b>99?a-b-1:a+b],'اطرح الآحاد، ثم العشرات.',`${A(a)} − ${A(b)} = ${A(a-b)}`)},
+()=>{let a,b;do{a=R(21,99);b=R(2,9)}while(a%10>=b);return OB(`اطرح بإعادة التجميع:\n${A(a)} − ${A(b)} = ......`,a-b,[a-b+10,a-b+1,a-b-1],'الآحاد لا تكفي ← نفك عشرة إلى ١٠ آحاد.',`${A(a)} − ${A(b)} = ${A(a-b)}`)},
+()=>{let a,b;do{a=R(31,99);b=R(12,a-10)}while(a%10>=b%10);return OB(`${A(a)} − ${A(b)} = ......`,a-b,[a-b+10,a-b-10,(Math.floor(a/10)-Math.floor(b/10))*10+Math.abs(a%10-b%10)].filter(x=>x>=0),'إذا كان رقم الآحاد في المطروح أكبر، فأعد التجميع.',`${A(a)} − ${A(b)} = ${A(a-b)}`)},
+()=>{let a,b;do{a=R(31,99);b=R(12,a-5)}while(false);const d=a-b;return OBS(`للتحقق من أن ${A(a)} − ${A(b)} = ${A(d)} نستعمل:`,[`${A(d)} + ${A(b)} = ${A(a)}`,`${A(a)} + ${A(b)} = ${A(a+b)}`,`${A(b)} + ${A(a)} = ${A(a+b)}`,`${A(a)} + ${A(d)} = ${A(a+d)}`],'نجمع الناتج مع العدد المطروح، فيجب أن نحصل على العدد الأول.',`${A(d)} + ${A(b)} = ${A(a)} ✔`)},
+()=>{let a,b;do{a=R(42,98);b=R(12,38)}while(a%10===5||b%10===5);const e=Math.round(a/10)*10-Math.round(b/10)*10;return OB(`قدّر ناتج الطرح بالتقريب إلى أقرب عشرة:\n${A(a)} − ${A(b)}`,e,[e+10,e-10,a-b].filter(x=>x!==e),'قرّب كل عدد إلى أقرب عشرة ثم اطرح.',`${A(Math.round(a/10)*10)} − ${A(Math.round(b/10)*10)} = ${A(e)}`)},
+()=>{const n=pick(NAMES);const a=R(30,60),b=R(11,25);return OBS(`في الحديقة ${C(a,BR)}، طار منها ${C(b,BR)}. أي جملة عددية تمثل المسألة؟`,[`${A(a)} − ${A(b)} = ......`,`${A(a)} + ${A(b)} = ......`,`${A(b)} − ${A(a)} = ......`,`${A(a)} + ...... = ${A(b)}`],'«طار» تعني أن العدد نقص ← طرح.',`${A(a)} − ${A(b)} = ${A(a-b)}`)},
+()=>{const n=pick(NAMES);const a=R(35,90),b=R(12,30);return OB(`مع ${n} ${A(a)} ريالاً، اشترى كتاباً بـ ${A(b)} ريالاً. كم ريالاً بقي معه؟`,a-b,[a+b>99?a-b-10:a+b,a-b+10,a-b+1],'نطرح ثمن الكتاب من المبلغ.',`${A(a)} − ${A(b)} = ${A(a-b)}`)},
+()=>{const a=R(41,95),b=R(11,a-15);return OB(`أوجد العدد المفقود:\n${A(a)} − ...... = ${A(a-b)}`,b,[a,a-b,b+10].filter(x=>x!==b),'اطرح الناتج من العدد الأول.',`${A(a)} − ${A(a-b)} = ${A(b)}`)}];
+return {grade:'الصف الثاني الابتدائي',key:'g2',chapters:[
+ ['الفصل الأول: العدد والأنماط',C1,'الآحاد والعشرات • القيمة المنزلية • قراءة الأعداد • المقارنة والترتيب • الأنماط','🪐'],
+ ['الفصل الثاني: حقائق الجمع واستراتيجياته',C2,'خصائص الجمع • العد التصاعدي • جمع العدد ونفسه • تكوين العشرة','🌍'],
+ ['الفصل الثالث: حقائق الطرح واستراتيجياته',C3,'العد التنازلي • طرح الصفر والكل • العلاقة بين الجمع والطرح • الحقائق المترابطة','🌎'],
+ ['الفصل الرابع: تمثيل البيانات وقراءتها',C4,'جدول الإشارات • التمثيل بالصور والأعمدة • الأكيد والمستحيل','🌕'],
+ ['الفصل الخامس: جمع الأعداد المكونة من رقمين',C5,'جمع العشرات • الجمع بإعادة التجميع • التقدير • جمع ثلاثة أعداد','☀️'],
+ ['الفصل السادس: طرح الأعداد المكونة من رقمين',C6,'طرح العشرات • الطرح بإعادة التجميع • التحقق • التقدير','⭐']]};
+
+})();
+
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const EM=(e,n)=>{let h='';for(let i=0;i<n;i++){h+=e;if(i%10===9&&i<n-1)h+='<br>';else if(i%5===4)h+='&nbsp;&nbsp;'}return '<span class="em">'+h+'</span>'};
+const BT=(t,o)=>'<span class="bt">'+'<i class="r"></i>'.repeat(t)+'<span class="os">'+'<i class="o"></i>'.repeat(o)+'</span></span>';
+const TL=n=>{let x=4,h='';for(let g=0;g<Math.floor(n/5);g++){for(let k=0;k<4;k++)h+=`<line x1="${x+k*9}" y1="2" x2="${x+k*9}" y2="38"/>`;h+=`<line x1="${x-4}" y1="32" x2="${x+31}" y2="8" stroke="#c62828"/>`;x+=46}for(let k=0;k<n%5;k++)h+=`<line x1="${x+k*9}" y1="2" x2="${x+k*9}" y2="38"/>`;return `<svg class="tl" width="${x+(n%5)*9+4}" height="40" stroke="#1f2a30" stroke-width="3">${h}</svg>`};
+const GR=sp=>'<table class="gr">'+sp.split('|').map(r=>{const [l,v]=r.split('=');return `<tr><td>${l}:</td><td><span class="bar">${'<i class="f"></i>'.repeat(+v)}${'<i></i>'.repeat(12-v)}</span></td></tr>`}).join('')+'<tr><td></td><td><span class="ax">'+[0,2,4,6,8,10,12].map(k=>'<b>'+AR(k)+'</b>').join('')+'</span></td></tr></table>';
+const PG=sp=>'<table class="gr">'+sp.split('|').map(r=>{const [l,e,v]=r.split('=');return `<tr><td>${l}:</td><td style="text-align:right">${e.repeat(+v)}</td></tr>`}).join('')+'</table>';
+const tok=s=>String(s).replace(/⟨E:([^:⟩]+):(\d+)⟩/g,(m,e,n)=>EM(e,+n)).replace(/⟨B:(\d+):(\d+)⟩/g,(m,t,o)=>BT(+t,+o)).replace(/⟨T:(\d+)⟩/g,(m,n)=>TL(+n)).replace(/⟨G:([^⟩]+)⟩/g,(m,x)=>GR(x)).replace(/⟨P:([^⟩]+)⟩/g,(m,x)=>PG(x)).replace(/⟦([^/⟧]+)\/([^⟧]+)⟧/g,'<span class="frc"><i>$1</i><i>$2</i></span>').replace(/⟪([^^⟫]+)\^([^⟫]+)⟫/g,'$1<sup>$2</sup>');
+const fq=s=>{const p=String(s).split('\n');return tok(p[0])+(p.length>1?'<span class="big">'+p.slice(1).map(tok).join('<br>')+'</span>':'')};
+const WR=g=>()=>{const x=g();const o=shuf(x.opts.map((t,i)=>[t,i]));return{q:fq(x.q),opts:o.map(z=>tok(z[0])),ans:o.findIndex(z=>z[1]===0),hint:tok(x.hint),sol:tok(x.sol),one:x.opts.some(t=>String(t).length>18)?1:0}};
+const CH=BANK.chapters.map(c=>c[1].map(WR));const [C1,C2,C3,C4,C5,C6]=CH;
+const ST=BANK.chapters.map((c,i)=>({k:'c'+(i+1),pdf:'g2-ch'+(i+1)+'.pdf',t:c[0].split(':').slice(1).join(':').trim(),d:c[2],i:c[3],c:'p'+(i+1),g:CH[i]})).concat([{k:'mx',t:'🏆 التحدي الكبير',d:'أسئلة منوّعة من كل الفصول – استعد للاختبار ونافس',i:'🚀',c:'pmx',g:null}]);
+
+const NQ=10,NT=20;
+let S=null;
+const starsOf=p=>p>=90?3:p>=70?2:p>=50?1:0;
+const starTxt=n=>'⭐'.repeat(n)+'☆'.repeat(3-n);
+
+function home(){
+ const best=store.get('best',{}),name=store.get('name','');
+ const tot=ST.reduce((s,x)=>s+(best[x.k]||0),0);
+ $('app').innerHTML=`<div class="hdr"><div class="rk">🚀</div><h1>رحلة الكواكب</h1><p>مراجعة الرياضيات • الصف الثاني الابتدائي</p><p>الفصل الدراسي الأول ١٤٤٨هـ</p><a class="brand" href="https://tamayuz-edu.com/" target="_blank" rel="noopener">⭐ منصة التميز التعليمية</a></div>
+ <div class="card"><div class="name"><span style="font-size:26px">👦</span><input id="nm" placeholder="اكتب اسمك يا بطل" maxlength="40" value="${name.replace(/"/g,'&quot;')}"></div></div>
+ <div class="pl">${ST.map((x,i)=>`<button class="pc ${x.c}" data-i="${i}"><span class="pi">${x.i}</span><b>${x.k!=='mx'?'كوكب '+x.t:x.t}</b><small>${x.d}</small><span class="ss">${starTxt(best[x.k]||0)}</span></button>`).join('')}</div>
+ <div class="tot">مجموع نجومك: ${A(tot)} من ${A(ST.length*3)} ⭐</div>
+ <div class="card"><b style="font-size:19px">كيف نلعب؟ 🎮</b><ol class="how"><li>اختر كوكباً، ثم <b>🎮 تدريب</b> أو <b>📝 اختبار الفصل</b>.</li><li>إذا أخطأت يظهر لك تلميح، وتحاول مرة ثانية.</li><li>الإجابة من أول مرة = ١٠ نقاط، ومن ثاني مرة = ٥ نقاط.</li><li>الأسئلة تتغيّر في كل مرة، فالعب أكثر من مرة وتدرّب!</li><li>في النهاية أرسل نتيجتك لمعلمك 📲</li></ol></div>
+ <div class="foot">من إعداد <b>منصة التميز التعليمية</b><br>اختبارات محاكية وأوراق عمل مجانية للمعلمين:<br><a href="https://tamayuz-edu.com/#p=free" target="_blank" rel="noopener">tamayuz-edu.com</a></div>`;
+ $('nm').oninput=e=>store.set('name',e.target.value.trim());
+ document.querySelectorAll('.pc').forEach(b=>b.onclick=()=>menu(+b.dataset.i));
+ scrollTo(0,0);
+}
+function gen(st,N){const gs=st.g?st.g:CH;let out=[],seen=new Set(),g=0;
+ const push=x=>{const k=x.q+'|'+x.opts[x.ans];if(seen.has(k))return false;seen.add(k);out.push(x);return true};
+ if(st.g){const order=[];while(order.length<N*4)order.push(...shuf(st.g.map((_,i)=>i)));let i=0;while(out.length<N&&g++<2000)push(st.g[order[i++%order.length]]())}
+ else{let i=0;while(out.length<N&&g++<2000){push(pick(gs[i%gs.length])());i++}out=shuf(out)}
+ return out}
+function menu(i){const st=ST[i],best=store.get('best',{}),tb=store.get('tbest',{});const ttl=st.k!=='mx'?'كوكب '+st.t:st.t;
+ $('app').innerHTML=`<div class="top"><button id="bk">🏠</button><h2>${ttl}</h2><span></span></div>
+ <div class="card" style="text-align:center"><div style="font-size:56px">${st.i}</div><p style="margin:4px 0 10px;font-size:16px;line-height:1.8">${st.d}</p>
+ <button class="nx g" id="mT">🎮 تدريب <small style="font-weight:500">(${A(NQ)} أسئلة مع تلميحات)</small></button><div style="margin:4px 0 6px">${starTxt(best[st.k]||0)}</div>
+ <button class="nx" id="mX">📝 ${st.k!=='mx'?'اختبار الفصل':'الاختبار الشامل'} <small style="font-weight:500">(${A(NT)} سؤالاً بدون تلميحات)</small></button><div style="margin:6px 0 10px;color:#555">${tb[st.k]!=null?'أفضل درجة: <b>'+A(tb[st.k])+' / '+A(NT)+'</b>':'لم تختبر بعد'}</div>
+ ${st.pdf?`<a class="nx" style="display:block;text-decoration:none;background:#6b7a90;box-shadow:0 5px 0 #46526a;line-height:56px;padding:0" href="${st.pdf}" target="_blank" rel="noopener">🖨️ للمعلم: الاختبار الورقي + التظليل</a>`:''}</div>`;
+ $('bk').onclick=home;$('mT').onclick=()=>start(i,'p');$('mX').onclick=()=>start(i,'t');scrollTo(0,0)}
+function start(i,mode){const st=ST[i],N=mode==='t'?NT:NQ;S={i,st,mode,N,qs:gen(st,N),n:0,pts:0,first:0,tries:0,wrong:[],done:false};q()}
+function q(){
+ const x=S.qs[S.n],NQ=S.N,pct=S.n/NQ*100;
+ $('app').innerHTML=`<div class="top"><button id="bk">🏠</button><h2>${S.mode==='t'?'📝 ':''}${S.st.k!=='mx'?'كوكب '+S.st.t:S.st.t}</h2><span class="sc">${S.mode==='t'?A(S.n)+'/'+A(NQ):A(S.pts)+' ⭐'}</span></div>
+ <div class="track"><i style="width:${pct}%"></i><span style="inset-inline-start:calc(${pct}% - ${pct>5?30:0}px)">🚀</span></div>
+ <div class="qn">السؤال ${A(S.n+1)} من ${A(NQ)}</div>
+ <div class="card"><div class="q">${x.q}</div><div class="ops ${x.one||x.opts.some(o=>o.length>14)?'one':''}" id="ops">${x.opts.map((o,j)=>`<button class="op" data-j="${j}">${o}</button>`).join('')}</div><div id="fb"></div></div>`;
+ $('bk').onclick=()=>{if(confirm('ترجع للكواكب؟ بتضيع نتيجة هذي الجولة.'))home()};
+ S.tries=0;S.lock=false;
+ document.querySelectorAll('.op').forEach(b=>b.onclick=()=>ansr(b));
+}
+function ansr(b){
+ if(S.lock)return;const x=S.qs[S.n],j=+b.dataset.j,NQ=S.N;S.tries++;
+ if(S.mode==='t'){S.lock=true;document.querySelectorAll('.op').forEach(o=>o.disabled=true);const ok=j===x.ans;if(ok){b.classList.add('y');S.pts++;S.first++}else{b.classList.add('n');S.wrong.push([S.n,x,j]);document.querySelectorAll('.op')[x.ans].classList.add('y')}
+  $('fb').innerHTML=`<div class="fb ${ok?'s':'w'}"><b>${ok?'✓ إجابة صحيحة':'✗ إجابة خاطئة'}</b></div><button class="nx" id="nx">${S.n<NQ-1?'السؤال التالي ←':'شوف درجتي 🏁'}</button>`;$('nx').onclick=next;return}
+ if(j===x.ans){b.classList.add('y');S.lock=true;const g=S.tries===1?10:5;S.pts+=g;if(S.tries===1)S.first++;
+  document.querySelectorAll('.op').forEach(o=>o.disabled=true);
+  $('fb').innerHTML=`<div class="fb s"><b>${pick(['أحسنت! 🌟','بطل! 👏','ممتاز! 🎉','رائع! 🚀'])}</b> +${A(g)} نقاط<br>${x.sol}</div><button class="nx" id="nx">${S.n<NQ-1?'السؤال التالي ←':'شوف نتيجتي 🏁'}</button>`;
+  $('nx').onclick=next;burst(4);
+ }else{b.classList.add('n','shake');b.disabled=true;
+  if(S.tries===1){$('fb').innerHTML=`<div class="fb h"><b>💡 تلميح:</b> ${x.hint}<br>حاول مرة ثانية 💪</div>`}
+  else{S.lock=true;document.querySelectorAll('.op').forEach(o=>{o.disabled=true;if(+o.dataset.j===x.ans)o.classList.add('y')});
+   $('fb').innerHTML=`<div class="fb w"><b>الإجابة الصحيحة:</b> ${x.opts[x.ans]}<br><b>طريقة الحل:</b> ${x.sol}</div><button class="nx" id="nx">${S.n<NQ-1?'السؤال التالي ←':'شوف نتيجتي 🏁'}</button>`;$('nx').onclick=next}
+ }
+}
+function next(){S.n++;if(S.n<S.N)q();else (S.mode==='t'?endT():end())}
+function end(){
+ const NQ=S.N,pct=Math.round(S.pts/(NQ*10)*100),st=starsOf(pct),best=store.get('best',{});if(st>(best[S.st.k]||0)){best[S.st.k]=st;store.set('best',best)}
+ const name=store.get('name','')||'';const title=S.st.k!=='mx'?'كوكب '+S.st.t:'التحدي الكبير';
+ const msg=`نتيجتي في «رحلة الكواكب» 🚀\nمراجعة رياضيات الصف الثاني\n${name?'الطالب: '+name+'\n':''}${title}: ${A(S.pts)} من ${A(NQ*10)} نقطة (${A(pct)}٪)\n${starTxt(st)}\nأجبت من أول محاولة: ${A(S.first)} من ${A(NQ)}\n\nجرّبها أنت بعد 👇\nhttps://tamayuz-edu.com/math2.html`;
+ $('app').innerHTML=`<div class="top"><button id="bk">🏠</button><h2>${title}</h2><span class="sc">${A(S.pts)} ⭐</span></div>
+ <div class="card end"><div style="font-size:60px">${st===3?'🏆':st===2?'🥈':st===1?'🎖️':'💪'}</div><div class="stars">${starTxt(st)}</div><div class="pts">${A(S.pts)} / ${A(NQ*10)}</div>
+ <p>${st===3?'ممتاز يا بطل! وصلت الكوكب بأعلى نتيجة 🚀':st===2?'رائع! باقي خطوة وتوصل للقمة 🌟':st===1?'زين! تدرّب مرة ثانية وتتحسن 💪':'لا بأس، العب مرة ثانية والأسئلة بتتغير 👍'}</p>
+ <p>أجبت من أول محاولة: <b>${A(S.first)}</b> من ${A(NQ)}</p>
+ <div class="row"><button class="nx g" id="ag">🔄 العب مرة ثانية</button><button class="nx" id="hm">🪐 الكواكب</button></div>
+ <div class="row"><button class="nx wa" id="wa">📲 أرسل نتيجتي لمعلمي</button><button class="nx" id="cp" style="background:#6b7a90;box-shadow:0 5px 0 #46526a">📋 نسخ النتيجة</button></div></div>
+ <div class="foot">منصة التميز التعليمية • <a href="https://tamayuz-edu.com/#p=free" target="_blank" rel="noopener">tamayuz-edu.com</a></div>`;
+ $('bk').onclick=home;$('hm').onclick=home;$('ag').onclick=()=>start(S.i,'p');
+ $('wa').onclick=()=>open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+ $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(msg);toast('✓ تم نسخ النتيجة')}catch(e){prompt('انسخ النتيجة:',msg)}};
+ if(st>=2)burst(30);scrollTo(0,0);
+}
+function endT(){const NQ=S.N,sc=S.pts,pct=Math.round(sc/NQ*100),st=starsOf(pct),tb=store.get('tbest',{});if(tb[S.st.k]==null||sc>tb[S.st.k]){tb[S.st.k]=sc;store.set('tbest',tb)}
+ const name=store.get('name','')||'',title=(S.st.k!=='mx'?'اختبار الفصل: ':'')+S.st.t;
+ const msg=`نتيجتي في «رحلة الكواكب» 🚀\nرياضيات الصف الثاني\n${name?'الطالب: '+name+'\n':''}📝 ${title}\nالدرجة: ${A(sc)} من ${A(NQ)} (${A(pct)}٪)\n${starTxt(st)}\n\nhttps://tamayuz-edu.com/math2.html`;
+ $('app').innerHTML=`<div class="top"><button id="bk">🏠</button><h2>📝 ${title}</h2><span></span></div>
+ <div class="card end"><div style="font-size:60px">${st===3?'🏆':st===2?'🥈':st===1?'🎖️':'💪'}</div><div class="pts">${A(sc)} / ${A(NQ)}</div><div class="stars">${starTxt(st)}</div>
+ <p>${pct>=90?'ممتاز! أنت جاهز للاختبار 🚀':pct>=70?'جيد جداً! راجع أخطاءك تحت 🌟':pct>=50?'جيد، تحتاج تدريب أكثر 💪':'تدرّب في وضع التدريب ثم اختبر مرة ثانية 👍'}</p>
+ <div class="row"><button class="nx g" id="ag">🔄 اختبار جديد</button><button class="nx" id="tr">🎮 تدريب</button></div>
+ <div class="row"><button class="nx wa" id="wa">📲 أرسل درجتي لمعلمي</button><button class="nx" id="cp" style="background:#6b7a90;box-shadow:0 5px 0 #46526a">📋 نسخ الدرجة</button></div></div>
+ ${S.wrong.length?`<div class="card"><b style="font-size:19px">مراجعة أخطائك (${A(S.wrong.length)})</b>${S.wrong.map(([n,x,j])=>`<div class="fb w" style="margin-top:10px"><div style="font-weight:700">س${A(n+1)}: ${x.q}</div>إجابتك: ${x.opts[j]}<br><b style="color:#1f9d55">الصحيحة: ${x.opts[x.ans]}</b><br><small>${x.sol}</small></div>`).join('')}</div>`:''}
+ <div class="foot">منصة التميز التعليمية • <a href="https://tamayuz-edu.com/#p=free" target="_blank" rel="noopener">tamayuz-edu.com</a></div>`;
+ $('bk').onclick=home;$('ag').onclick=()=>start(S.i,'t');$('tr').onclick=()=>start(S.i,'p');
+ $('wa').onclick=()=>open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+ $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(msg);toast('✓ تم نسخ الدرجة')}catch(e){prompt('انسخ الدرجة:',msg)}};
+ if(st>=2)burst(30);scrollTo(0,0)}
+function burst(n){for(let i=0;i<n;i++){const e=document.createElement('span');e.className='cf';e.textContent=pick(['⭐','✨','🎉','🌟']);e.style.left=R(0,95)+'%';e.style.animationDelay=(Math.random()*.6)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}}
+window.__T={C1,C2,C3,C4,C5};window.__B=BANK;
+home();
+})();
+</script>
+</body>
+</html>
