@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلة الكواكب – مراجعة رياضيات الصف الأول | منصة التميز التعليمية</title>
+<meta name="description" content="لعبة مراجعة مجانية لرياضيات الصف الأول الابتدائي – الفصل الدراسي الأول ١٤٤٨هـ، أسئلة متجددة في كل مرة، من منصة التميز التعليمية.">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--navy:#1d3557;--sky:#0f1e3d;--gold:#f2c14e;--ok:#1f9d55;--bad:#d64545;--card:#fff;--soft:#eef4fb;--line:#d5e2ef}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:var(--sky);color:var(--navy);min-height:100vh;
+background-image:radial-gradient(circle at 15% 20%,#fff8 1px,transparent 2px),radial-gradient(circle at 70% 10%,#fff6 1px,transparent 2px),radial-gradient(circle at 40% 60%,#fff5 1px,transparent 2px),radial-gradient(circle at 85% 75%,#fff7 1px,transparent 2px),linear-gradient(#0f1e3d,#1e3a6e);background-size:180px 180px,230px 230px,200px 200px,260px 260px,100% 100%;background-attachment:fixed}
+.wrap{max-width:720px;margin:auto;padding:14px 14px 40px}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+.hdr{text-align:center;color:#fff;padding:10px 0 6px}
+.hdr .rk{font-size:56px;display:inline-block;animation:fl 2.4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px) rotate(-4deg)}}
+.hdr h1{margin:4px 0 2px;font-size:30px}
+.hdr p{margin:2px 0;opacity:.9}
+.brand{display:inline-block;margin-top:8px;background:#ffffff1f;border:1px solid #ffffff40;color:#fff;border-radius:20px;padding:4px 14px;font-size:14px;text-decoration:none}
+.card{background:var(--card);border-radius:20px;padding:16px;margin:14px 0;box-shadow:0 6px 0 #0003}
+.name{display:flex;gap:8px;align-items:center}
+.name input{flex:1;font:inherit;font-size:18px;padding:10px 12px;border:2px solid var(--line);border-radius:14px}
+.pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:620px){.pl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pc{border:0;border-radius:20px;padding:14px 10px 12px;color:#fff;text-align:center;box-shadow:0 6px 0 #0004;position:relative;min-height:150px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pc:active{transform:translateY(3px);box-shadow:0 3px 0 #0004}
+.pc .pi{font-size:44px;line-height:1}
+.pc b{font-size:17px;line-height:1.35}
+.pc small{opacity:.95;font-size:13px;line-height:1.4}
+.pc .ss{margin-top:auto;font-size:20px;letter-spacing:2px}
+.p1{background:linear-gradient(135deg,#ff8a5b,#e0503c)}.p2{background:linear-gradient(135deg,#4fc3f7,#1e88e5)}.p3{background:linear-gradient(135deg,#81c784,#2e9d4f)}
+.p4{background:linear-gradient(135deg,#ba8cf2,#7b4fd6)}.p5{background:linear-gradient(135deg,#ffcf5c,#e09a10)}.p6{background:linear-gradient(135deg,#f06292,#c2185b)}
+.p6{background:linear-gradient(135deg,#4dd0c4,#13897d)}.pmx{background:linear-gradient(135deg,#f06292,#c2185b);grid-column:1/-1;min-height:110px}
+.tot{text-align:center;color:#fff;font-size:17px;margin-top:6px}
+.top{display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:6px}
+.top button{background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:14px;padding:8px 14px}
+.top h2{flex:1;margin:0;font-size:19px;text-align:center}
+.top .sc{background:var(--gold);color:var(--navy);border-radius:14px;padding:6px 12px;font-weight:800}
+.track{position:relative;height:34px;background:#ffffff1a;border-radius:20px;margin:6px 0 4px;overflow:hidden}
+.track i{position:absolute;inset-block:0;inset-inline-start:0;background:linear-gradient(90deg,#f2c14e,#ffdf8a);border-radius:20px;transition:width .5s}
+.track span{position:absolute;top:1px;font-size:26px;transition:inset-inline-start .5s;transform:scaleX(-1)}
+.qn{color:#fff;text-align:center;font-size:15px;opacity:.9}
+.q{font-size:22px;font-weight:700;line-height:1.8;text-align:center;margin:4px 0 14px}
+.q .big{font-size:34px;letter-spacing:1px;display:block;margin-top:6px}
+.q .grid{display:inline-grid;gap:4px;font-size:28px;line-height:1;margin:8px auto;padding:8px;background:var(--soft);border-radius:14px}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ops.one{grid-template-columns:1fr}
+.op{min-height:64px;border:3px solid var(--line);background:#fff;border-radius:16px;font-size:23px;font-weight:700;color:var(--navy);box-shadow:0 5px 0 var(--line);padding:6px 8px;line-height:1.5}
+.op:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.op.y{border-color:var(--ok);background:#e6f6ec;box-shadow:0 5px 0 var(--ok)}
+.op.n{border-color:var(--bad);background:#fdecec;box-shadow:none;opacity:.75}
+.op:disabled{cursor:default}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.fb{border-radius:16px;padding:12px 14px;margin-top:14px;font-size:18px;line-height:1.8}
+.fb.h{background:#fff6dc;border:2px dashed var(--gold)}
+.fb.s{background:#e9f7ef;border:2px solid #9fd9b3}
+.fb.w{background:#fdecec;border:2px solid #f2b3b3}
+.fb b{font-size:20px}
+.nx{display:block;width:100%;margin-top:14px;min-height:56px;border:0;border-radius:16px;background:var(--navy);color:#fff;font-size:20px;font-weight:800;box-shadow:0 5px 0 #0b1a30}
+.nx.g{background:var(--gold);color:var(--navy);box-shadow:0 5px 0 #b8891a}
+.end{text-align:center}
+.end .stars{font-size:54px;letter-spacing:6px;margin:6px 0}
+.end .pts{font-size:40px;font-weight:800}
+.end p{font-size:18px;line-height:1.8;margin:6px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}.row .nx{font-size:17px;min-height:52px}
+.wa{background:#25d366;box-shadow:0 5px 0 #128c4a}
+.how{font-size:16px;line-height:1.9;margin:0;padding-inline-start:22px}
+.foot{text-align:center;color:#fff;opacity:.9;font-size:14px;line-height:1.9;margin-top:18px}
+.foot a{color:var(--gold)}
+.cf{position:fixed;top:-30px;font-size:26px;pointer-events:none;animation:cf 2.4s ease-in forwards;z-index:9}@keyframes cf{to{transform:translateY(110vh) rotate(540deg)}}
+.toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:var(--navy);color:#fff;border-radius:14px;padding:10px 18px;opacity:0;transition:.3s;pointer-events:none}.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.vs{display:inline-flex;flex-direction:column;gap:6px;font-size:1.6em;line-height:1.1;vertical-align:middle}.big .vs{font-size:1.4em}.vs b{font-weight:normal}.em{display:inline-block;text-align:right;font-size:1.2em;line-height:1.6;letter-spacing:1px}.big .em{font-size:.62em;letter-spacing:0}.bt{display:inline-flex;gap:7px;align-items:flex-end;direction:ltr;vertical-align:middle}.bt .r{display:block;width:13px;height:110px;background:repeating-linear-gradient(#90caf9 0 10px,#1565c0 10px 11px);border:1px solid #1565c0}.bt .os{display:flex;flex-direction:column-reverse;flex-wrap:wrap;height:65px;gap:3px;margin-right:10px}.bt .o{display:block;width:12px;height:12px;background:#ffcc80;border:1px solid #e65100}.tl{vertical-align:middle}.gr{margin:6px auto;border-collapse:collapse;font-size:1.05em}.big .gr{font-size:.8em}.gr td{padding:2px 4px;white-space:nowrap}.bar{display:inline-flex;direction:rtl;border-right:2px solid #333}.bar i{display:block;width:12px;height:16px;border:1px solid #bbb;background:#f6f6f6}.bar i.f{background:#81c784}.ax{display:inline-flex;direction:rtl;font-size:.7em;margin-right:-12px}.ax b{width:24px;text-align:center;font-weight:normal}
+.frc{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 3px;font-size:.92em}.frc i{font-style:normal;padding:0 3px}.frc i:first-child{border-bottom:2.5px solid currentColor}
+sup{font-size:.6em}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+
+
+
+
+
+const store={get(k,d){try{const v=localStorage.getItem('tmz-g1-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('tmz-g1-'+k,JSON.stringify(v))}catch(e){}}};
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
+// خيارات قريبة من الإجابة
+let s0=(Date.now()%2147483000)+1;const rnd=()=>{s0=(s0*16807)%2147483647;return s0/2147483647};
+const seed=v=>{s0=v};
+const A=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace(/\./g,'٫');
+const R=(a,b)=>a+Math.floor(rnd()*(b-a+1));
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const NAMES=['سعد','فهد','خالد','عبدالله','محمد','فيصل','سلمان','ناصر','عمر','يوسف','ماجد','تركي','بدر','راكان','زياد','مشعل'];
+// distractors: unique, non-negative, != ans
+const near=(ans,extra=[],step=1)=>{const c=[];const add=x=>{if(typeof x==='number'&&isFinite(x)&&x>=0&&x!==ans&&!c.includes(x)&&Number.isInteger(x*100))c.push(Math.round(x*1000)/1000)};
+ extra.forEach(add);shuf([ans+step,ans-step,ans+10*step,ans-10*step,ans+2*step,ans-2*step,ans+100*step,ans-100*step,ans+5*step]).forEach(x=>{if(c.length<3)add(x)});return c.slice(0,3)};
+// item: [q, [correct, w1, w2, w3]] — numbers formatted
+const it=(q,ans,wr,fmt=A)=>[q,[ans,...wr.slice(0,3)].map(fmt)];
+const its=(q,opts)=>[q,opts];
+// build N items cycling through generators, unique by question text
+function make(gens,N=20){const out=[],seen=new Set();let i=0,guard=0;const order=[];while(order.length<N*3)order.push(...shuf(gens.map((_,k)=>k)));
+ while(out.length<N&&guard<5000){guard++;const g=gens[order[i++%order.length]];const x=g();const key=x[0]+'|'+x[1][0];if(seen.has(key))continue;
+  if(new Set(x[1]).size!==x[1].length||x[1].length<2)continue;seen.add(key);out.push(x)}
+ if(out.length<N)throw new Error('not enough items');return out}
+// object-style items (for shared game+paper banks)
+const ob=(q,ans,wr,hint,sol,fmt=A)=>({q,opts:[ans,...wr.slice(0,3)].map(fmt),hint,sol});
+const obs=(q,opts,hint,sol)=>({q,opts,hint,sol});
+const dec=(n,d=2)=>{let s=(n/10**d).toFixed(d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return A(s)}; // n integer scaled by 10^d
+const fr=(a,b)=>`⟦${A(a)}/${A(b)}⟧`;
+const ex=(b,e)=>`⟪${A(b)}^${A(e)}⟫`;
+const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a/gcd(a,b)*b;
+const uq=a=>a.filter((x,i)=>a.indexOf(x)===i);
+function makeO(gens,N=20){const out=[],seen=new Set();let i=0,guard=0;const order=[];while(order.length<N*4)order.push(...shuf(gens.map((_,k)=>k)));
+ while(out.length<N&&guard<8000){guard++;const x=gens[order[i++%order.length]]();const key=x.q+'|'+x.opts[0];if(seen.has(key))continue;
+  if(new Set(x.opts).size!==x.opts.length||x.opts.length<2||x.opts.some(o=>/NaN|undefined|-/.test(o)))continue;seen.add(key);out.push([x.q,x.opts])}
+ if(out.length<N)throw new Error('not enough');return out}
+
+const BANK=(()=>{
+const WD=['صفر','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر','عشرون'];
+const OB=(q,ans,wr,h,so)=>ob(q,ans,uq(wr.filter(x=>typeof x==='number'&&x!==ans&&x>=0&&isFinite(x))),h,so);
+const OBS=(q,o,h,so)=>obs(q,uq(o),h,so);
+const E=(e,n)=>`⟨E:${e}:${n}⟩`,E1=e=>`⟨E:${e}:1⟩`;
+const IT=['🍎','⭐','🐟','🌸','🎈','🚗','⚽','🐥','🍪','🦋'];
+const NE=(n,lo=0,hi=20)=>[n+1,n-1,n+2,n-2].filter(x=>x>=lo&&x<=hi&&x!==n);
+const CMP2=(a,b,k)=>k==='أكثر'?(a>b?'المجموعة الأولى':'المجموعة الثانية'):(a<b?'المجموعة الأولى':'المجموعة الثانية');
+const SETS=[['🐱','🐶','🐰','🐮',['🚗','السيارة'],'الحيوانات'],['🍎','🍌','🍇','🍊',['✏️','القلم'],'الفواكه'],['🚗','🚌','🚲','✈️',['🍎','التفاحة'],'وسائل النقل'],['✏️','📏','📕','✂️',['🐱','القطة'],'الأدوات المدرسية'],['⚽','🏀','🎾','🏐',['🍌','الموزة'],'الكرات']];
+// ===== الفصل ١: المقارنة والتصنيف =====
+const C1=[
+()=>{const S=pick(SETS);const its=shuf(S.slice(0,4)).slice(0,3);const all=shuf([...its,S[4][0]]);return OBS(`أيّها لا ينتمي إلى المجموعة؟\n⟨R:${all.join(',')}⟩`,[E1(S[4][0]),...its.map(E1)],`ثلاثة منها من ${S[5]}.`,`${S[4][1]} ليست من ${S[5]}`)},
+()=>{const c=pick([['🔴','🔵','اللون'],['🔴','🟥','الشكل']]);const a=R(2,4),b=R(2,4);return OBS(`صنّفنا ${E(c[0],a)} معاً، و ${E(c[1],b)} معاً.\nصنّفنا حسب:`,[c[2],c[2]==='اللون'?'الشكل':'اللون','الحجم'],'انظر: ما الذي اختلف بين المجموعتين؟',`صنّفنا حسب ${c[2]}`)},
+()=>{const g=pick([[['🍎','🍓','🍒'],['🍌','الموزة'],'الأحمر'],[['🍌','🌽','⭐'],['🍇','العنب'],'الأصفر'],[['🥦','🥒','🍀'],['🍊','البرتقالة'],'الأخضر']]);const all=shuf([...g[0],g[1][0]]);return OBS(`أيّها لونه مختلف؟\n⟨R:${all.join(',')}⟩`,[E1(g[1][0]),...g[0].map(E1)],`ابحث عن الشيء الذي ليس لونه ${g[2]}.`,`${g[1][1]} لونها مختلف`)},
+()=>{const e=pick(IT);let a,b;do{a=R(1,5);b=R(1,5)}while(a===b);const k=pick(['أكثر','أقل']);return OBS(`أي المجموعتين ${k}؟\nالأولى: ${E(e,a)}\nالثانية: ${E(e,b)}`,[CMP2(a,b,k),CMP2(a,b,k)==='المجموعة الأولى'?'المجموعة الثانية':'المجموعة الأولى','متساويتان'],'صِل كل شيء بشيء من المجموعة الأخرى، والتي يبقى فيها شيء هي الأكثر.',`الأولى ${A(a)} ، الثانية ${A(b)}`)},
+()=>{const e=pick(IT),f=pick(IT.filter(x=>x!==e));const a=R(2,5);const eq=pick([0,1]);const b=eq?a:pick([a-1,a+1].filter(x=>x>=1&&x<=6));return OBS(`هل المجموعتان متساويتان؟\n${E(e,a)}\n${E(f,b)}`,[eq?'نعم، متساويتان':'لا، غير متساويتين',eq?'لا، غير متساويتين':'نعم، متساويتان'],'صِل كل شيء بشيء من المجموعة الأخرى.',`${A(a)} و ${A(b)}`)},
+()=>{const e=pick(IT);const a=R(3,6),b=R(1,a-1);return OB(`كم ${E1(e)} نضيف إلى المجموعة الثانية لتصبح مساوية للأولى؟\nالأولى: ${E(e,a)}\nالثانية: ${E(e,b)}`,a-b,[a,b,a-b+1],'عُدّ ما ينقص المجموعة الثانية.',`${A(b)} + ${A(a-b)} = ${A(a)}`)},
+()=>{const p=pick([['🐘','🐭','الفيل'],['🌳','🌱','الشجرة'],['🚌','🚗','الحافلة']]);return OBS(`أيّهما أكبر حجماً؟\n⟨R:${shuf([p[0],p[1]]).join(',')}⟩`,[E1(p[0]),E1(p[1])],'قارن حجم الشيئين.',`${p[2]} أكبر`)}];
+// ===== الفصل ٢: الأعداد حتى ٥ =====
+const C2=[
+()=>{const e=pick(IT),n=R(1,5);return OB(`كم ${E1(e)} في الصورة؟\n${E(e,n)}`,n,NE(n,0,6),'أشِر إلى كل صورة وعُدّ: واحد، اثنان، ثلاثة...',`العدد = ${A(n)}`)},
+()=>{const n=R(1,5);return OBS(`العدد «${WD[n]}» يُكتب:`,[A(n),...shuf([0,1,2,3,4,5].filter(x=>x!==n)).slice(0,3).map(A)],'تذكّر شكل الرقم.',`${WD[n]} = ${A(n)}`)},
+()=>{const n=R(1,5);return OBS(`العدد ${A(n)} يُقرأ:`,[WD[n],...shuf([1,2,3,4,5].filter(x=>x!==n)).slice(0,2).map(x=>WD[x])],'اقرأ الرقم.',`${A(n)} = ${WD[n]}`)},
+()=>{const e=pick(IT),n=R(1,5);const others=shuf([1,2,3,4,5].filter(x=>x!==n)).slice(0,3);return OBS(`أي مجموعة فيها ${A(n)}؟`,[E(e,n),...others.map(x=>E(e,x))],`عُدّ كل مجموعة حتى تجد ${A(n)}.`,`${E(e,n)} = ${A(n)}`)},
+()=>{const it=pick([['🍎','تفاحة','الطبق'],['🐟','سمكة','الحوض'],['🍪','قطعة حلوى','العلبة']]);return OB(`${it[2]} فارغ، لا يوجد فيه شيء.\nكم ${it[1]} في ${it[2]}؟`,0,[1,2,5],'الصفر يعني لا شيء.',`لا شيء = ٠`)},
+()=>{const n=pick(NAMES);const a=R(1,3),b=R(1,5-a);const w=['','بطة واحدة','بطتان','٣ بطات','٤ بطات'];return OB(`في البركة ${w[a]}، وجاءت ${w[b]}.\nكم بطة في البركة الآن؟ (ارسم صورة)`,a+b,NE(a+b,0,6),'ارسم البطات ثم عُدّها كلها.',`${A(a)} و ${A(b)} = ${A(a+b)}`)},
+()=>{const n=R(1,4);return OB(`ما العدد الذي يأتي بعد ${A(n)}؟`,n+1,[n-1,n+2,n].filter(x=>x>=0),'عُدّ: ١ ، ٢ ، ٣ ، ٤ ، ٥',`${A(n)} ثم ${A(n+1)}`)},
+()=>{const e=pick(IT),n=R(0,5);const t=R(1,5);return OB(`أي عدد يدل على عدد الصور؟\n${n?E(e,n):'(لا توجد صور)'}`,n,NE(n,0,6).concat([t]),'عُدّ الصور، وإذا لم يوجد شيء فالعدد صفر.',`العدد = ${A(n)}`)}];
+// ===== الفصل ٣: الموقع والنمط =====
+const ST=[['🐦','🌳','العصفور','الشجرة'],['☁️','🏠','السحابة','البيت'],['⭐','🌙','النجمة','القمر'],['🎈','🧒','البالون','الولد']];
+const C3=[
+()=>{const s=pick(ST);const k=pick([0,1]);return OBS(`أين ${k?s[3]:s[2]}؟\n⟨V:${s[0]},${s[1]}⟩`,[k?`تحت ${s[2]}`:`فوق ${s[3]}`,k?`فوق ${s[2]}`:`تحت ${s[3]}`],'انظر: أيهما في الأعلى؟',k?`${s[3]} تحت ${s[2]}`:`${s[2]} فوق ${s[3]}`)},
+()=>{const t=shuf([['🍎','التفاحة'],['⚽','الكرة'],['🚗','السيارة'],['🐱','القطة'],['⭐','النجمة']]).slice(0,3);const pos=['الأعلى','الأوسط','الأسفل'];const k=R(0,2);return OBS(`ما الذي في ${pos[k]}؟\n⟨V:${t.map(x=>x[0]).join(',')}⟩`,[E1(t[k][0]),...t.filter((_,i)=>i!==k).map(x=>E1(x[0]))],'أعلى ثم أوسط ثم أسفل.',`${pos[k]}: ${t[k][1]}`)},
+()=>{const t=shuf([['🍎','التفاحة'],['⚽','الكرة'],['🚗','السيارة'],['🐱','القطة']]).slice(0,3);const pos=['الأعلى','الأوسط','الأسفل'];const k=R(0,2);return OBS(`أين ${t[k][1]}؟\n⟨V:${t.map(x=>x[0]).join(',')}⟩`,[`في ${pos[k]}`,...pos.filter((_,i)=>i!==k).map(x=>'في '+x)],'انظر إلى ترتيب الصور من الأعلى إلى الأسفل.',`${t[k][1]} في ${pos[k]}`)},
+()=>{const n=R(2,9);const k=pick(['قبل','بعد']);return OB(`ما العدد الذي يأتي ${k} ${A(n)}؟`,k==='قبل'?n-1:n+1,[k==='قبل'?n+1:n-1,n,k==='قبل'?n-2:n+2].filter(x=>x>=0),k==='قبل'?'العدد الذي قبله أصغر بواحد.':'العدد الذي بعده أكبر بواحد.',k==='قبل'?A(n-1):A(n+1))},
+()=>{const ty=pick(['AB','ABB','AAB','ABC']);const P=shuf(['🔴','🔵','🟡','🟢','⭐','🔺']).slice(0,3);const u={AB:[0,1],ABB:[0,1,1],AAB:[0,0,1],ABC:[0,1,2]}[ty];const L=u.length;const seq=[...Array(L*2+R(0,L-1))].map((_,i)=>u[i%L]);const nx=u[seq.length%L];return OBS(`ما الشكل التالي في النمط؟\n⟨R:${seq.map(i=>P[i]).join(',')}⟩ ، ؟`,[E1(P[nx]),...[0,1,2].filter(i=>i!==nx&&(i<2||ty==='ABC'||true)).map(i=>E1(P[i]))].slice(0,3),'ابحث عن الجزء الذي يتكرر.',`الشكل التالي: ${E1(P[nx])}`)},
+()=>{const P=shuf(['🍎','🍌','⭐','⚽','🌸']).slice(0,2);const u=pick([[0,1],[0,0,1],[0,1,1]]);const seq=[...Array(u.length*3)].map((_,i)=>u[i%u.length]);const R2=x=>`⟨R:${x.map(i=>P[i]).join(',')}⟩`;const alts=[[0,1],[0,0,1],[0,1,1],[1,0]].filter(x=>x.join()!==u.join()).slice(0,2);return OBS(`ما الجزء الذي يتكرر في النمط؟\n${R2(seq)}`,[R2(u),...alts.map(R2)],'ابحث عن أصغر جزء يتكرر.',`الجزء المتكرر: ${R2(u)}`)},
+()=>{const P=shuf(['🔴','🔵','⭐','🟢']).slice(0,2);const good=[0,1,0,1,0,1];const bad1=[0,1,1,0,0,1],bad2=[0,0,1,0,1,1];const R2=x=>`⟨R:${x.map(i=>P[i]).join(',')}⟩`;return OBS('أي مما يأتي يمثل نمطاً؟',[R2(good),R2(bad1),R2(bad2)],'النمط: جزء يتكرر بالترتيب نفسه.',`${R2(good)}`)}];
+// ===== الفصل ٤: الأعداد حتى ١٠ =====
+const AN=[['🐶','الكلب'],['🐱','القطة'],['🐰','الأرنب'],['🐻','الدب'],['🐸','الضفدع'],['🐵','القرد']];
+const ORD=['الأول','الثاني','الثالث','الرابع','الخامس'];
+const C4=[
+()=>{const e=pick(IT),n=R(6,10);return OB(`كم ${E1(e)} في الصورة؟\n${E(e,n)}`,n,NE(n,0,12),'عُدّ ٥ أولاً ثم أكمل العد.',`العدد = ${A(n)}`)},
+()=>{const n=R(6,10);return OBS(`العدد «${WD[n]}» يُكتب:`,[A(n),...shuf([5,6,7,8,9,10].filter(x=>x!==n)).slice(0,3).map(A)],'تذكّر شكل الرقم.',`${WD[n]} = ${A(n)}`)},
+()=>{const n=R(6,10);return OBS(`العدد ${A(n)} يُقرأ:`,[WD[n],...shuf([6,7,8,9,10].filter(x=>x!==n)).slice(0,2).map(x=>WD[x])],'اقرأ الرقم.',`${A(n)} = ${WD[n]}`)},
+()=>{const e=pick(IT),n=R(6,10);const others=shuf([5,6,7,8,9,10].filter(x=>x!==n)).slice(0,3);return OBS(`أي مجموعة فيها ${A(n)}؟`,[E(e,n),...others.map(x=>E(e,x))],`عُدّ كل مجموعة حتى تجد ${A(n)}.`,`${A(n)}`)},
+()=>{let a,b;do{a=R(1,10);b=R(1,10)}while(a===b);const k=pick(['أكبر','أصغر']);const ans=k==='أكبر'?Math.max(a,b):Math.min(a,b);return OBS(`أي العددين ${k}؟`,[A(ans),A(ans===a?b:a)],`العدد الذي يأتي بعد في العد هو الأكبر.`,`${A(ans)} هو ${k}`)},
+()=>{const s=shuf([...Array(10)].map((_,i)=>i+1)).slice(0,3);const o=[...s].sort((x,y)=>x-y);const L=v=>v.map(A).join(' ، ');return OBS('الأعداد مرتبة من الأصغر إلى الأكبر:',uq([L(o),L([...o].reverse()),L([o[1],o[0],o[2]]),L([o[0],o[2],o[1]])]),'عُدّ من ١: أي عدد يأتي أولاً؟',L(o))},
+()=>{const n=R(3,9);return OB(`أكمل العد:\n${A(n-2)} ، ${A(n-1)} ، ...... ، ${A(n+1)}`,n,[n+1,n-1,n+2].filter(x=>x>=0),'العد يزيد واحداً في كل مرة.',`${A(n-2)} ، ${A(n-1)} ، ${A(n)} ، ${A(n+1)}`)},
+()=>{const t=shuf(AN).slice(0,5);const k=R(0,4);return OBS(`في الصف (نبدأ العد من اليمين):\n⟨R:${t.map(x=>x[0]).join(',')}⟩\nما ترتيب ${t[k][1]}؟`,[ORD[k],...shuf(ORD.filter((_,i)=>i!==k)).slice(0,2)],'ابدأ العد من اليمين: الأول، الثاني، الثالث...',`${t[k][1]}: ${ORD[k]}`)},
+()=>{const t=shuf(AN).slice(0,5);const k=R(0,4);return OBS(`في الصف (نبدأ العد من اليمين):\n⟨R:${t.map(x=>x[0]).join(',')}⟩\nمن ${k===0?'الأول':'في الترتيب '+ORD[k]}؟`,[E1(t[k][0]),...shuf(t.filter((_,i)=>i!==k)).slice(0,2).map(x=>E1(x[0]))],'ابدأ العد من اليمين.',`${ORD[k]}: ${t[k][1]}`)},
+()=>{const a=R(3,6),b=R(3,10-a);return OB(`على الرف ${A(a)} كتب، ووضع ${pick(NAMES)} ${A(b)} ${b<=2?'':'كتب '}أخرى. كم كتاباً على الرف؟ (ارسم صورة)`.replace(' ١ ',' كتاباً واحداً ').replace(' ٢ ',' كتابين '),a+b,NE(a+b,0,12),'ارسم الكتب ثم عُدّها كلها.',`${A(a)} و ${A(b)} = ${A(a+b)}`)}];
+// ===== الفصل ٥: الأعداد حتى ٢٠ =====
+const C5=[
+()=>{const e=pick(IT),n=R(11,20);return OB(`كم ${E1(e)} في الصورة؟\n${E(e,n)}`,n,NE(n,10,21),'الصف الأول فيه ١٠، عُدّ الباقي بعده.',`١٠ و ${A(n-10)} = ${A(n)}`)},
+()=>{const n=R(11,19);return OB(`١٠ و ${A(n-10)} يساوي:`,n,[n+1,n-1,n-10+1,10].filter(x=>x!==n),'عشرة وبعدها نكمل العد.',`١٠ و ${A(n-10)} = ${A(n)}`)},
+()=>{const n=R(11,20);return OBS(`العدد «${WD[n]}» يُكتب:`,[A(n),...shuf([11,12,13,14,15,16,17,18,19,20].filter(x=>x!==n)).slice(0,2).map(A),A(n%10*10+Math.floor(n/10)).replace('٠٢','٢٠')].filter((x,i,a)=>a.indexOf(x)===i),'تذكّر: أحد عشر = ١١، اثنا عشر = ١٢...',`${WD[n]} = ${A(n)}`)},
+()=>{const n=R(11,20);return OBS(`العدد ${A(n)} يُقرأ:`,[WD[n],...shuf([11,12,13,14,15,16,17,18,19,20].filter(x=>x!==n)).slice(0,2).map(x=>WD[x])],'اقرأ الرقم.',`${A(n)} = ${WD[n]}`)},
+()=>{let a,b;do{a=R(5,20);b=R(5,20)}while(a===b);const k=pick(['أكبر','أصغر']);const ans=k==='أكبر'?Math.max(a,b):Math.min(a,b);return OBS(`أي العددين ${k}؟`,[A(ans),A(ans===a?b:a)],'العدد الذي يأتي بعد في العد هو الأكبر.',`${A(ans)} هو ${k}`)},
+()=>{const s=shuf([...Array(10)].map((_,i)=>i+11)).slice(0,3);const o=[...s].sort((x,y)=>x-y);const L=v=>v.map(A).join(' ، ');return OBS('الأعداد مرتبة من الأصغر إلى الأكبر:',uq([L(o),L([...o].reverse()),L([o[1],o[0],o[2]]),L([o[0],o[2],o[1]])]),'عُدّ من ١١: أي عدد يأتي أولاً؟',L(o))},
+()=>{const n=R(12,19);const k=pick(['قبل','بعد','بين']);if(k==='بين')return OB(`العدد الذي بين ${A(n-1)} و ${A(n+1)} هو:`,n,[n+1,n-1,n+2],'العدد الذي يأتي بعد الأول مباشرة.',`${A(n-1)} ، ${A(n)} ، ${A(n+1)}`);return OB(`ما العدد الذي يأتي ${k} ${A(n)}؟`,k==='قبل'?n-1:n+1,[k==='قبل'?n+1:n-1,n,k==='قبل'?n-2:n+2],k==='قبل'?'العدد الذي قبله أصغر بواحد.':'العدد الذي بعده أكبر بواحد.',k==='قبل'?A(n-1):A(n+1))},
+()=>{const st=pick([1,2]);const a=R(10,14);const s=[a,a+st,a+2*st,a+3*st];return OB(`أكمل النمط:\n${s.map(A).join(' ، ')} ، ......`,a+4*st,[a+4*st+1,a+3*st+1,a+5*st].filter(x=>x!==a+4*st),`النمط يزيد ${A(st)} في كل مرة.`,`${A(a+4*st)}`)}];
+// ===== الفصل ٦: الجمع =====
+const C6=[
+()=>{const e=pick(IT);const a=R(1,5),b=R(1,5);return OB(`كم المجموع؟\n${E(e,a)}   +   ${E(e,b)}`,a+b,NE(a+b,0,12),'عُدّ المجموعتين معاً.',`${A(a)} + ${A(b)} = ${A(a+b)}`)},
+()=>{const it=pick([['🐦','عصافير','عصفوراً','على الشجرة','وجاءت'],['🐟','سمكات','سمكةً','في الحوض','ووضعنا'],['🎈','بالونات','بالوناً','مع الولد','واشترى']]);const a=R(3,5),b=R(3,5);return OB(`${it[3]} ${A(a)} ${it[1]}، ${it[4]} ${A(b)} ${it[1]} أخرى.\nكم ${it[2]} ${it[3]} الآن؟\n${E(it[0],a)}  ${E(it[0],b)}`,a+b,NE(a+b,0,12),'نجمع: جاءت تعني زيادة.',`${A(a)} + ${A(b)} = ${A(a+b)}`)},
+()=>{const e=pick(IT);const a=R(1,6),b=R(1,6);return OBS(`أي جملة جمع تمثل الصورة؟\n${E(e,a)}   و   ${E(e,b)}`,uq([`${A(a)} + ${A(b)} = ${A(a+b)}`,`${A(a)} + ${A(b+1)} = ${A(a+b+1)}`,`${A(a+1)} + ${A(b)} = ${A(a+b+1)}`,`${A(a)} + ${A(b)} = ${A(a+b+2)}`]),'عُدّ كل مجموعة، ثم المجموع.',`${A(a)} + ${A(b)} = ${A(a+b)}`)},
+()=>{const a=R(1,9);const k=pick([0,1]);return OB(k?`${A(a)} + ٠ = ......`:`٠ + ${A(a)} = ......`,a,[0,a+1,a-1].filter(x=>x>=0),'جمع الصفر لا يغير العدد.',`${A(a)} + ٠ = ${A(a)}`)},
+()=>{const t=pick([4,5,6,7,8,9,10,11,12]);const a=R(1,Math.min(t-1,9));return OB(`أكمل لتكوين العدد ${A(t)}:\n${A(a)} + ...... = ${A(t)}`,t-a,[t,a,t-a+1].filter(x=>x!==t-a&&x>=0),`كم نضيف إلى ${A(a)} لنصل إلى ${A(t)}؟`,`${A(a)} + ${A(t-a)} = ${A(t)}`)},
+()=>{const t=pick([5,6,7,8,9,10]);const a=R(1,t-1);return OBS(`أي مما يأتي يساوي ${A(t)}؟`,uq([`${A(a)} + ${A(t-a)}`,`${A(a)} + ${A(t-a+1)}`,`${A(a+1)} + ${A(t-a+1)}`,`${A(Math.max(0,a-1))} + ${A(t-a)}`]),'اجمع كل خيار وتحقق.',`${A(a)} + ${A(t-a)} = ${A(t)}`)},
+()=>{const a=R(2,7),b=R(1,5);return OB(`اجمع:\n${A(a)}\n+ ${A(b)}\n————`,a+b,NE(a+b,0,13),'الجمع الرأسي: نجمع العددين ونكتب الناتج تحت الخط.',`${A(a)} + ${A(b)} = ${A(a+b)}`)},
+()=>{const n=pick(NAMES);const a=R(3,6),b=R(3,5);return OB(`مع ${n} ${A(a)} ${a<=10?'كرات':'كرة'}، وأعطاه صديقه ${A(b)} ${b<=10?'كرات':'كرة'}. كم كرة مع ${n} الآن؟ (أمثّلها)`.replace(/ ٢ كرات/g,' كرتان'),a+b,NE(a+b,0,13),'مثّل الكرات بالأشياء ثم عُدّها.',`${A(a)} + ${A(b)} = ${A(a+b)}`)}];
+return {grade:'الصف الأول الابتدائي',key:'g1',chapters:[
+ ['الفصل الأول: المقارنة والتصنيف',C1,'التصنيف • يساوي • أكثر من وأقل من','🪐'],
+ ['الفصل الثاني: الأعداد حتى ٥',C2,'العد • قراءة الأعداد وكتابتها • الصفر','🌍'],
+ ['الفصل الثالث: الموقع والنمط',C3,'فوق وتحت • أعلى وأوسط وأسفل • قبل وبعد • الأنماط','🌎'],
+ ['الفصل الرابع: الأعداد حتى ١٠',C4,'العد • المقارنة • الترتيب • العدد الترتيبي','🌕'],
+ ['الفصل الخامس: الأعداد حتى ٢٠',C5,'العد حتى ٢٠ • المقارنة والترتيب • الأنماط','☀️'],
+ ['الفصل السادس: الجمع',C6,'قصص الجمع • جمل الجمع • الجمع إلى الصفر • تكوين الأعداد','⭐']]};
+
+})();
+
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const EM=(e,n)=>{let h='';for(let i=0;i<n;i++){h+=e;if(i%10===9&&i<n-1)h+='<br>';else if(i%5===4&&n>=7)h+='&nbsp;&nbsp;'}return '<span class="em">'+h+'</span>'};
+const BT=(t,o)=>'<span class="bt">'+'<i class="r"></i>'.repeat(t)+'<span class="os">'+'<i class="o"></i>'.repeat(o)+'</span></span>';
+const TL=n=>{let x=4,h='';for(let g=0;g<Math.floor(n/5);g++){for(let k=0;k<4;k++)h+=`<line x1="${x+k*9}" y1="2" x2="${x+k*9}" y2="38"/>`;h+=`<line x1="${x-4}" y1="32" x2="${x+31}" y2="8" stroke="#c62828"/>`;x+=46}for(let k=0;k<n%5;k++)h+=`<line x1="${x+k*9}" y1="2" x2="${x+k*9}" y2="38"/>`;return `<svg class="tl" width="${x+(n%5)*9+4}" height="40" stroke="#1f2a30" stroke-width="3">${h}</svg>`};
+const GR=sp=>'<table class="gr">'+sp.split('|').map(r=>{const [l,v]=r.split('=');return `<tr><td>${l}:</td><td><span class="bar">${'<i class="f"></i>'.repeat(+v)}${'<i></i>'.repeat(12-v)}</span></td></tr>`}).join('')+'<tr><td></td><td><span class="ax">'+[0,2,4,6,8,10,12].map(k=>'<b>'+AR(k)+'</b>').join('')+'</span></td></tr></table>';
+const PG=sp=>'<table class="gr">'+sp.split('|').map(r=>{const [l,e,v]=r.split('=');return `<tr><td>${l}:</td><td style="text-align:right">${e.repeat(+v)}</td></tr>`}).join('')+'</table>';
+const tok=s=>String(s).replace(/⟨E:([^:⟩]+):(\d+)⟩/g,(m,e,n)=>EM(e,+n)).replace(/⟨B:(\d+):(\d+)⟩/g,(m,t,o)=>BT(+t,+o)).replace(/⟨T:(\d+)⟩/g,(m,n)=>TL(+n)).replace(/⟨G:([^⟩]+)⟩/g,(m,x)=>GR(x)).replace(/⟨P:([^⟩]+)⟩/g,(m,x)=>PG(x)).replace(/⟨V:([^⟩]+)⟩/g,(m,x)=>'<span class="vs">'+x.split(',').map(e=>'<b>'+e+'</b>').join('')+'</span>').replace(/⟨R:([^⟩]+)⟩/g,(m,x)=>'<span class="em">'+x.split(',').join(' ')+'</span>').replace(/⟦([^/⟧]+)\/([^⟧]+)⟧/g,'<span class="frc"><i>$1</i><i>$2</i></span>').replace(/⟪([^^⟫]+)\^([^⟫]+)⟫/g,'$1<sup>$2</sup>');
+const fq=s=>{const p=String(s).split('\n');return tok(p[0])+(p.length>1?'<span class="big">'+p.slice(1).map(tok).join('<br>')+'</span>':'')};
+const WR=g=>()=>{const x=g();const o=shuf(x.opts.map((t,i)=>[t,i]));return{q:fq(x.q),opts:o.map(z=>tok(z[0])),ans:o.findIndex(z=>z[1]===0),hint:tok(x.hint),sol:tok(x.sol),one:x.opts.some(t=>String(t).length>18)?1:0}};
+const CH=BANK.chapters.map(c=>c[1].map(WR));const [C1,C2,C3,C4,C5,C6]=CH;
+const ST=BANK.chapters.map((c,i)=>({k:'c'+(i+1),pdf:'g1-ch'+(i+1)+'.pdf',t:c[0].split(':').slice(1).join(':').trim(),d:c[2],i:c[3],c:'p'+(i+1),g:CH[i]})).concat([{k:'mx',t:'🏆 التحدي الكبير',d:'أسئلة منوّعة من كل الفصول – استعد للاختبار ونافس',i:'🚀',c:'pmx',g:null}]);
+
+const NQ=10,NT=20;
+let S=null;
+const starsOf=p=>p>=90?3:p>=70?2:p>=50?1:0;
+const starTxt=n=>'⭐'.repeat(n)+'☆'.repeat(3-n);
+
+function home(){
+ const best=store.get('best',{}),name=store.get('name','');
+ const tot=ST.reduce((s,x)=>s+(best[x.k]||0),0);
+ $('app').innerHTML=`<div class="hdr"><div class="rk">🚀</div><h1>رحلة الكواكب</h1><p>مراجعة الرياضيات • الصف الأول الابتدائي</p><p>الفصل الدراسي الأول ١٤٤٨هـ</p><a class="brand" href="https://tamayuz-edu.com/" target="_blank" rel="noopener">⭐ منصة التميز التعليمية</a></div>
+ <div class="card"><div class="name"><span style="font-size:26px">👦</span><input id="nm" placeholder="اكتب اسمك يا بطل" maxlength="40" value="${name.replace(/"/g,'&quot;')}"></div></div>
+ <div class="pl">${ST.map((x,i)=>`<button class="pc ${x.c}" data-i="${i}"><span class="pi">${x.i}</span><b>${x.k!=='mx'?'كوكب '+x.t:x.t}</b><small>${x.d}</small><span class="ss">${starTxt(best[x.k]||0)}</span></button>`).join('')}</div>
+ <div class="tot">مجموع نجومك: ${A(tot)} من ${A(ST.length*3)} ⭐</div>
+ <div class="card"><b style="font-size:19px">كيف نلعب؟ 🎮</b><ol class="how"><li>اختر كوكباً، ثم <b>🎮 تدريب</b> أو <b>📝 اختبار الفصل</b>.</li><li>إذا أخطأت يظهر لك تلميح، وتحاول مرة ثانية.</li><li>الإجابة من أول مرة = ١٠ نقاط، ومن ثاني مرة = ٥ نقاط.</li><li>الأسئلة تتغيّر في كل مرة، فالعب أكثر من مرة وتدرّب!</li><li>في النهاية أرسل نتيجتك لمعلمك 📲</li></ol></div>
+ <div class="foot">من إعداد <b>منصة التميز التعليمية</b><br>اختبارات محاكية وأوراق عمل مجانية للمعلمين:<br><a href="https://tamayuz-edu.com/#p=free" target="_blank" rel="noopener">tamayuz-edu.com</a></div>`;
+ $('nm').oninput=e=>store.set('name',e.target.value.trim());
+ document.querySelectorAll('.pc').forEach(b=>b.onclick=()=>menu(+b.dataset.i));
+ scrollTo(0,0);
+}
+function gen(st,N){const gs=st.g?st.g:CH;let out=[],seen=new Set(),g=0;
+ const push=x=>{const k=x.q+'|'+x.opts[x.ans];if(seen.has(k))return false;seen.add(k);out.push(x);return true};
+ if(st.g){const order=[];while(order.length<N*4)order.push(...shuf(st.g.map((_,i)=>i)));let i=0;while(out.length<N&&g++<2000)push(st.g[order[i++%order.length]]())}
+ else{let i=0;while(out.length<N&&g++<2000){push(pick(gs[i%gs.length])());i++}out=shuf(out)}
+ return out}
+function menu(i){const st=ST[i],best=store.get('best',{}),tb=store.get('tbest',{});const ttl=st.k!=='mx'?'كوكب '+st.t:st.t;
+ $('app').innerHTML=`<div class="top"><button id="bk">🏠</button><h2>${ttl}</h2><span></span></div>
+ <div class="card" style="text-align:center"><div style="font-size:56px">${st.i}</div><p style="margin:4px 0 10px;font-size:16px;line-height:1.8">${st.d}</p>
+ <button class="nx g" id="mT">🎮 تدريب <small style="font-weight:500">(${A(NQ)} أسئلة مع تلميحات)</small></button><div style="margin:4px 0 6px">${starTxt(best[st.k]||0)}</div>
+ <button class="nx" id="mX">📝 ${st.k!=='mx'?'اختبار الفصل':'الاختبار الشامل'} <small style="font-weight:500">(${A(NT)} سؤالاً بدون تلميحات)</small></button><div style="margin:6px 0 10px;color:#555">${tb[st.k]!=null?'أفضل درجة: <b>'+A(tb[st.k])+' / '+A(NT)+'</b>':'لم تختبر بعد'}</div>
+ ${st.pdf?`<a class="nx" style="display:block;text-decoration:none;background:#6b7a90;box-shadow:0 5px 0 #46526a;line-height:56px;padding:0" href="${st.pdf}" target="_blank" rel="noopener">🖨️ للمعلم: الاختبار الورقي + التظليل</a>`:''}</div>`;
+ $('bk').onclick=home;$('mT').onclick=()=>start(i,'p');$('mX').onclick=()=>start(i,'t');scrollTo(0,0)}
+function start(i,mode){const st=ST[i],N=mode==='t'?NT:NQ;S={i,st,mode,N,qs:gen(st,N),n:0,pts:0,first:0,tries:0,wrong:[],done:false};q()}
+function q(){
+ const x=S.qs[S.n],NQ=S.N,pct=S.n/NQ*100;
+ $('app').innerHTML=`<div class="top"><button id="bk">🏠</button><h2>${S.mode==='t'?'📝 ':''}${S.st.k!=='mx'?'كوكب '+S.st.t:S.st.t}</h2><span class="sc">${S.mode==='t'?A(S.n)+'/'+A(NQ):A(S.pts)+' ⭐'}</span></div>
+ <div class="track"><i style="width:${pct}%"></i><span style="inset-inline-start:calc(${pct}% - ${pct>5?30:0}px)">🚀</span></div>
+ <div class="qn">السؤال ${A(S.n+1)} من ${A(NQ)}</div>
+ <div class="card"><div class="q">${x.q}</div><div class="ops ${x.one||x.opts.some(o=>o.length>14)?'one':''}" id="ops">${x.opts.map((o,j)=>`<button class="op" data-j="${j}">${o}</button>`).join('')}</div><div id="fb"></div></div>`;
+ $('bk').onclick=()=>{if(confirm('ترجع للكواكب؟ بتضيع نتيجة هذي الجولة.'))home()};
+ S.tries=0;S.lock=false;
+ document.querySelectorAll('.op').forEach(b=>b.onclick=()=>ansr(b));
+}
+function ansr(b){
+ if(S.lock)return;const x=S.qs[S.n],j=+b.dataset.j,NQ=S.N;S.tries++;
+ if(S.mode==='t'){S.lock=true;document.querySelectorAll('.op').forEach(o=>o.disabled=true);const ok=j===x.ans;if(ok){b.classList.add('y');S.pts++;S.first++}else{b.classList.add('n');S.wrong.push([S.n,x,j]);document.querySelectorAll('.op')[x.ans].classList.add('y')}
+  $('fb').innerHTML=`<div class="fb ${ok?'s':'w'}"><b>${ok?'✓ إجابة صحيحة':'✗ إجابة خاطئة'}</b></div><button class="nx" id="nx">${S.n<NQ-1?'السؤال التالي ←':'شوف درجتي 🏁'}</button>`;$('nx').onclick=next;return}
+ if(j===x.ans){b.classList.add('y');S.lock=true;const g=S.tries===1?10:5;S.pts+=g;if(S.tries===1)S.first++;
+  document.querySelectorAll('.op').forEach(o=>o.disabled=true);
+  $('fb').innerHTML=`<div class="fb s"><b>${pick(['أحسنت! 🌟','بطل! 👏','ممتاز! 🎉','رائع! 🚀'])}</b> +${A(g)} نقاط<br>${x.sol}</div><button class="nx" id="nx">${S.n<NQ-1?'السؤال التالي ←':'شوف نتيجتي 🏁'}</button>`;
+  $('nx').onclick=next;burst(4);
+ }else{b.classList.add('n','shake');b.disabled=true;
+  if(S.tries===1){$('fb').innerHTML=`<div class="fb h"><b>💡 تلميح:</b> ${x.hint}<br>حاول مرة ثانية 💪</div>`}
+  else{S.lock=true;document.querySelectorAll('.op').forEach(o=>{o.disabled=true;if(+o.dataset.j===x.ans)o.classList.add('y')});
+   $('fb').innerHTML=`<div class="fb w"><b>الإجابة الصحيحة:</b> ${x.opts[x.ans]}<br><b>طريقة الحل:</b> ${x.sol}</div><button class="nx" id="nx">${S.n<NQ-1?'السؤال التالي ←':'شوف نتيجتي 🏁'}</button>`;$('nx').onclick=next}
+ }
+}
+function next(){S.n++;if(S.n<S.N)q();else (S.mode==='t'?endT():end())}
+function end(){
+ const NQ=S.N,pct=Math.round(S.pts/(NQ*10)*100),st=starsOf(pct),best=store.get('best',{});if(st>(best[S.st.k]||0)){best[S.st.k]=st;store.set('best',best)}
+ const name=store.get('name','')||'';const title=S.st.k!=='mx'?'كوكب '+S.st.t:'التحدي الكبير';
+ const msg=`نتيجتي في «رحلة الكواكب» 🚀\nمراجعة رياضيات الصف الأول\n${name?'الطالب: '+name+'\n':''}${title}: ${A(S.pts)} من ${A(NQ*10)} نقطة (${A(pct)}٪)\n${starTxt(st)}\nأجبت من أول محاولة: ${A(S.first)} من ${A(NQ)}\n\nجرّبها أنت بعد 👇\nhttps://tamayuz-edu.com/math1.html`;
+ $('app').innerHTML=`<div class="top"><button id="bk">🏠</button><h2>${title}</h2><span class="sc">${A(S.pts)} ⭐</span></div>
+ <div class="card end"><div style="font-size:60px">${st===3?'🏆':st===2?'🥈':st===1?'🎖️':'💪'}</div><div class="stars">${starTxt(st)}</div><div class="pts">${A(S.pts)} / ${A(NQ*10)}</div>
+ <p>${st===3?'ممتاز يا بطل! وصلت الكوكب بأعلى نتيجة 🚀':st===2?'رائع! باقي خطوة وتوصل للقمة 🌟':st===1?'زين! تدرّب مرة ثانية وتتحسن 💪':'لا بأس، العب مرة ثانية والأسئلة بتتغير 👍'}</p>
+ <p>أجبت من أول محاولة: <b>${A(S.first)}</b> من ${A(NQ)}</p>
+ <div class="row"><button class="nx g" id="ag">🔄 العب مرة ثانية</button><button class="nx" id="hm">🪐 الكواكب</button></div>
+ <div class="row"><button class="nx wa" id="wa">📲 أرسل نتيجتي لمعلمي</button><button class="nx" id="cp" style="background:#6b7a90;box-shadow:0 5px 0 #46526a">📋 نسخ النتيجة</button></div></div>
+ <div class="foot">منصة التميز التعليمية • <a href="https://tamayuz-edu.com/#p=free" target="_blank" rel="noopener">tamayuz-edu.com</a></div>`;
+ $('bk').onclick=home;$('hm').onclick=home;$('ag').onclick=()=>start(S.i,'p');
+ $('wa').onclick=()=>open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+ $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(msg);toast('✓ تم نسخ النتيجة')}catch(e){prompt('انسخ النتيجة:',msg)}};
+ if(st>=2)burst(30);scrollTo(0,0);
+}
+function endT(){const NQ=S.N,sc=S.pts,pct=Math.round(sc/NQ*100),st=starsOf(pct),tb=store.get('tbest',{});if(tb[S.st.k]==null||sc>tb[S.st.k]){tb[S.st.k]=sc;store.set('tbest',tb)}
+ const name=store.get('name','')||'',title=(S.st.k!=='mx'?'اختبار الفصل: ':'')+S.st.t;
+ const msg=`نتيجتي في «رحلة الكواكب» 🚀\nرياضيات الصف الأول\n${name?'الطالب: '+name+'\n':''}📝 ${title}\nالدرجة: ${A(sc)} من ${A(NQ)} (${A(pct)}٪)\n${starTxt(st)}\n\nhttps://tamayuz-edu.com/math1.html`;
+ $('app').innerHTML=`<div class="top"><button id="bk">🏠</button><h2>📝 ${title}</h2><span></span></div>
+ <div class="card end"><div style="font-size:60px">${st===3?'🏆':st===2?'🥈':st===1?'🎖️':'💪'}</div><div class="pts">${A(sc)} / ${A(NQ)}</div><div class="stars">${starTxt(st)}</div>
+ <p>${pct>=90?'ممتاز! أنت جاهز للاختبار 🚀':pct>=70?'جيد جداً! راجع أخطاءك تحت 🌟':pct>=50?'جيد، تحتاج تدريب أكثر 💪':'تدرّب في وضع التدريب ثم اختبر مرة ثانية 👍'}</p>
+ <div class="row"><button class="nx g" id="ag">🔄 اختبار جديد</button><button class="nx" id="tr">🎮 تدريب</button></div>
+ <div class="row"><button class="nx wa" id="wa">📲 أرسل درجتي لمعلمي</button><button class="nx" id="cp" style="background:#6b7a90;box-shadow:0 5px 0 #46526a">📋 نسخ الدرجة</button></div></div>
+ ${S.wrong.length?`<div class="card"><b style="font-size:19px">مراجعة أخطائك (${A(S.wrong.length)})</b>${S.wrong.map(([n,x,j])=>`<div class="fb w" style="margin-top:10px"><div style="font-weight:700">س${A(n+1)}: ${x.q}</div>إجابتك: ${x.opts[j]}<br><b style="color:#1f9d55">الصحيحة: ${x.opts[x.ans]}</b><br><small>${x.sol}</small></div>`).join('')}</div>`:''}
+ <div class="foot">منصة التميز التعليمية • <a href="https://tamayuz-edu.com/#p=free" target="_blank" rel="noopener">tamayuz-edu.com</a></div>`;
+ $('bk').onclick=home;$('ag').onclick=()=>start(S.i,'t');$('tr').onclick=()=>start(S.i,'p');
+ $('wa').onclick=()=>open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+ $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(msg);toast('✓ تم نسخ الدرجة')}catch(e){prompt('انسخ الدرجة:',msg)}};
+ if(st>=2)burst(30);scrollTo(0,0)}
+function burst(n){for(let i=0;i<n;i++){const e=document.createElement('span');e.className='cf';e.textContent=pick(['⭐','✨','🎉','🌟']);e.style.left=R(0,95)+'%';e.style.animationDelay=(Math.random()*.6)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}}
+window.__T={C1,C2,C3,C4,C5};window.__B=BANK;
+home();
+})();
+</script>
+</body>
+</html>
