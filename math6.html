@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلة الكواكب – مراجعة رياضيات الصف السادس | منصة التميز التعليمية</title>
+<meta name="description" content="لعبة مراجعة مجانية لرياضيات الصف السادس الابتدائي – الفصل الدراسي الأول ١٤٤٨هـ، أسئلة متجددة في كل مرة، من منصة التميز التعليمية.">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--navy:#1d3557;--sky:#0f1e3d;--gold:#f2c14e;--ok:#1f9d55;--bad:#d64545;--card:#fff;--soft:#eef4fb;--line:#d5e2ef}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:var(--sky);color:var(--navy);min-height:100vh;
+background-image:radial-gradient(circle at 15% 20%,#fff8 1px,transparent 2px),radial-gradient(circle at 70% 10%,#fff6 1px,transparent 2px),radial-gradient(circle at 40% 60%,#fff5 1px,transparent 2px),radial-gradient(circle at 85% 75%,#fff7 1px,transparent 2px),linear-gradient(#0f1e3d,#1e3a6e);background-size:180px 180px,230px 230px,200px 200px,260px 260px,100% 100%;background-attachment:fixed}
+.wrap{max-width:720px;margin:auto;padding:14px 14px 40px}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+.hdr{text-align:center;color:#fff;padding:10px 0 6px}
+.hdr .rk{font-size:56px;display:inline-block;animation:fl 2.4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px) rotate(-4deg)}}
+.hdr h1{margin:4px 0 2px;font-size:30px}
+.hdr p{margin:2px 0;opacity:.9}
+.brand{display:inline-block;margin-top:8px;background:#ffffff1f;border:1px solid #ffffff40;color:#fff;border-radius:20px;padding:4px 14px;font-size:14px;text-decoration:none}
+.card{background:var(--card);border-radius:20px;padding:16px;margin:14px 0;box-shadow:0 6px 0 #0003}
+.name{display:flex;gap:8px;align-items:center}
+.name input{flex:1;font:inherit;font-size:18px;padding:10px 12px;border:2px solid var(--line);border-radius:14px}
+.pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:620px){.pl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pc{border:0;border-radius:20px;padding:14px 10px 12px;color:#fff;text-align:center;box-shadow:0 6px 0 #0004;position:relative;min-height:150px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pc:active{transform:translateY(3px);box-shadow:0 3px 0 #0004}
+.pc .pi{font-size:44px;line-height:1}
+.pc b{font-size:17px;line-height:1.35}
+.pc small{opacity:.95;font-size:13px;line-height:1.4}
+.pc .ss{margin-top:auto;font-size:20px;letter-spacing:2px}
+.p1{background:linear-gradient(135deg,#ff8a5b,#e0503c)}.p2{background:linear-gradient(135deg,#4fc3f7,#1e88e5)}.p3{background:linear-gradient(135deg,#81c784,#2e9d4f)}
+.p4{background:linear-gradient(135deg,#ba8cf2,#7b4fd6)}.p5{background:linear-gradient(135deg,#ffcf5c,#e09a10)}.p6{background:linear-gradient(135deg,#f06292,#c2185b)}
+.p6{grid-column:1/-1;min-height:110px}
+.tot{text-align:center;color:#fff;font-size:17px;margin-top:6px}
+.top{display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:6px}
+.top button{background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:14px;padding:8px 14px}
+.top h2{flex:1;margin:0;font-size:19px;text-align:center}
+.top .sc{background:var(--gold);color:var(--navy);border-radius:14px;padding:6px 12px;font-weight:800}
+.track{position:relative;height:34px;background:#ffffff1a;border-radius:20px;margin:6px 0 4px;overflow:hidden}
+.track i{position:absolute;inset-block:0;inset-inline-start:0;background:linear-gradient(90deg,#f2c14e,#ffdf8a);border-radius:20px;transition:width .5s}
+.track span{position:absolute;top:1px;font-size:26px;transition:inset-inline-start .5s;transform:scaleX(-1)}
+.qn{color:#fff;text-align:center;font-size:15px;opacity:.9}
+.q{font-size:22px;font-weight:700;line-height:1.8;text-align:center;margin:4px 0 14px}
+.q .big{font-size:34px;letter-spacing:1px;display:block;margin-top:6px}
+.q .grid{display:inline-grid;gap:4px;font-size:28px;line-height:1;margin:8px auto;padding:8px;background:var(--soft);border-radius:14px}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ops.one{grid-template-columns:1fr}
+.op{min-height:64px;border:3px solid var(--line);background:#fff;border-radius:16px;font-size:23px;font-weight:700;color:var(--navy);box-shadow:0 5px 0 var(--line);padding:6px 8px;line-height:1.5}
+.op:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.op.y{border-color:var(--ok);background:#e6f6ec;box-shadow:0 5px 0 var(--ok)}
+.op.n{border-color:var(--bad);background:#fdecec;box-shadow:none;opacity:.75}
+.op:disabled{cursor:default}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.fb{border-radius:16px;padding:12px 14px;margin-top:14px;font-size:18px;line-height:1.8}
+.fb.h{background:#fff6dc;border:2px dashed var(--gold)}
+.fb.s{background:#e9f7ef;border:2px solid #9fd9b3}
+.fb.w{background:#fdecec;border:2px solid #f2b3b3}
+.fb b{font-size:20px}
+.nx{display:block;width:100%;margin-top:14px;min-height:56px;border:0;border-radius:16px;background:var(--navy);color:#fff;font-size:20px;font-weight:800;box-shadow:0 5px 0 #0b1a30}
+.nx.g{background:var(--gold);color:var(--navy);box-shadow:0 5px 0 #b8891a}
+.end{text-align:center}
+.end .stars{font-size:54px;letter-spacing:6px;margin:6px 0}
+.end .pts{font-size:40px;font-weight:800}
+.end p{font-size:18px;line-height:1.8;margin:6px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}.row .nx{font-size:17px;min-height:52px}
+.wa{background:#25d366;box-shadow:0 5px 0 #128c4a}
+.how{font-size:16px;line-height:1.9;margin:0;padding-inline-start:22px}
+.foot{text-align:center;color:#fff;opacity:.9;font-size:14px;line-height:1.9;margin-top:18px}
+.foot a{color:var(--gold)}
+.cf{position:fixed;top:-30px;font-size:26px;pointer-events:none;animation:cf 2.4s ease-in forwards;z-index:9}@keyframes cf{to{transform:translateY(110vh) rotate(540deg)}}
+.toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:var(--navy);color:#fff;border-radius:14px;padding:10px 18px;opacity:0;transition:.3s;pointer-events:none}.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.frc{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 3px;font-size:.92em}.frc i{font-style:normal;padding:0 3px}.frc i:first-child{border-bottom:2.5px solid currentColor}
+sup{font-size:.6em}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+
+
+
+
+
+const store={get(k,d){try{const v=localStorage.getItem('tmz-g6-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('tmz-g6-'+k,JSON.stringify(v))}catch(e){}}};
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
+// خيارات قريبة من الإجابة
+let s0=(Date.now()%2147483000)+1;const rnd=()=>{s0=(s0*16807)%2147483647;return s0/2147483647};
+const seed=v=>{s0=v};
+const A=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace(/\./g,'٫');
+const R=(a,b)=>a+Math.floor(rnd()*(b-a+1));
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const NAMES=['سعد','فهد','خالد','عبدالله','محمد','فيصل','سلمان','ناصر','عمر','يوسف','ماجد','تركي','بدر','راكان','زياد','مشعل'];
+// distractors: unique, non-negative, != ans
+const near=(ans,extra=[],step=1)=>{const c=[];const add=x=>{if(typeof x==='number'&&isFinite(x)&&x>=0&&x!==ans&&!c.includes(x)&&Number.isInteger(x*100))c.push(Math.round(x*1000)/1000)};
+ extra.forEach(add);shuf([ans+step,ans-step,ans+10*step,ans-10*step,ans+2*step,ans-2*step,ans+100*step,ans-100*step,ans+5*step]).forEach(x=>{if(c.length<3)add(x)});return c.slice(0,3)};
+// item: [q, [correct, w1, w2, w3]] — numbers formatted
+const it=(q,ans,wr,fmt=A)=>[q,[ans,...wr.slice(0,3)].map(fmt)];
+const its=(q,opts)=>[q,opts];
+// build N items cycling through generators, unique by question text
+function make(gens,N=20){const out=[],seen=new Set();let i=0,guard=0;const order=[];while(order.length<N*3)order.push(...shuf(gens.map((_,k)=>k)));
+ while(out.length<N&&guard<5000){guard++;const g=gens[order[i++%order.length]];const x=g();const key=x[0]+'|'+x[1][0];if(seen.has(key))continue;
+  if(new Set(x[1]).size!==x[1].length||x[1].length<2)continue;seen.add(key);out.push(x)}
+ if(out.length<N)throw new Error('not enough items');return out}
+// object-style items (for shared game+paper banks)
+const ob=(q,ans,wr,hint,sol,fmt=A)=>({q,opts:[ans,...wr.slice(0,3)].map(fmt),hint,sol});
+const obs=(q,opts,hint,sol)=>({q,opts,hint,sol});
+const dec=(n,d=2)=>{let s=(n/10**d).toFixed(d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return A(s)}; // n integer scaled by 10^d
+const fr=(a,b)=>`⟦${A(a)}/${A(b)}⟧`;
+const ex=(b,e)=>`⟪${A(b)}^${A(e)}⟫`;
+const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a/gcd(a,b)*b;
+const uq=a=>a.filter((x,i)=>a.indexOf(x)===i);
+function makeO(gens,N=20){const out=[],seen=new Set();let i=0,guard=0;const order=[];while(order.length<N*4)order.push(...shuf(gens.map((_,k)=>k)));
+ while(out.length<N&&guard<8000){guard++;const x=gens[order[i++%order.length]]();const key=x.q+'|'+x.opts[0];if(seen.has(key))continue;
+  if(new Set(x.opts).size!==x.opts.length||x.opts.length<2||x.opts.some(o=>/NaN|undefined|-/.test(o)))continue;seen.add(key);out.push([x.q,x.opts])}
+ if(out.length<N)throw new Error('not enough');return out}
+
+const BANK=(()=>{
+const isP=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};
+const pf=n=>{const f=[];let m=n;for(let p=2;m>1;p++)while(m%p===0){f.push(p);m/=p}return f};
+const X=' × ';
+// ===== الفصل ١: الأنماط العددية والدوال =====
+const C1=[
+()=>{const n=pick([12,18,20,24,28,30,36,40,45,48,50,54,60,72]),f=pf(n);const ok=f.map(A).join(X);const w1=[...f.slice(0,-1),f[f.length-1]*2].map(A).join(X),w2=[f[0]*f[1],...f.slice(2)].map(A).join(X),w3=[...f,2].map(A).join(X);return obs(`التحليل إلى العوامل الأولية للعدد ${A(n)} هو:`,uq([ok,w1,w2,w3]).filter((x,i)=>i===0||x!==ok),'قسّم على أصغر عدد أولي (٢، ٣، ٥...) حتى يصبح الناتج ١.',`${A(n)} = ${ok}`)},
+()=>{const p=pick([2,3,5,7,11,13,17,19,23,29,31,37,41,43,47]);const c=shuf([4,6,8,9,10,12,14,15,16,18,21,22,25,27,33,35,39,49,51]).slice(0,3);return obs('أي الأعداد الآتية عدد أولي؟',[A(p),...c.map(A)],'العدد الأولي له عاملان فقط: ١ والعدد نفسه.',`${A(p)} لا يقبل القسمة إلا على ١ وعلى نفسه.`)},
+()=>{const b=R(2,6),e=R(2,4);const v=b**e;return ob(`قيمة ${ex(b,e)} تساوي:`,v,[b*e,b+e,v+b].filter(x=>x!==v),'الأس يعني عدد مرات ضرب الأساس في نفسه.',`${Array(e).fill(A(b)).join(X)} = ${A(v)}`)},
+()=>{const e=R(3,5);let b;do{b=R(2,9)}while(b===e);return obs(`اكتب بالصيغة الأسية:\n${Array(e).fill(A(b)).join(X)}`,[ex(b,e),ex(e,b),`${A(b)}${X}${A(e)}`,A(b*e)],'الأساس هو العدد المكرر، والأس عدد مرات تكراره.',`${ex(b,e)}`)},
+()=>{const a=R(2,9),b=R(2,9),c=R(2,9),t=R(0,2);let q,v,w;if(t===0){q=`${A(a)} + ${A(b)}${X}${A(c)}`;v=a+b*c;w=(a+b)*c}else if(t===1){q=`${A(a*c+b)} − ${A(b)}${X}${A(1)}`;q=`(${A(a)} + ${A(b)})${X}${A(c)}`;v=(a+b)*c;w=a+b*c}else{q=`${A(a*b)} ÷ ${A(b)} + ${A(c)}`;v=a+c;w=a*b/(b+c)%1===0?a*b/(b+c):a+c+1}return ob(`أوجد قيمة العبارة:\n${q}`,v,uq([w,v+1,v-1,v+c]).filter(x=>x!==v&&x>=0),'ترتيب العمليات: الأقواس، ثم الأسس، ثم الضرب والقسمة، ثم الجمع والطرح.',`${q} = ${A(v)}`)},
+()=>{const a=R(2,9),b=R(1,15),s=R(2,9);const v=a*s+b;return ob(`أوجد قيمة العبارة ${A(a)}س + ${A(b)} عندما س = ${A(s)}:`,v,uq([a+s+b,a*(s+b),a*s,v+1]).filter(x=>x!==v),'عوّض عن س بالعدد، ثم اضرب ثم اجمع.',`${A(a)} × ${A(s)} + ${A(b)} = ${A(a*s)} + ${A(b)} = ${A(v)}`)},
+()=>{const t=R(0,1),k=R(2,9),c=R(1,9),xs=[1,2,3];const f=x=>t?k*x:x+c;const rule=t?`${A(k)}س`:`س + ${A(c)}`;const xin=R(4,9);return ob(`في الدالة ص = ${rule}، ما قيمة ص عندما س = ${A(xin)}؟`,f(xin),uq([t?xin+k:xin*c,f(xin)+1,f(xin)-1,t?k:c]).filter(x=>x!==f(xin)&&x>=0),'عوّض قيمة س في قاعدة الدالة.',`ص = ${t?A(k)+' × '+A(xin):A(xin)+' + '+A(c)} = ${A(f(xin))}`)},
+()=>{const k=R(2,6),xs=[1,2,3,4];const ys=xs.map(x=>k*x);return obs(`ما قاعدة الدالة في الجدول؟\nس: ${xs.map(A).join(' ، ')}   ←   ص: ${ys.map(A).join(' ، ')}`,[`ص = ${A(k)}س`,`ص = س + ${A(k)}`,`ص = س + ${A(k-1)}`,`ص = ${A(k+1)}س`],'جرّب القاعدة على كل أزواج الجدول.',`كل قيمة ص = ${A(k)} × س`)},
+()=>{const a=R(5,40),s=R(3,30);return ob(`حل المعادلة:\nس + ${A(a)} = ${A(a+s)}`,s,uq([a+s+a,a,s+1,s-1]).filter(x=>x!==s&&x>=0),'اطرح العدد نفسه من الطرفين.',`س = ${A(a+s)} − ${A(a)} = ${A(s)}`)},
+()=>{const k=R(2,9),s=R(2,12);return ob(`حل المعادلة:\n${A(k)}س = ${A(k*s)}`,s,uq([k*s-k,k*s+k,s+1,k]).filter(x=>x!==s&&x>0),'اقسم الطرفين على معامل س.',`س = ${A(k*s)} ÷ ${A(k)} = ${A(s)}`)},
+()=>{const big=R(8,25),small=R(2,big-2);const sum=big+small,dif=big-small;return obs(`عددان مجموعهما ${A(sum)} والفرق بينهما ${A(dif)}. ما العددان؟`,[`${A(big)} و ${A(small)}`,`${A(big+1)} و ${A(small-1)}`,`${A(sum)} و ${A(dif)}`,`${A(big-1)} و ${A(small+1)}`],'خمّن عددين مجموعهما المطلوب، ثم تحقق من الفرق.',`${A(big)} + ${A(small)} = ${A(sum)} ، ${A(big)} − ${A(small)} = ${A(dif)}`)},
+()=>{const n=pick(NAMES),q=R(2,6),p=R(3,9),c=R(2,8);const v=q*p+c;return ob(`اشترى ${n} ${A(q)} دفاتر سعر الدفتر ${A(p)} ريالات، وقلماً بـ ${A(c)} ريالات. كم ريالاً دفع؟`,v,uq([q*(p+c),q+p+c,q*p,v+p]).filter(x=>x!==v),'أفهم، أخطط، أحل، أتحقق: اضرب ثم اجمع.',`${A(q)} × ${A(p)} + ${A(c)} = ${A(v)}`)}];
+// ===== الفصل ٢: الإحصاء =====
+const listS=a=>a.map(A).join(' ، ');
+const C2=[
+()=>{const n=7;let d;do{d=Array.from({length:n},()=>R(2,30))}while(new Set(d).size<n);const s=d.slice().sort((x,y)=>x-y),m=s[3];return ob(`أوجد الوسيط للبيانات:\n${listS(d)}`,m,uq([s[2],s[4],Math.round(d.reduce((a,b)=>a+b)/n),d[3]]).filter(x=>x!==m),'رتّب البيانات تصاعدياً، والوسيط هو العدد في المنتصف.',`بعد الترتيب: ${listS(s)} ← الوسيط ${A(m)}`)},
+()=>{const mo=R(3,20);let d=[mo,mo,mo];while(d.length<7){const x=R(1,25);if(x!==mo&&d.filter(y=>y===x).length<2)d.push(x)}d=shuf(d);const o=uq(d.filter(x=>x!==mo));return ob(`أوجد المنوال للبيانات:\n${listS(d)}`,mo,uq([...o.slice(0,2),Math.max(...d)-Math.min(...d)]).filter(x=>x!==mo),'المنوال هو القيمة الأكثر تكراراً.',`${A(mo)} تكررت ٣ مرات`)},
+()=>{let d=Array.from({length:6},()=>R(5,60));const r=Math.max(...d)-Math.min(...d);return ob(`أوجد المدى للبيانات:\n${listS(d)}`,r,uq([Math.max(...d),Math.min(...d),r+1,Math.max(...d)+Math.min(...d)]).filter(x=>x!==r),'المدى = أكبر قيمة − أصغر قيمة.',`${A(Math.max(...d))} − ${A(Math.min(...d))} = ${A(r)}`)},
+()=>{const n=pick([4,5]),m=R(8,40);let d;do{d=Array.from({length:n-1},()=>m+R(-6,6));d.push(m*n-d.reduce((a,b)=>a+b))}while(d[n-1]<1||new Set(d).size<3);d=shuf(d);return ob(`أوجد المتوسط الحسابي للبيانات:\n${listS(d)}`,m,uq([m+1,m-1,d.reduce((a,b)=>a+b),m+2]).filter(x=>x!==m),'المتوسط = مجموع القيم ÷ عددها.',`(${d.map(A).join(' + ')}) ÷ ${A(n)} = ${A(m*n)} ÷ ${A(n)} = ${A(m)}`)},
+()=>{const S=[['تغيّر درجة الحرارة خلال أيام الأسبوع','التمثيل بالخطوط'],['مقارنة أعداد الطلاب في الفصول الدراسية','التمثيل بالأعمدة'],['نمو طول نبتة خلال عدة أسابيع','التمثيل بالخطوط'],['مقارنة أعداد الكتب في أقسام المكتبة','التمثيل بالأعمدة'],['عدد الأهداف التي سجلها كل لاعب','التمثيل بالأعمدة'],['تغيّر وزن طفل خلال أشهر السنة','التمثيل بالخطوط']];const x=pick(S);return obs(`أي التمثيلات أنسب لعرض:\n${x[0]}؟`,[x[1],x[1]==='التمثيل بالخطوط'?'التمثيل بالأعمدة':'التمثيل بالخطوط','الجدول التكراري'],'التمثيل بالخطوط لعرض التغيّر مع الزمن، والأعمدة للمقارنة بين فئات.',`الأنسب: ${x[1]}`)},
+()=>{const v=R(3,9);const d=shuf([...Array(R(3,5)).fill(v),...Array.from({length:6},()=>R(1,12)).filter(x=>x!==v)]);const c=d.filter(x=>x===v).length;return ob(`كم مرة تكرر العدد ${A(v)} في البيانات؟\n${listS(d)}`,c,uq([c+1,c-1,d.length,v]).filter(x=>x!==c&&x>0),'عُدّ إشارات التكرار للعدد في الجدول.',`تكرر ${A(c)} مرات`)},
+()=>{const days=['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء'];let v;do{v=days.map(()=>R(10,40))}while(new Set(v).size<5);const mx=Math.max(...v),i=v.indexOf(mx);return obs(`عدد الزوار في المكتبة:\n${days.map((d,j)=>d+': '+A(v[j])).join('   ')}\nفي أي يوم كان عدد الزوار أكثر؟`,[days[i],...shuf(days.filter((_,j)=>j!==i)).slice(0,3)],'ابحث عن أكبر عدد في البيانات.',`أكبر عدد ${A(mx)} يوم ${days[i]}`)},
+()=>{const d=Array.from({length:8},()=>R(1,9));const t=R(4,7),c=d.filter(x=>x>t).length;return ob(`في التمثيل بالنقاط للبيانات:\n${listS(d)}\nكم قيمة أكبر من ${A(t)}؟`,c,uq([c+1,c-1,d.length-c,8]).filter(x=>x!==c&&x>=0),'عُدّ النقاط الواقعة فوق القيم الأكبر من العدد.',`القيم الأكبر من ${A(t)}: ${A(c)}`)},
+()=>{const a=R(20,40),b=R(10,30),c=R(10,30);const tot=a+b+c;return ob(`في جدول تكراري: كرة القدم ${A(a)} طالباً، السلة ${A(b)}، الطائرة ${A(c)}. كم عدد الطلاب كلهم؟`,tot,near(tot,[a+b,tot+10]),'اجمع التكرارات.',`${A(a)} + ${A(b)} + ${A(c)} = ${A(tot)}`)}];
+// ===== الفصل ٣: العمليات على الكسور العشرية =====
+const C3=[
+()=>{const n=R(11,99);return obs(`الصيغة العشرية للعدد: ${n} من مئة`.replace(String(n),A(n)),[dec(n),dec(n,1),A(n),dec(n,3)],'«من مئة» تعني منزلتين بعد الفاصلة.',`${A(n)} من مئة = ${dec(n)}`)},
+()=>{let w,t,h;do{w=R(1,9);t=R(1,9);h=R(1,9)}while(new Set([w,t,h]).size<3);const n=w*100+t*10+h;const pick3=R(0,1);const d=pick3?h:t;const v=pick3?dec(h):dec(t,1);return obs(`ما قيمة الرقم ${A(d)} في العدد ${dec(n)}؟`,uq([v,pick3?dec(h,1):dec(t),A(d),pick3?dec(h,3):dec(t*10,1)]),'الخانة الأولى بعد الفاصلة: أجزاء من عشرة، والثانية: أجزاء من مئة.',`قيمة ${A(d)} = ${v}`)},
+()=>{const a=R(110,989);let b=a+pick([-1,1])*pick([1,9,10,90]);if(b<100)b=a+10;return obs(`أكمل بما يناسب:\nالعدد ${dec(a)} ...... العدد ${dec(b)}`,[a>b?'أكبر من':'أصغر من',a>b?'أصغر من':'أكبر من','يساوي'],'قارن الأعداد الكلية أولاً، ثم أجزاء العشرة، ثم أجزاء المئة.',`${dec(a)} ${a>b?'أكبر من':'أصغر من'} ${dec(b)}`)},
+()=>{let v;do{v=uq([R(100,999),R(100,999),R(100,999)])}while(v.length<3);const s=v.slice().sort((x,y)=>x-y),f=a=>a.map(x=>dec(x)).join(' ، ');return obs('الكسور العشرية مرتبة من الأصغر إلى الأكبر:',uq([f(s),f(s.slice().reverse()),f([s[1],s[0],s[2]]),f([s[0],s[2],s[1]])]),'قارن كل عددين، وابدأ بالأصغر.',f(s))},
+()=>{let n;do{n=R(101,999)}while(n%10===5||n%10===0);const r=Math.round(n/10);return obs(`تقريب ${dec(n)} إلى أقرب جزء من عشرة:`,uq([dec(r,1),dec(Math.floor(n/10)===r?r+1:r-1,1),dec(n),A(Math.round(n/100))]),'انظر إلى رقم أجزاء المئة: إذا كان ٥ أو أكثر نقرّب للأعلى.',`${dec(n)} ≈ ${dec(r,1)}`)},
+()=>{let a,b;do{a=R(110,990);b=R(110,990)}while(a%100>=40&&a%100<=60||b%100>=40&&b%100<=60);const e=Math.round(a/100)+Math.round(b/100);return ob(`قدّر الناتج بالتقريب إلى أقرب عدد كلي:\n${dec(a)} + ${dec(b)}`,e,uq([e+1,e-1,e+2]).filter(x=>x!==e&&x>0),'قرّب كل كسر عشري إلى أقرب عدد كلي، ثم اجمع.',`${A(Math.round(a/100))} + ${A(Math.round(b/100))} = ${A(e)}`)},
+()=>{const a=R(120,980),b=R(105,980),t=R(0,1);const v=t?a+b:Math.abs(a-b);const q=t?`${dec(a)} + ${dec(b)}`:`${dec(Math.max(a,b))} − ${dec(Math.min(a,b))}`;return obs(`${q} = ......`,uq([dec(v),dec(v+10),dec(v+100),dec(v,1)].filter(x=>x!=='٠')),'رتّب الأعداد بحيث تكون الفواصل تحت بعضها، ثم اجمع أو اطرح.',`${q} = ${dec(v)}`)},
+()=>{const a=R(12,95),k=R(2,9),v=a*k;return obs(`${dec(a,1)}${X}${A(k)} = ......`,uq([dec(v,1),dec(v,2),A(v),dec(v+k,1)]),'اضرب كأنها أعداد كلية، ثم ضع الفاصلة بعدد المنازل العشرية.',`${dec(a,1)} × ${A(k)} = ${dec(v,1)}`)},
+()=>{const a=R(2,9),b=R(2,9),v=a*b;return obs(`${dec(a,1)}${X}${dec(b,1)} = ......`,uq([dec(v,2),dec(v,1),A(v),dec(v,3)]),'عدد المنازل العشرية في الناتج = مجموع المنازل العشرية في العددين.',`${dec(a,1)} × ${dec(b,1)} = ${dec(v,2)}`)},
+()=>{const k=R(2,9),q=R(11,99),a=q*k;return obs(`${dec(a,1)} ÷ ${A(k)} = ......`,uq([dec(q,1),dec(q,2),A(q),dec(q+1,1)]),'اقسم كأنها أعداد كلية، وضع الفاصلة فوق فاصلة المقسوم.',`${dec(a,1)} ÷ ${A(k)} = ${dec(q,1)}`)},
+()=>{const d=pick([2,4,5]),q=R(2,30),a=q*d;return obs(`${dec(a,1)} ÷ ${dec(d,1)} = ......`,uq([A(q),dec(q,1),A(q*10),dec(q,2)]),'حوّل المقسوم عليه إلى عدد كلي بضرب العددين في ١٠.',`${A(a)} ÷ ${A(d)} = ${A(q)}`)},
+()=>{const n=pick(NAMES),p=R(105,495),k=R(3,6);const t=p*k,ok=rnd()<.5;const cl=ok?Math.round(t/100):Math.round(t/10);return obs(`اشترى ${n} ${A(k)} عصائر، سعر الواحد ${dec(p)} ريال، وقال: دفعت ${A(cl)} ريالاً تقريباً. هل إجابته معقولة؟`,[Math.abs(cl-t/100)<=k?'معقولة':'غير معقولة',Math.abs(cl-t/100)<=k?'غير معقولة':'معقولة'],'قرّب السعر ثم اضرب، وقارن بإجابته.',`${dec(p)} × ${A(k)} = ${dec(t)}`)}];
+// ===== الفصل ٤: الكسور الاعتيادية والكسور العشرية =====
+const C4=[
+()=>{const g=R(2,9),a=g*R(2,6),b=g*R(2,6);const G=gcd(a,b);if(a===b)return C4[0]();return ob(`القاسم المشترك الأكبر (ق.م.أ) للعددين ${A(a)} و ${A(b)} هو:`,G,uq([lcm(a,b),G*2,1,Math.min(a,b)]).filter(x=>x!==G),'اكتب عوامل كل عدد، واختر أكبر عامل مشترك.',`ق.م.أ = ${A(G)}`)},
+()=>{const a=R(2,9),b=R(2,9);if(a===b||a%b===0||b%a===0)return C4[1]();const L=lcm(a,b);return ob(`المضاعف المشترك الأصغر (م.م.أ) للعددين ${A(a)} و ${A(b)} هو:`,L,uq([a*b,gcd(a,b),L*2,a+b]).filter(x=>x!==L),'اكتب مضاعفات كل عدد، واختر أصغر مضاعف مشترك.',`م.م.أ = ${A(L)}`)},
+()=>{let n,d;do{n=R(1,8);d=R(n+1,10)}while(gcd(n,d)!==1);const k=R(2,5);return obs(`أبسط صورة للكسر ${fr(n*k,d*k)} هي:`,uq([fr(n,d),fr(n*k/1,d),fr(n,d*k),fr(d,n)]),'اقسم البسط والمقام على القاسم المشترك الأكبر.',`${fr(n*k,d*k)} = ${fr(n,d)}`)},
+()=>{let w=R(1,5),n,d;do{n=R(1,5);d=R(n+1,8)}while(gcd(n,d)!==1);const im=w*d+n;return obs(`اكتب العدد الكسري ${A(w)}${fr(n,d)} في صورة كسر غير فعلي:`,uq([fr(im,d),fr(w*n+d,d),fr(w+n,d),fr(im,n)]),'اضرب العدد الكلي في المقام، ثم أضف البسط.',`(${A(w)} × ${A(d)}) + ${A(n)} = ${A(im)} ← ${fr(im,d)}`)},
+()=>{let w=R(1,5),n,d;do{n=R(1,5);d=R(n+1,8)}while(gcd(n,d)!==1);const im=w*d+n;return obs(`اكتب الكسر ${fr(im,d)} في صورة عدد كسري:`,uq([`${A(w)}${fr(n,d)}`,`${A(w+1)}${fr(n,d)}`,`${A(n)}${fr(w,d)}`,`${A(w)}${fr(d-n,d)}`]),'اقسم البسط على المقام: الناتج هو العدد الكلي، والباقي هو البسط.',`${A(im)} ÷ ${A(d)} = ${A(w)} والباقي ${A(n)}`)},
+()=>{let a,b,c,d;do{a=R(1,7);b=R(a+1,9);c=R(1,7);d=R(c+1,9)}while(a*d===b*c);const r=a*d>b*c?'أكبر من':'أصغر من';return obs(`أكمل بما يناسب:\n${fr(a,b)} ...... ${fr(c,d)}`,[r,r==='أكبر من'?'أصغر من':'أكبر من','يساوي'],'وحّد المقامات (أو اضرب تبادلياً) ثم قارن البسطين.',`${fr(a,b)} ${r} ${fr(c,d)}`)},
+()=>{const S=[[25,1,4],[5,1,2],[75,3,4],[2,1,5],[4,2,5],[6,3,5],[8,4,5],[125,1,8],[35,7,20],[45,9,20],[15,3,20],[65,13,20]];const x=pick(S);const v=x[0]<10?dec(x[0],1):dec(x[0],x[0]>=100?3:2);return obs(`اكتب ${v} في صورة كسر اعتيادي في أبسط صورة:`,uq([fr(x[1],x[2]),fr(x[0],x[0]<10?10:x[0]>=100?1000:100)===fr(x[1],x[2])?fr(x[1]+1,x[2]):fr(x[0],x[0]<10?10:x[0]>=100?1000:100),fr(x[2],x[1]),fr(x[1],x[2]+1)]),'اكتب العدد على ١٠ أو ١٠٠ ثم بسّط.',`${v} = ${fr(x[1],x[2])}`)},
+()=>{const S=[[1,4,25,2],[1,2,5,1],[3,4,75,2],[1,5,2,1],[2,5,4,1],[3,5,6,1],[4,5,8,1],[3,20,15,2],[7,20,35,2],[1,8,125,3],[9,10,9,1],[3,10,3,1]];const x=pick(S);return obs(`اكتب الكسر ${fr(x[0],x[1])} في صورة كسر عشري:`,uq([dec(x[2],x[3]),dec(x[0]*10+x[1],2),dec(x[2],x[3]+1),A(x[0])+'٫'+A(x[1])]),'اجعل المقام ١٠ أو ١٠٠ أو اقسم البسط على المقام.',`${fr(x[0],x[1])} = ${dec(x[2],x[3])}`)},
+()=>{const a=R(2,5),b=R(2,4),c=R(1,3);const v=a*b*(c>1?c:1);return ob(`عند ${pick(NAMES)} ${A(a)} قمصان و${A(b)} بناطيل${c>1?' و'+A(c)+' أحذية':''}. كم طريقة مختلفة يمكنه أن يلبس بها؟`,v,uq([a+b+(c>1?c:0),v+1,a*b+(c>1?c:0)]).filter(x=>x!==v),'أنشئ قائمة منظمة، أو اضرب عدد الخيارات.',`${A(a)} × ${A(b)}${c>1?' × '+A(c):''} = ${A(v)}`)}];
+// ===== الفصل ٥: القياس =====
+const C5=[
+()=>{const S=[['طول ملعب كرة القدم','متر'],['طول قلم الرصاص','سنتمتر'],['المسافة بين حائل والرياض','كيلومتر'],['سُمك العملة المعدنية','ملمتر'],['طول باب الفصل','متر'],['طول ممحاة','سنتمتر']];const x=pick(S);return obs(`الوحدة المناسبة لقياس ${x[0]} هي:`,[x[1],...['ملمتر','سنتمتر','متر','كيلومتر'].filter(u=>u!==x[1])],'فكّر في حجم الشيء: صغير جداً ← ملم، صغير ← سم، كبير ← م، بعيد جداً ← كلم.',`${x[0]} يقاس بالـ${x[1]}`)},
+()=>{const S=[['كتلة حبة عنب','جرام'],['كتلة كيس أرز كبير','كيلوجرام'],['سعة ملعقة دواء','ملّلتر'],['سعة خزان ماء','لتر'],['كتلة قلم','جرام'],['سعة قارورة عصير صغيرة','ملّلتر']];const x=pick(S),m=['جرام','كيلوجرام'].includes(x[1]);return obs(`الوحدة المناسبة لقياس ${x[0]} هي:`,[x[1],...(m?['كيلوجرام','جرام','لتر','ملّلتر']:['لتر','ملّلتر','جرام','كيلوجرام']).filter(u=>u!==x[1])].slice(0,4),'الكتلة: جرام وكيلوجرام • السعة: ملّلتر ولتر.',`${x[0]}: ${x[1]}`)},
+()=>{const S=[['مشبك ورق','١ جرام','١ كيلوجرام'],['قارورة ماء كبيرة','١ لتر','١ ملّلتر'],['عرض إصبع اليد','١ سنتمتر','١ متر'],['كيس سكر','١ كيلوجرام','١ جرام'],['طول خطوة كبيرة','١ متر','١ كيلومتر']];const x=pick(S);return obs(`أي قياس مرجعي مناسب لـ: ${x[0]}؟`,[x[1],x[2],'١٠٠ كيلوجرام'],'المقياس المرجعي شيء معروف نقارن به.',`${x[0]} ≈ ${x[1]}`)},
+()=>{const t=pick([['كلم','م',1000],['م','سم',100],['سم','ملم',10],['كجم','جم',1000],['لتر','مل',1000]]),v=R(2,9);return ob(`${A(v)} ${t[0]} = ...... ${t[1]}`,v*t[2],uq([v*t[2]/10,v*t[2]*10,v+t[2]]).filter(x=>x!==v*t[2]),`كل ١ ${t[0]} = ${A(t[2])} ${t[1]}، فنضرب.`,`${A(v)} × ${A(t[2])} = ${A(v*t[2])}`)},
+()=>{const t=pick([['م','كلم',1000],['سم','م',100],['ملم','سم',10],['جم','كجم',1000],['مل','لتر',1000]]),v=R(11,99)*(t[2]/10);const r=v/t[2];return obs(`${A(v)} ${t[0]} = ...... ${t[1]}`,uq([A(r).replace('.','٫'),A(v*t[2]),A(r*10).replace('.','٫'),A(r/10).replace('.','٫')]),`نحوّل من وحدة صغيرة إلى كبيرة بالقسمة على ${A(t[2])}.`,`${A(v)} ÷ ${A(t[2])} = ${A(r).replace('.','٫')}`)},
+()=>{const n=pick(NAMES),a=R(2,4),b=R(1,9)*100;const v=a*1000+b;return ob(`ركض ${n} ${A(a)} كلم و${A(b)} م. كم متراً ركض؟`,v,uq([a+b,a*100+b,v+1000]).filter(x=>x!==v),'حوّل الكيلومترات إلى أمتار ثم اجمع.',`${A(a)} × ١٠٠٠ + ${A(b)} = ${A(v)} م`)},
+()=>{const n=pick(NAMES),k=R(3,8),c=pick([250,500]);const v=k*c;return obs(`عند ${n} ${A(k)} قوارير، سعة كل منها ${A(c)} مل. كم لتراً سعتها كلها؟`,uq([A(v/1000).replace('.','٫'),A(v),A(v/100).replace('.','٫'),A(k+c)]),'اضرب لتعرف الملّلترات، ثم اقسم على ١٠٠٠.',`${A(k)} × ${A(c)} = ${A(v)} مل = ${A(v/1000).replace('.','٫')} لتر`)}];
+return {grade:'الصف السادس الابتدائي',key:'g6',chapters:[
+ ['الفصل الأول: الجبر: الأنماط العددية والدوال',C1,'العوامل • الأسس • ترتيب العمليات • العبارات • الدوال • المعادلات','🪐'],
+ ['الفصل الثاني: الإحصاء والتمثيلات البيانية',C2,'الجداول • التمثيل بالأعمدة والخطوط والنقاط • المتوسط • الوسيط والمنوال والمدى','🌍'],
+ ['الفصل الثالث: العمليات على الكسور العشرية',C3,'التمثيل • المقارنة • التقريب • الجمع والطرح • الضرب والقسمة','🌎'],
+ ['الفصل الرابع: الكسور الاعتيادية والكسور العشرية',C4,'ق.م.أ • م.م.أ • التبسيط • الأعداد الكسرية • المقارنة • التحويل','🌕'],
+ ['الفصل الخامس: القياس: الطول والكتلة والسعة',C5,'الطول • الكتلة • السعة • المقياس المرجعي • التحويل بين الوحدات','☀️']]};
+
+})();
+
+const tok=s=>String(s).replace(/⟦([^/⟧]+)\/([^⟧]+)⟧/g,'<span class="frc"><i>$1</i><i>$2</i></span>').replace(/⟪([^^⟫]+)\^([^⟫]+)⟫/g,'$1<sup>$2</sup>');
+const fq=s=>{const p=String(s).split('\n');return tok(p[0])+(p.length>1?'<span class="big">'+p.slice(1).map(tok).join('<br>')+'</span>':'')};
+const WR=g=>()=>{const x=g();const o=shuf(x.opts.map((t,i)=>[t,i]));return{q:fq(x.q),opts:o.map(z=>tok(z[0])),ans:o.findIndex(z=>z[1]===0),hint:tok(x.hint),sol:tok(x.sol),one:x.opts.some(t=>String(t).length>18)?1:0}};
+const CH=BANK.chapters.map(c=>c[1].map(WR));const [C1,C2,C3,C4,C5]=CH;
+const ST=BANK.chapters.map((c,i)=>({k:'c'+(i+1),pdf:'g6-ch'+(i+1)+'.pdf',t:c[0].split(':').slice(1).join(':').trim(),d:c[2],i:c[3],c:'p'+(i+1),g:CH[i]})).concat([{k:'mx',t:'🏆 التحدي الكبير',d:'أسئلة منوّعة من كل الفصول – استعد للاختبار ونافس',i:'🚀',c:'p6',g:null}]);
+
+const NQ=10,NT=20;
+let S=null;
+const starsOf=p=>p>=90?3:p>=70?2:p>=50?1:0;
+const starTxt=n=>'⭐'.repeat(n)+'☆'.repeat(3-n);
+
+function home(){
+ const best=store.get('best',{}),name=store.get('name','');
+ const tot=ST.reduce((s,x)=>s+(best[x.k]||0),0);
+ $('app').innerHTML=`<div class="hdr"><div class="rk">🚀</div><h1>رحلة الكواكب</h1><p>مراجعة الرياضيات • الصف السادس الابتدائي</p><p>الفصل الدراسي الأول ١٤٤٨هـ</p><a class="brand" href="https://tamayuz-edu.com/" target="_blank" rel="noopener">⭐ منصة التميز التعليمية</a></div>
+ <div class="card"><div class="name"><span style="font-size:26px">👦</span><input id="nm" placeholder="اكتب اسمك يا بطل" maxlength="40" value="${name.replace(/"/g,'&quot;')}"></div></div>
+ <div class="pl">${ST.map((x,i)=>`<button class="pc ${x.c}" data-i="${i}"><span class="pi">${x.i}</span><b>${i<5?'كوكب '+x.t:x.t}</b><small>${x.d}</small><span class="ss">${starTxt(best[x.k]||0)}</span></button>`).join('')}</div>
+ <div class="tot">مجموع نجومك: ${A(tot)} من ${A(ST.length*3)} ⭐</div>
+ <div class="card"><b style="font-size:19px">كيف نلعب؟ 🎮</b><ol class="how"><li>اختر كوكباً، ثم <b>🎮 تدريب</b> أو <b>📝 اختبار الفصل</b>.</li><li>إذا أخطأت يظهر لك تلميح، وتحاول مرة ثانية.</li><li>الإجابة من أول مرة = ١٠ نقاط، ومن ثاني مرة = ٥ نقاط.</li><li>الأسئلة تتغيّر في كل مرة، فالعب أكثر من مرة وتدرّب!</li><li>في النهاية أرسل نتيجتك لمعلمك 📲</li></ol></div>
+ <div class="foot">من إعداد <b>منصة التميز التعليمية</b><br>اختبارات محاكية وأوراق عمل مجانية للمعلمين:<br><a href="https://tamayuz-edu.com/#p=free" target="_blank" rel="noopener">tamayuz-edu.com</a></div>`;
+ $('nm').oninput=e=>store.set('name',e.target.value.trim());
+ document.querySelectorAll('.pc').forEach(b=>b.onclick=()=>menu(+b.dataset.i));
+ scrollTo(0,0);
+}
+function gen(st,N){const gs=st.g?st.g:[C1,C2,C3,C4,C5];let out=[],seen=new Set(),g=0;
+ const push=x=>{const k=x.q+'|'+x.opts[x.ans];if(seen.has(k))return false;seen.add(k);out.push(x);return true};
+ if(st.g){const order=[];while(order.length<N*4)order.push(...shuf(st.g.map((_,i)=>i)));let i=0;while(out.length<N&&g++<2000)push(st.g[order[i++%order.length]]())}
+ else{let i=0;while(out.length<N&&g++<2000){push(pick(gs[i%5])());i++}out=shuf(out)}
+ return out}
+function menu(i){const st=ST[i],best=store.get('best',{}),tb=store.get('tbest',{});const ttl=i<5?'كوكب '+st.t:st.t;
+ $('app').innerHTML=`<div class="top"><button id="bk">🏠</button><h2>${ttl}</h2><span></span></div>
+ <div class="card" style="text-align:center"><div style="font-size:56px">${st.i}</div><p style="margin:4px 0 10px;font-size:16px;line-height:1.8">${st.d}</p>
+ <button class="nx g" id="mT">🎮 تدريب <small style="font-weight:500">(${A(NQ)} أسئلة مع تلميحات)</small></button><div style="margin:4px 0 6px">${starTxt(best[st.k]||0)}</div>
+ <button class="nx" id="mX">📝 ${i<5?'اختبار الفصل':'الاختبار الشامل'} <small style="font-weight:500">(${A(NT)} سؤالاً بدون تلميحات)</small></button><div style="margin:6px 0 10px;color:#555">${tb[st.k]!=null?'أفضل درجة: <b>'+A(tb[st.k])+' / '+A(NT)+'</b>':'لم تختبر بعد'}</div>
+ ${st.pdf?`<a class="nx" style="display:block;text-decoration:none;background:#6b7a90;box-shadow:0 5px 0 #46526a;line-height:56px;padding:0" href="${st.pdf}" target="_blank" rel="noopener">🖨️ للمعلم: الاختبار الورقي + التظليل</a>`:''}</div>`;
+ $('bk').onclick=home;$('mT').onclick=()=>start(i,'p');$('mX').onclick=()=>start(i,'t');scrollTo(0,0)}
+function start(i,mode){const st=ST[i],N=mode==='t'?NT:NQ;S={i,st,mode,N,qs:gen(st,N),n:0,pts:0,first:0,tries:0,wrong:[],done:false};q()}
+function q(){
+ const x=S.qs[S.n],NQ=S.N,pct=S.n/NQ*100;
+ $('app').innerHTML=`<div class="top"><button id="bk">🏠</button><h2>${S.mode==='t'?'📝 ':''}${S.i<5?'كوكب '+S.st.t:S.st.t}</h2><span class="sc">${S.mode==='t'?A(S.n)+'/'+A(NQ):A(S.pts)+' ⭐'}</span></div>
+ <div class="track"><i style="width:${pct}%"></i><span style="inset-inline-start:calc(${pct}% - ${pct>5?30:0}px)">🚀</span></div>
+ <div class="qn">السؤال ${A(S.n+1)} من ${A(NQ)}</div>
+ <div class="card"><div class="q">${x.q}</div><div class="ops ${x.one||x.opts.some(o=>o.length>14)?'one':''}" id="ops">${x.opts.map((o,j)=>`<button class="op" data-j="${j}">${o}</button>`).join('')}</div><div id="fb"></div></div>`;
+ $('bk').onclick=()=>{if(confirm('ترجع للكواكب؟ بتضيع نتيجة هذي الجولة.'))home()};
+ S.tries=0;S.lock=false;
+ document.querySelectorAll('.op').forEach(b=>b.onclick=()=>ansr(b));
+}
+function ansr(b){
+ if(S.lock)return;const x=S.qs[S.n],j=+b.dataset.j,NQ=S.N;S.tries++;
+ if(S.mode==='t'){S.lock=true;document.querySelectorAll('.op').forEach(o=>o.disabled=true);const ok=j===x.ans;if(ok){b.classList.add('y');S.pts++;S.first++}else{b.classList.add('n');S.wrong.push([S.n,x,j]);document.querySelectorAll('.op')[x.ans].classList.add('y')}
+  $('fb').innerHTML=`<div class="fb ${ok?'s':'w'}"><b>${ok?'✓ إجابة صحيحة':'✗ إجابة خاطئة'}</b></div><button class="nx" id="nx">${S.n<NQ-1?'السؤال التالي ←':'شوف درجتي 🏁'}</button>`;$('nx').onclick=next;return}
+ if(j===x.ans){b.classList.add('y');S.lock=true;const g=S.tries===1?10:5;S.pts+=g;if(S.tries===1)S.first++;
+  document.querySelectorAll('.op').forEach(o=>o.disabled=true);
+  $('fb').innerHTML=`<div class="fb s"><b>${pick(['أحسنت! 🌟','بطل! 👏','ممتاز! 🎉','رائع! 🚀'])}</b> +${A(g)} نقاط<br>${x.sol}</div><button class="nx" id="nx">${S.n<NQ-1?'السؤال التالي ←':'شوف نتيجتي 🏁'}</button>`;
+  $('nx').onclick=next;burst(4);
+ }else{b.classList.add('n','shake');b.disabled=true;
+  if(S.tries===1){$('fb').innerHTML=`<div class="fb h"><b>💡 تلميح:</b> ${x.hint}<br>حاول مرة ثانية 💪</div>`}
+  else{S.lock=true;document.querySelectorAll('.op').forEach(o=>{o.disabled=true;if(+o.dataset.j===x.ans)o.classList.add('y')});
+   $('fb').innerHTML=`<div class="fb w"><b>الإجابة الصحيحة:</b> ${x.opts[x.ans]}<br><b>طريقة الحل:</b> ${x.sol}</div><button class="nx" id="nx">${S.n<NQ-1?'السؤال التالي ←':'شوف نتيجتي 🏁'}</button>`;$('nx').onclick=next}
+ }
+}
+function next(){S.n++;if(S.n<S.N)q();else (S.mode==='t'?endT():end())}
+function end(){
+ const NQ=S.N,pct=Math.round(S.pts/(NQ*10)*100),st=starsOf(pct),best=store.get('best',{});if(st>(best[S.st.k]||0)){best[S.st.k]=st;store.set('best',best)}
+ const name=store.get('name','')||'';const title=S.i<5?'كوكب '+S.st.t:'التحدي الكبير';
+ const msg=`نتيجتي في «رحلة الكواكب» 🚀\nمراجعة رياضيات الصف السادس\n${name?'الطالب: '+name+'\n':''}${title}: ${A(S.pts)} من ${A(NQ*10)} نقطة (${A(pct)}٪)\n${starTxt(st)}\nأجبت من أول محاولة: ${A(S.first)} من ${A(NQ)}\n\nجرّبها أنت بعد 👇\nhttps://tamayuz-edu.com/math6.html`;
+ $('app').innerHTML=`<div class="top"><button id="bk">🏠</button><h2>${title}</h2><span class="sc">${A(S.pts)} ⭐</span></div>
+ <div class="card end"><div style="font-size:60px">${st===3?'🏆':st===2?'🥈':st===1?'🎖️':'💪'}</div><div class="stars">${starTxt(st)}</div><div class="pts">${A(S.pts)} / ${A(NQ*10)}</div>
+ <p>${st===3?'ممتاز يا بطل! وصلت الكوكب بأعلى نتيجة 🚀':st===2?'رائع! باقي خطوة وتوصل للقمة 🌟':st===1?'زين! تدرّب مرة ثانية وتتحسن 💪':'لا بأس، العب مرة ثانية والأسئلة بتتغير 👍'}</p>
+ <p>أجبت من أول محاولة: <b>${A(S.first)}</b> من ${A(NQ)}</p>
+ <div class="row"><button class="nx g" id="ag">🔄 العب مرة ثانية</button><button class="nx" id="hm">🪐 الكواكب</button></div>
+ <div class="row"><button class="nx wa" id="wa">📲 أرسل نتيجتي لمعلمي</button><button class="nx" id="cp" style="background:#6b7a90;box-shadow:0 5px 0 #46526a">📋 نسخ النتيجة</button></div></div>
+ <div class="foot">منصة التميز التعليمية • <a href="https://tamayuz-edu.com/#p=free" target="_blank" rel="noopener">tamayuz-edu.com</a></div>`;
+ $('bk').onclick=home;$('hm').onclick=home;$('ag').onclick=()=>start(S.i,'p');
+ $('wa').onclick=()=>open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+ $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(msg);toast('✓ تم نسخ النتيجة')}catch(e){prompt('انسخ النتيجة:',msg)}};
+ if(st>=2)burst(30);scrollTo(0,0);
+}
+function endT(){const NQ=S.N,sc=S.pts,pct=Math.round(sc/NQ*100),st=starsOf(pct),tb=store.get('tbest',{});if(tb[S.st.k]==null||sc>tb[S.st.k]){tb[S.st.k]=sc;store.set('tbest',tb)}
+ const name=store.get('name','')||'',title=(S.i<5?'اختبار الفصل: ':'')+S.st.t;
+ const msg=`نتيجتي في «رحلة الكواكب» 🚀\nرياضيات الصف السادس\n${name?'الطالب: '+name+'\n':''}📝 ${title}\nالدرجة: ${A(sc)} من ${A(NQ)} (${A(pct)}٪)\n${starTxt(st)}\n\nhttps://tamayuz-edu.com/math6.html`;
+ $('app').innerHTML=`<div class="top"><button id="bk">🏠</button><h2>📝 ${title}</h2><span></span></div>
+ <div class="card end"><div style="font-size:60px">${st===3?'🏆':st===2?'🥈':st===1?'🎖️':'💪'}</div><div class="pts">${A(sc)} / ${A(NQ)}</div><div class="stars">${starTxt(st)}</div>
+ <p>${pct>=90?'ممتاز! أنت جاهز للاختبار 🚀':pct>=70?'جيد جداً! راجع أخطاءك تحت 🌟':pct>=50?'جيد، تحتاج تدريب أكثر 💪':'تدرّب في وضع التدريب ثم اختبر مرة ثانية 👍'}</p>
+ <div class="row"><button class="nx g" id="ag">🔄 اختبار جديد</button><button class="nx" id="tr">🎮 تدريب</button></div>
+ <div class="row"><button class="nx wa" id="wa">📲 أرسل درجتي لمعلمي</button><button class="nx" id="cp" style="background:#6b7a90;box-shadow:0 5px 0 #46526a">📋 نسخ الدرجة</button></div></div>
+ ${S.wrong.length?`<div class="card"><b style="font-size:19px">مراجعة أخطائك (${A(S.wrong.length)})</b>${S.wrong.map(([n,x,j])=>`<div class="fb w" style="margin-top:10px"><div style="font-weight:700">س${A(n+1)}: ${x.q}</div>إجابتك: ${x.opts[j]}<br><b style="color:#1f9d55">الصحيحة: ${x.opts[x.ans]}</b><br><small>${x.sol}</small></div>`).join('')}</div>`:''}
+ <div class="foot">منصة التميز التعليمية • <a href="https://tamayuz-edu.com/#p=free" target="_blank" rel="noopener">tamayuz-edu.com</a></div>`;
+ $('bk').onclick=home;$('ag').onclick=()=>start(S.i,'t');$('tr').onclick=()=>start(S.i,'p');
+ $('wa').onclick=()=>open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+ $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(msg);toast('✓ تم نسخ الدرجة')}catch(e){prompt('انسخ الدرجة:',msg)}};
+ if(st>=2)burst(30);scrollTo(0,0)}
+function burst(n){for(let i=0;i<n;i++){const e=document.createElement('span');e.className='cf';e.textContent=pick(['⭐','✨','🎉','🌟']);e.style.left=R(0,95)+'%';e.style.animationDelay=(Math.random()*.6)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}}
+window.__T={C1,C2,C3,C4,C5};window.__B=BANK;
+home();
+})();
+</script>
+</body>
+</html>
