@@ -42488,7 +42488,7 @@ function renderWeekly() {
       <div class="row"><select id="cG">${grades.map(([i, n]) => `<option value="${i}">${esc(n)}</option>`).join('')}</select><select id="cS"></select></div>
       <div class="row" style="margin-top:8px"><input type="text" id="cSec" placeholder="الفصل/الشعبة مثل: ٣/أ"><button class="btn p" id="cAdd">+ إضافة</button></div></div>
     <div class="card"><h2>٢. جدولي الأسبوعي</h2>
-      <div class="ttbar"><button class="btn sm" id="ttDl">⬇ الجدول</button><button class="btn sm${TTE ? ' p' : ''}" id="ttEd">${TTE ? '✓ تم التعديل' : '✏️ تعديل'}</button><label class="mut" style="display:flex;align-items:center;gap:4px;font-size:13px"><input type="checkbox" id="ttDel"> حذف</label></div>
+      <div class="ttbar"><button class="btn sm" id="ttDl">⬇ الجدول</button><button class="btn sm" id="ttCal" style="background:#fff4d6;border-color:#f2c14e">⏰ تذكير الغياب</button><button class="btn sm${TTE ? ' p' : ''}" id="ttEd">${TTE ? '✓ تم التعديل' : '✏️ تعديل'}</button><label class="mut" style="display:flex;align-items:center;gap:4px;font-size:13px"><input type="checkbox" id="ttDel"> حذف</label></div>
       <button class="ttgo" id="ttGo">حفظ وبدء التحضير اضغط هنا</button>
       ${TTE ? '<p class="mut" style="margin:4px 0 8px;font-size:13px">اختر المقرر في كل حصة، وعدّل وقت بداية الحصص، ثم اضغط «✓ تم التعديل».</p>' : ''}
       <div style="overflow-x:auto"><table class="tt2 tt3"><tr><th class="corner"><span>الحصة</span><span>اليوم</span></th>${PER.map((p, pi) => `<th>${p}<br>${TTE ? `<input type="time" data-tm="${pi}" value="${ttTime(S, pi)}">` : `<small>${ttTimeAr(ttTime(S, pi))}</small>`}</th>`).join('')}</tr>
@@ -42543,7 +42543,7 @@ function renderWeekly() {
     };
     $('ttEd').onclick = () => { TTE = !TTE; draw(); };
     $('ttGo').onclick = () => { if (TTE) { TTE = false; draw(); } smart(); fillTT(); $('app').querySelector('.tt3').scrollIntoView({ behavior: 'smooth', block: 'start' }); toast('✓ تم الحفظ وتوزيع الدروس'); };
-    $('ttDl').onclick = () => teacherTT();
+    $('ttDl').onclick = () => teacherTT(); $('ttCal').onclick = () => ttCal(S);
     $('ttDel').onchange = e => { if (!e.target.checked) return; e.target.checked = false; if (!confirm('حذف كل حصص الجدول؟')) return; S.tt = {}; S.pick = {}; S.done = {}; save(); draw(); };
     $('app').querySelectorAll('[data-tm]').forEach(x => x.onchange = () => { S.times = S.times || TT_DEF.slice(); S.times[+x.dataset.tm] = x.value; save(); });
     if (S.cls.length) fillTT();
@@ -43709,6 +43709,42 @@ function ttCellBind(root, W, after) {
   root.querySelectorAll('[data-ca]').forEach(b => b.onclick = () => { const [cls, day] = b.dataset.ca.split('|'); cmNav = { cls, tab: 'att', day }; go({ view: 'cm' }); });
   root.querySelectorAll('[data-cl]').forEach(sel => sel.onchange = () => { if (!sel.value) return; W.cls[+sel.dataset.cl].cm = sel.value; store.set('wk', W); toast('✓ تم الربط'); after && after(); });
   root.querySelectorAll('[data-cn]').forEach(b => b.onclick = () => go({ view: 'cm' }));
+}
+function ttICS(S) {
+  const cName = c => `${c.sec ? c.sec + ' ' : ''}${(DATA.subjects.find(x => x.id === c.s) || {}).name || ''}`.trim();
+  const p2 = n => String(n).padStart(2, '0');
+  const stamp = d => `${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}T${p2(d.getHours())}${p2(d.getMinutes())}00`;
+  const enc = t => String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  const fold = l => { const out = []; let cur = '', n = 0; for (const ch of l) { const b = new TextEncoder().encode(ch).length; if (n + b > 73) { out.push(cur); cur = ' '; n = 1; } cur += ch; n += b; } out.push(cur); return out.join('\r\n'); };
+  const now = new Date(), L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//tamayuz-edu//reminders//AR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:منصة التميز – الحصص'];
+  let n = 0;
+  const ev = (start, mins, title, desc, url, uid) => { const end = new Date(start.getTime() + mins * 6e4);
+    L.push('BEGIN:VEVENT', 'UID:' + uid + '@tamayuz-edu.com', 'DTSTAMP:' + stamp(now), 'DTSTART:' + stamp(start), 'DTEND:' + stamp(end), 'SUMMARY:' + enc(title), 'DESCRIPTION:' + enc(desc), 'URL:' + url,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + enc(title), 'TRIGGER:-PT0M', 'END:VALARM', 'END:VEVENT'); n++; };
+  WEEKS.forEach(w => {
+    const off = (w.note.match(/\(([^)]*)\)/) || ['', ''])[1];
+    DAYS.forEach((dn, di) => {
+      if (off && off.includes(dn)) return;
+      PER.forEach((pn, pi) => {
+        const ci = (S.tt[di] || [])[pi]; if (ci === '' || ci == null || !S.cls[ci]) return;
+        const [h, m] = ttTime(S, pi).split(':').map(Number); const d = new Date(w.d); d.setDate(d.getDate() + di); d.setHours(h, m, 0, 0);
+        if (d < now) return;
+        ev(d, 45, `⏰ الحصة ${pn} – ${cName(S.cls[ci])}: ارصد الغياب`, 'افتح مدرستي وارصد الحضور والغياب لهذه الحصة.\nhttps://schools.madrasati.sa/', 'https://schools.madrasati.sa/', `att-${stamp(d)}-${pi}`);
+      });
+    });
+    const th = new Date(w.d); th.setDate(th.getDate() + 4); th.setHours(19, 0, 0, 0);
+    if (th > now) ev(th, 30, '📝 حضّر دروس الأسبوع القادم', 'افتح منصة التميز وحضّر دروس الأسبوع القادم.\nhttps://tamayuz-edu.com/', 'https://tamayuz-edu.com/', `prep-${stamp(th)}`);
+  });
+  L.push('END:VCALENDAR');
+  return { ics: L.map(fold).join('\r\n') + '\r\n', n };
+}
+function ttCal(S) {
+  if (!S.cls.length || !Object.keys(S.tt || {}).some(d => (S.tt[d] || []).some(v => v !== '' && v != null))) { toast('أدخل جدولك الأسبوعي أولاً'); return; }
+  const { ics, n } = ttICS(S); if (!n) { toast('لا توجد حصص قادمة'); return; }
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) { location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics); return; }
+  const u = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' })); const a = document.createElement('a'); a.href = u; a.download = 'tamayuz-reminders.ics'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+  toast('✓ تم تنزيل ملف التذكير — افتحه وأضفه للتقويم');
 }
 function ttAttCard(opt) {
   opt = opt || {}; const W = opt.S || store.get('wk', { cls: [], tt: {} });
