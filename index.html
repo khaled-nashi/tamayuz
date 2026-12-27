@@ -41316,7 +41316,7 @@ function renderLogin() {
   <div class="land-hero">
     <div class="logo"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#1e5a7a"/><g transform="translate(0,-4)"><path d="M32 20l3.1 6.3 7 1-5 4.9 1.2 6.9L32 35.8l-6.3 3.3 1.2-6.9-5-4.9 7-1z" fill="#f2c14e"/><path d="M10 40c7-3 15-3 22 2 7-5 15-5 22-2v12c-7-3-15-3-22 2-7-5-15-5-22-2z" fill="#fff"/><path d="M32 42v12" stroke="#1e5a7a" stroke-width="2"/><path d="M14 44c5-1.6 10-1.4 14 1M50 44c-5-1.6-10-1.4-14 1" stroke="#9cc3d9" stroke-width="1.6" fill="none" stroke-linecap="round"/></g></svg></div>
     <h1>منصة التميز التعليمية</h1>
-    <p>كل ما يحتاجه المعلم في مكان واحد: تحضير جاهز للنسخ إلى مدرستي، أوراق عمل، اختبارات قصيرة، وأدوات ذكية.</p>
+    <p>تحضير وتعبئة تلقائية داخل مدرستي بضغطة، ورصد الغياب، وأوراق عمل واختبارات وأدوات ذكية — كلها في مكان واحد.</p>
     ${trialLeft() === null ? `<button class="btn big" id="toTry" style="display:block;max-width:420px;width:100%;margin:16px auto 0;background:#f2c14e;color:#1f2937;border-color:#f2c14e;font-weight:800">🎁 جرّب المنصة كاملة مجاناً ${TRIAL_LBL}</button><p style="margin:6px 0 0;opacity:.9;font-size:14px">ضغطة وحدة — بدون تسجيل وبدون كود وبدون دفع</p><p style="margin:4px 0 0;opacity:.95;font-size:14px">✅ لا تحتاج تحميل أي برنامج — تشتغل من المتصفح مباشرة</p>` : trialLeft() === 0 ? `<div style="max-width:420px;margin:14px auto 0;background:rgba(255,255,255,.15);border-radius:12px;padding:10px">⏳ انتهت تجربتك المجانية — اشترك الآن واحصل على خصم ٣٠٪ لفترة محدودة</div>` : ''}
     <a href="#p=start" class="btn big" style="display:block;max-width:420px;width:100%;margin:12px auto 0;background:#fff;color:#1e5a7a;border-color:#fff;font-weight:800;text-decoration:none">🚀 أول مرة؟ ابدأ هنا – خطوتين بس</a>
     <div class="row" style="max-width:420px;margin:16px auto 0">
@@ -41391,7 +41391,7 @@ function renderHome() {
     ${graderMenu()}
     <div class="grid">
       <a class="tile" href="#p=free" style="text-decoration:none;border-color:#f2c14e;background:#fff8e6"><span class="ic">🎁</span><b>الاختبارات المجانية</b><span>نهاية الفصل الأول لكل الصفوف</span></a>
-      <a class="tile" data-go="subjects" data-mode="prep"><span class="ic">📘</span><b>تحضير الدروس</b><span>جاهز للنسخ إلى مدرستي</span></a>
+      <a class="tile" data-go="subjects" data-mode="prep"><span class="ic">📘</span><b>تحضير الدروس</b><span>تعبئة تلقائية في مدرستي</span></a>
       <a class="tile" data-go="subjects" data-mode="ws"><span class="ic">📄</span><b>أوراق العمل</b><span>للطباعة و Word</span></a>
       <a class="tile" data-go="subjects" data-mode="quiz"><span class="ic">✅</span><b>الاختبارات القصيرة</b><span>مع مفتاح الإجابة</span></a>
       <a class="tile" data-go="cm"><span class="ic">🏫</span><b>الإدارة الصفية</b><span>متابعة وحضور ودرجات وأدوات</span></a>
