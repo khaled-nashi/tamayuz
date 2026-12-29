@@ -80,9 +80,9 @@ select{width:100%;font:inherit;font-size:15px;padding:10px;border:1.5px solid #c
       <div class="f"><b>التمهيد</b><div class="box" id="f4"></div></div>
       <div class="f"><b>إجراءات الدرس</b><div class="box" id="f5"></div></div>
       <div class="f"><b>التقويم</b><div class="box" id="f6"></div></div>
-      <div class="f"><b>الواجب</b><div class="box" id="f7"></div></div>
+      <div class="f"><b>الواجب (إلكتروني)</b><div class="box" id="f7"></div></div>
       <div class="f"><b>الإثراء</b><div class="box" id="f8"></div></div>
-      <div class="f"><b>الاختبار</b><div class="box" id="f9"></div></div>
+      <div class="f"><b>الاختبار (إلكتروني)</b><div class="box" id="f9"></div></div>
       <div class="f"><b>النشاط</b><div class="box" id="f10"></div></div>
       <div class="f"><b>تعليمات للطالب</b><div class="box" id="f11"></div></div>
     </div>
@@ -138,7 +138,8 @@ go.onclick=function(){
   var GN={g1:'أول ابتدائي',g2:'ثاني ابتدائي',g3:'ثالث ابتدائي',g4:'رابع ابتدائي',g5:'خامس ابتدائي',g6:'سادس ابتدائي'};var subj=(cache[sg.value][+ss.value||0]||{}).n||'';var q=('شرح درس '+l[0]+' '+subj+' '+GN[sg.value]).replace(/[«»:،]/g,' ').trim().replace(/\s+/g,'+');
   var vals=[txt(l[1],1),txt(l[2]),txt(l[3]),txt(l[4]),txt(l[5]),txt(l[6],1),txt(l[7],1),txt(l[8]),'إثراء: شاهد شرح درس «'+l[0]+'» ثم أجب عن سؤال: ماذا تعلمت؟\nرابط الإثراء: https://www.youtube.com/results?search_query='+q];
   var AD=function(n){return String(n).replace(/\d/g,function(d){return'٠١٢٣٤٥٦٧٨٩'[d]})},RL=['أ','ب','ج','د'];
-  vals.push('اختبار قصير على درس «'+l[0]+'»:\n'+(l[10]||[]).map(function(x,i){return AD(i+1)+') '+x[0]+'  ('+x[1].map(function(c,j){return RL[j]+') '+c}).join('  ')+')'}).join('\n'));
+  vals[7]=(vals[7]||'')+'\nواجب إلكتروني: يحل الطالب أسئلة الواجب على الرابط المرفق.\n🔗 رابط الواجب الإلكتروني (يُنشأ ويُدرج تلقائياً داخل مدرستي)'+'\nمدة التسليم: ٧ أيام • طريقة التسليم: كتابة • متاح للجميع';
+  vals.push('اختبار قصير إلكتروني على درس «'+l[0]+'»:\n'+(l[10]||[]).map(function(x,i){return AD(i+1)+') '+x[0]+'  ('+x[1].map(function(c,j){return RL[j]+') '+c}).join('  ')+')'}).join('\n')+'\n🔗 رابط الاختبار الإلكتروني — يتصحح تلقائياً (يُنشأ ويُدرج داخل مدرستي)'+'\nمدة التسليم: ٧ أيام • طريقة التسليم: كتابة • متاح للجميع');
   vals.push('نشاط وورقة العمل:\n'+(l[9]||[]).map(function(x,i){return AD(i+1)+'. '+x}).join('\n'));
   vals.push('عزيزي الطالب: احرص على مشاهدة حصص المقرر على منصة مدرستي، والاطلاع على الإثراءات، وحل الواجبات والاختبارات والأنشطة في وقتها، فهي تُحسب لك في المنصة.');
   for(var k=0;k<12;k++){$('f'+k).textContent='';$('f'+k).classList.remove('done')}
