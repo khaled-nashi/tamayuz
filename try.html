@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جرّب التعبئة التلقائية — منصة التميز التعليمية</title>
+<meta property="og:title" content="جرّب التعبئة التلقائية للتحضير — بدون تثبيت">
+<meta property="og:description" content="اختر الدرس واضغط «تعبئة تلقائية» وشوف التحضير يتعبّى قدامك في ثواني.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Tajawal","Segoe UI",Tahoma,sans-serif;background:#eef3f6;color:#1d3557;line-height:1.7}
+a{color:inherit}
+.top{background:linear-gradient(135deg,#1d3557,#2f6f8f);color:#fff;padding:22px 16px 26px;text-align:center}
+.top .brand{font-size:15px;opacity:.85}
+.top h1{margin:6px 0 4px;font-size:26px;line-height:1.4}
+.top h1 span{color:#ffd166}
+.top p{margin:0;font-size:16px;opacity:.92}
+.wrap{max-width:720px;margin:-14px auto 40px;padding:0 12px}
+.card{background:#fff;border-radius:16px;box-shadow:0 4px 18px rgba(29,53,87,.08);padding:16px;margin-bottom:14px}
+.step{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:10px;font-size:17px}
+.num{background:#f2c14e;color:#1d3557;border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.sel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sel label{font-size:14px;font-weight:700;color:#4a6274}
+select{width:100%;font:inherit;font-size:15px;padding:10px;border:1.5px solid #cfdbe3;border-radius:10px;background:#f9fbfc;color:#1d3557}
+.full{grid-column:1/-1}
+#go{width:100%;margin-top:14px;font:inherit;font-size:20px;font-weight:800;padding:14px;border:0;border-radius:14px;background:#f2c14e;color:#1d3557;cursor:pointer;box-shadow:0 4px 0 #d9a52f}
+#go:active{transform:translateY(2px);box-shadow:0 2px 0 #d9a52f}
+#go:disabled{opacity:.6}
+.form{border:1.5px solid #dbe5e3;border-radius:14px;overflow:hidden}
+.fh{background:#e8f1f5;padding:10px 14px;font-weight:800;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.fh small{font-weight:400;color:#5b7080;font-size:12px}
+.f{padding:10px 14px;border-top:1px solid #edf2f4}
+.f b{display:block;font-size:14px;color:#2f6f8f;margin-bottom:4px}
+.box{min-height:42px;background:#fbfcfd;border:1px dashed #cfdbe3;border-radius:8px;padding:8px 10px;font-size:15px;white-space:pre-line;transition:background .4s}
+.box.done{background:#ecfaf1;border-style:solid;border-color:#9fdcb6}
+.box:empty::before{content:"…";color:#aab8c2}
+.timer{text-align:center;font-weight:800;color:#2e9e5b;font-size:18px;margin:10px 0 0;min-height:28px}
+.cta{display:none;text-align:center;background:#fff8e6;border:2px solid #f2c14e}
+.cta h2{margin:4px 0;font-size:22px}
+.cta p{margin:4px 0 12px}
+.btn{display:block;text-decoration:none;font-weight:800;font-size:18px;padding:13px;border-radius:12px;margin:8px 0}
+.b1{background:#1d3557;color:#fff}
+.b2{background:#25d366;color:#fff}
+.note{font-size:13px;color:#5b7080;text-align:center;margin-top:6px}
+.pts{list-style:none;padding:0;margin:0 0 6px;text-align:right;display:inline-block}
+.pts li{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">⭐ منصة التميز التعليمية</div>
+  <h1>جرّب التعبئة التلقائية<br><span>الحين، بدون تثبيت ⚡</span></h1>
+  <p>اختر الدرس واضغط الزر، وشوف التحضير يتعبّى قدامك</p>
+</div>
+<div class="wrap">
+  <div class="card">
+    <div class="step"><span class="num">١</span>اختر الدرس</div>
+    <div class="sel">
+      <div><label>الصف</label>
+        <select id="sg">
+          <option value="g1">الأول الابتدائي</option><option value="g2">الثاني الابتدائي</option>
+          <option value="g3" selected>الثالث الابتدائي</option><option value="g4">الرابع الابتدائي</option>
+          <option value="g5">الخامس الابتدائي</option><option value="g6">السادس الابتدائي</option>
+        </select></div>
+      <div><label>المادة</label><select id="ss"><option>جاري التحميل…</option></select></div>
+      <div class="full"><label>الدرس</label><select id="sl"><option>جاري التحميل…</option></select></div>
+    </div>
+    <button id="go" disabled>⚡ تعبئة تلقائية</button>
+    <div class="timer" id="tm"></div>
+  </div>
+
+  <div class="card">
+    <div class="step"><span class="num">٢</span>شوف التحضير يتعبّى</div>
+    <div class="form">
+      <div class="fh">نموذج التحضير <small>مثل خانات التحضير في مدرستي</small></div>
+      <div class="f"><b>الأهداف</b><div class="box" id="f0"></div></div>
+      <div class="f"><b>المفردات</b><div class="box" id="f1"></div></div>
+      <div class="f"><b>الوسائل والأدوات</b><div class="box" id="f2"></div></div>
+      <div class="f"><b>الاستراتيجيات</b><div class="box" id="f3"></div></div>
+      <div class="f"><b>التمهيد</b><div class="box" id="f4"></div></div>
+      <div class="f"><b>إجراءات الدرس</b><div class="box" id="f5"></div></div>
+      <div class="f"><b>التقويم</b><div class="box" id="f6"></div></div>
+      <div class="f"><b>الواجب</b><div class="box" id="f7"></div></div>
+      <div class="f"><b>الإثراء</b><div class="box" id="f8"></div></div>
+    </div>
+  </div>
+
+  <div class="card cta" id="cta">
+    <h2>هذا نفس اللي يصير داخل مدرستي 🎉</h2>
+    <p>تفتح صفحة التحضير في مدرستي، وتضغط «⚡ تعبئة تلقائية»، والخانات تتعبّى لحالها.</p>
+    <ul class="pts">
+      <li>✅ كل المواد من الأول إلى السادس</li>
+      <li>✅ الاختيار الذكي لدروس الأسبوع</li>
+      <li>✅ ما تطلب كلمة مرور مدرستي</li>
+    </ul>
+    <a class="btn b1" href="./#p=start">🎁 شغّلها في مدرستي (مجاناً شهر)</a>
+    <a class="btn b2" href="https://wa.me/966535710014?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AC%D8%B1%D8%A8%D8%AA%20%D8%A7%D9%84%D8%AA%D8%B9%D8%A8%D8%A6%D8%A9%20%D8%A7%D9%84%D8%AA%D9%84%D9%82%D8%A7%D8%A6%D9%8A%D8%A9%20%D9%88%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84">💬 عندك سؤال؟ واتساب</a>
+    <div class="note">التشغيل يحتاج دقيقتين مرة وحدة بس، والخطوات بالصور.</div>
+  </div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var sg=$('sg'),ss=$('ss'),sl=$('sl'),go=$('go'),cache={},cur=null;
+function grades(){var out={};var D=(window.__TMZD||{}).g||[];D.forEach(function(s){(Array.isArray(s.g)?s.g:[s.g]).forEach(function(g){(out[g.id]=out[g.id]||[]).push({n:s.n,g:g})})});return out}
+function load(id,cb){
+  if(cache[id])return cb(cache[id]);
+  var all=grades();if(all[id]){cache[id]=all[id];return cb(all[id])}
+  var s=document.createElement('script');s.src='tmz-'+id+'.js?v=1';
+  s.onload=function(){cache[id]=grades()[id]||[];cb(cache[id])};
+  s.onerror=function(){ss.innerHTML='<option>تعذّر التحميل، حدّث الصفحة</option>'};
+  document.head.appendChild(s);
+}
+function fillSubjects(list){
+  ss.innerHTML='';list.forEach(function(x,i){var o=document.createElement('option');o.value=i;o.textContent=x.n;ss.appendChild(o)});
+  fillLessons();
+}
+function fillLessons(){
+  var list=cache[sg.value]||[];var x=list[+ss.value||0];sl.innerHTML='';cur=[];
+  if(!x){go.disabled=true;return}
+  (x.g.t||[]).slice(0,1).forEach(function(t){(t.u||[]).forEach(function(u){
+    var og=document.createElement('optgroup');og.label=u.n;
+    (u.l||[]).forEach(function(l){if(!Array.isArray(l))return;var o=document.createElement('option');o.value=cur.length;o.textContent=l[0];cur.push(l);og.appendChild(o)});
+    if(og.children.length)sl.appendChild(og);
+  })});
+  go.disabled=!cur.length;
+}
+function txt(v,bul){if(!v)return'';if(Array.isArray(v))return v.map(function(a){return(bul?'• ':'')+a}).join(bul?'\n':'، ');return v}
+function typeInto(el,text,ms,done){
+  el.textContent='';el.classList.remove('done');var i=0,step=Math.max(1,Math.ceil(text.length/(ms/16)));
+  (function tick(){i+=step;el.textContent=text.slice(0,i);if(i<text.length)requestAnimationFrame(tick);else{el.classList.add('done');done&&done()}})();
+}
+go.onclick=function(){
+  var l=cur[+sl.value||0];if(!l)return;go.disabled=true;$('tm').textContent='';
+  var GN={g1:'أول ابتدائي',g2:'ثاني ابتدائي',g3:'ثالث ابتدائي',g4:'رابع ابتدائي',g5:'خامس ابتدائي',g6:'سادس ابتدائي'};var subj=(cache[sg.value][+ss.value||0]||{}).n||'';var q=('شرح درس '+l[0]+' '+subj+' '+GN[sg.value]).replace(/[«»:،]/g,' ').trim().replace(/\s+/g,'+');
+  var vals=[txt(l[1],1),txt(l[2]),txt(l[3]),txt(l[4]),txt(l[5]),txt(l[6],1),txt(l[7],1),txt(l[8]),'إثراء: شاهد شرح درس «'+l[0]+'» ثم أجب عن سؤال: ماذا تعلمت؟\nرابط الإثراء: https://www.youtube.com/results?search_query='+q];
+  for(var k=0;k<9;k++){$('f'+k).textContent='';$('f'+k).classList.remove('done')}
+  var t0=performance.now(),k2=0;
+  (function next(){
+    if(k2>=9){var sec=((performance.now()-t0)/1000).toFixed(1).replace(/\d/g,function(d){return'٠١٢٣٤٥٦٧٨٩'[d]}).replace('.','٫');
+      $('tm').textContent='✅ تعبّى التحضير كامل في '+sec+' ثانية';go.disabled=false;
+      var c=$('cta');c.style.display='block';setTimeout(function(){c.scrollIntoView({behavior:'smooth',block:'center'})},500);return}
+    var el=$('f'+k2);if(k2===0)el.scrollIntoView({behavior:'smooth',block:'center'});
+    typeInto(el,vals[k2]||'—',260,function(){k2++;next()});
+  })();
+};
+sg.onchange=function(){ss.innerHTML='<option>جاري التحميل…</option>';sl.innerHTML='';go.disabled=true;load(sg.value,fillSubjects)};
+ss.onchange=fillLessons;
+load(sg.value,fillSubjects);
+})();
+</script>
+</body>
+</html>
