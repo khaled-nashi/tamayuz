@@ -42497,10 +42497,11 @@ function renderWeekly() {
       <details id="tPrevD"><summary class="mut" style="cursor:pointer;margin-bottom:6px">👁 عرض الخطة الفصلية</summary><div id="tPrev" style="overflow-x:auto"></div></details>
       <div class="actions"><button class="btn p" id="wTerm">🖨 طباعة / PDF</button><button class="btn" id="wTermW">⬇ ملف Word</button><button class="btn" id="wTermS">📤 مشاركة</button></div>
       <p class="mut" style="font-size:13px;margin:8px 0 0">لنشرها في «التواصل المجتمعي» بمدرستي: نزّل الـPDF أو الـWord، ثم أرفقه في المنشور.</p></div>
-    <details class="card" id="wSet" ${!S.cls.length || TTE || window.__wso ? 'open' : ''}><summary style="cursor:pointer"><b>⚙️ الإعدادات: فصولي وجدولي</b></summary>
+    <details class="card" id="wSet" ${!S.cls.length || TTE || window.__wso || !S.edu || !S.prin ? 'open' : ''}><summary style="cursor:pointer"><b>⚙️ الإعدادات: فصولي وجدولي</b></summary>
       <div class="dash"><b>الاختيار الذكي للدروس من توزيع المنهج</b>${regRadios()}
         <div class="row"><button class="btn p" id="wSmart" style="background:#2f8f3a;border-color:#2f8f3a">الاختيار الذكي للدروس</button><button class="btn" id="wClr" style="background:#d9665b;color:#fff;border-color:#d9665b">إفراغ الاختيارات</button></div></div>
-      <div class="dash"><b>بيانات رأس الخطة:</b>
+      <div class="dash"><b>بيانات رأس الخطة (تكتبها مرة وحدة وتنحفظ لكل الأسابيع):</b>
+        <label class="f"><span>اسم المعلم</span><input type="text" data-pf="tn" value="${esc(S.tn || (profile.name && profile.name !== 'المعلم' ? profile.name : ''))}"></label>
         <label class="f"><span>إدارة التعليم (مثل: حائل)</span><input type="text" data-pf="edu" value="${esc(S.edu || '')}"></label>
         <label class="f"><span>اسم المدرسة</span><input type="text" data-pf="sch" value="${esc(S.sch || profile.school || '')}"></label>
         <label class="f"><span>اسم المدير</span><input type="text" data-pf="prin" value="${esc(S.prin || '')}"></label></div>
@@ -42579,7 +42580,7 @@ function renderWeekly() {
         <table style="width:100%;border-collapse:collapse"><tr><td style="${B};${H}">اليوم</td><td style="${B};${H}">موضوع الدرس</td><td style="${B};${H}">المهام والواجبات</td><td style="${B};${H}">الإثراءات</td></tr>${rows}</table>
         <p style="margin:8px 0 2px;font-size:10.5pt"><b>- التوصيات لأولياء الأمور:</b> متابعة الطالب في حل الواجبات والأنشطة والاختبارات، والحرص على متابعة الدروس والخطط الأسبوعية.</p>
         <p style="margin:2px 0 14px;font-size:10.5pt"><b>- حسب لائحة تقويم الطالب</b> فقد خُصّص للمهام الأدائية ومنها المطويات والمشاريع وأوراق العمل والمشاركة والواجبات في الكتاب والمنصة (٤٠) درجة.</p>
-        <div style="display:flex;justify-content:space-around;text-align:center;margin-top:10px"><div><b>المعلم</b><br>${esc(profile.name || '')}</div><div><b>المدير</b><br>${esc(S.prin || '')}</div></div></div>`;
+        <div style="display:flex;justify-content:space-around;text-align:center;margin-top:10px"><div><b>المعلم</b><br>${esc(S.tn || (profile.name && profile.name !== 'المعلم' ? profile.name : ''))}</div><div><b>المدير</b><br>${esc(S.prin || '')}</div></div></div>`;
     };
     const doc = () => { if (!plan) smart(); return S.cls.map((c, ci) => DAYS.some((d, di) => dayLs(ci, di).length) ? wkPage(ci) : '').join('') || '<p>وزّع مقرراتك على الجدول أولاً.</p>'; };
     $('wPrint').onclick = () => doPrint(doc()); $('wWord').onclick = () => doWord(doc(), 'الخطة الأسبوعية');
