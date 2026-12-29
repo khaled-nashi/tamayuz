@@ -11,39 +11,39 @@
 body{margin:0;font-family:"Tajawal","Segoe UI",Tahoma,sans-serif;background:#eef3f6;color:#1d3557;line-height:1.7}
 a{color:inherit}
 .top{background:linear-gradient(135deg,#1d3557,#2f6f8f);color:#fff;padding:22px 16px 26px;text-align:center}
-.top .brand{font-size:15px;opacity:.85}
-.top h1{margin:6px 0 4px;font-size:26px;line-height:1.4}
+.top .brand{font-size:17px;opacity:.85}
+.top h1{margin:6px 0 4px;font-size:30px;line-height:1.4}
 .top h1 span{color:#ffd166}
-.top p{margin:0;font-size:16px;opacity:.92}
+.top p{margin:0;font-size:18px;opacity:.92}
 .wrap{max-width:720px;margin:-14px auto 40px;padding:0 12px}
 .card{background:#fff;border-radius:16px;box-shadow:0 4px 18px rgba(29,53,87,.08);padding:16px;margin-bottom:14px}
-.step{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:10px;font-size:17px}
-.num{background:#f2c14e;color:#1d3557;border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.step{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:10px;font-size:20px}
+.num{background:#f2c14e;color:#1d3557;border-radius:50%;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .sel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sel label{font-size:14px;font-weight:700;color:#4a6274}
-select{width:100%;font:inherit;font-size:15px;padding:10px;border:1.5px solid #cfdbe3;border-radius:10px;background:#f9fbfc;color:#1d3557}
+.sel label{font-size:17px;font-weight:700;color:#4a6274}
+select{width:100%;font:inherit;font-size:18px;padding:12px;border:1.5px solid #cfdbe3;border-radius:10px;background:#f9fbfc;color:#1d3557}
 .full{grid-column:1/-1}
-#go{width:100%;margin-top:14px;font:inherit;font-size:20px;font-weight:800;padding:14px;border:0;border-radius:14px;background:#f2c14e;color:#1d3557;cursor:pointer;box-shadow:0 4px 0 #d9a52f}
+#go{width:100%;margin-top:14px;font:inherit;font-size:23px;font-weight:800;padding:14px;border:0;border-radius:14px;background:#f2c14e;color:#1d3557;cursor:pointer;box-shadow:0 4px 0 #d9a52f}
 #go:active{transform:translateY(2px);box-shadow:0 2px 0 #d9a52f}
 #go:disabled{opacity:.6}
 .form{border:1.5px solid #dbe5e3;border-radius:14px;overflow:hidden}
-.fh{background:#e8f1f5;padding:10px 14px;font-weight:800;display:flex;justify-content:space-between;align-items:center;font-size:15px}
-.fh small{font-weight:400;color:#5b7080;font-size:12px}
+.fh{background:#e8f1f5;padding:10px 14px;font-weight:800;display:flex;justify-content:space-between;align-items:center;font-size:18px}
+.fh small{font-weight:400;color:#5b7080;font-size:14px}
 .f{padding:10px 14px;border-top:1px solid #edf2f4}
-.f b{display:block;font-size:14px;color:#2f6f8f;margin-bottom:4px}
-.box{min-height:42px;background:#fbfcfd;border:1px dashed #cfdbe3;border-radius:8px;padding:8px 10px;font-size:15px;white-space:pre-line;overflow-wrap:anywhere;transition:background .4s}
+.f b{display:block;font-size:18px;color:#2f6f8f;margin-bottom:4px}
+.box{min-height:42px;background:#fbfcfd;border:1px dashed #cfdbe3;border-radius:8px;padding:10px 12px;font-size:18px;white-space:pre-line;overflow-wrap:anywhere;transition:background .4s}
 .box.done{background:#ecfaf1;border-style:solid;border-color:#9fdcb6}
 .box:empty::before{content:"…";color:#aab8c2}
-.timer{text-align:center;font-weight:800;color:#2e9e5b;font-size:18px;margin:10px 0 0;min-height:28px}
+.timer{text-align:center;font-weight:800;color:#2e9e5b;font-size:20px;margin:10px 0 0;min-height:28px}
 .cta{display:none;text-align:center;background:#fff8e6;border:2px solid #f2c14e}
-.cta h2{margin:4px 0;font-size:22px}
-.cta p{margin:4px 0 12px}
-.btn{display:block;text-decoration:none;font-weight:800;font-size:18px;padding:13px;border-radius:12px;margin:8px 0}
+.cta h2{margin:4px 0;font-size:25px}
+.cta p{margin:4px 0 12px;font-size:18px}
+.btn{display:block;text-decoration:none;font-weight:800;font-size:20px;padding:13px;border-radius:12px;margin:8px 0}
 .b1{background:#1d3557;color:#fff}
 .b2{background:#25d366;color:#fff}
-.note{font-size:13px;color:#5b7080;text-align:center;margin-top:6px}
+.note{font-size:15px;color:#5b7080;text-align:center;margin-top:6px}
 .pts{list-style:none;padding:0;margin:0 0 6px;text-align:right;display:inline-block}
-.pts li{margin:4px 0}
+.pts li{margin:4px 0;font-size:18px}
 </style>
 </head>
 <body>
@@ -57,11 +57,7 @@ select{width:100%;font:inherit;font-size:15px;padding:10px;border:1.5px solid #c
     <div class="step"><span class="num">١</span>اختر الدرس</div>
     <div class="sel">
       <div><label>الصف</label>
-        <select id="sg">
-          <option value="g1">الأول الابتدائي</option><option value="g2">الثاني الابتدائي</option>
-          <option value="g3" selected>الثالث الابتدائي</option><option value="g4">الرابع الابتدائي</option>
-          <option value="g5">الخامس الابتدائي</option><option value="g6">السادس الابتدائي</option>
-        </select></div>
+        <select id="sg"><optgroup label="الابتدائي"><option value="g1">الأول الابتدائي</option><option value="g2">الثاني الابتدائي</option><option value="g3" selected>الثالث الابتدائي</option><option value="g4">الرابع الابتدائي</option><option value="g5">الخامس الابتدائي</option><option value="g6">السادس الابتدائي</option></optgroup><optgroup label="المتوسط"><option value="m1">الأول المتوسط</option><option value="m2">الثاني المتوسط</option><option value="m3">الثالث المتوسط</option></optgroup><optgroup label="الثانوي"><option value="s1">الأولى ثانوي (مشتركة)</option><option value="s2">الثانية ثانوي</option><option value="s3">الثالثة ثانوي</option></optgroup><optgroup label="التعليم المستمر"><option value="c1">الأول (تعليم مستمر)</option><option value="c2">الثاني (تعليم مستمر)</option><option value="c3">الثالث (تعليم مستمر)</option></optgroup><optgroup label="التربية الخاصة"><option value="x1">الأول الابتدائي</option><option value="x2">الثاني الابتدائي</option><option value="x3">الثالث الابتدائي</option><option value="x4">الرابع الابتدائي</option><option value="x5">الخامس الابتدائي</option><option value="x6">السادس الابتدائي</option><option value="xm1">الأول المتوسط</option><option value="xm2">الثاني المتوسط</option><option value="xm3">الثالث المتوسط</option><option value="xt1">الأول التأهيلي</option><option value="xt2">الثاني التأهيلي</option><option value="xt3">الثالث التأهيلي</option></optgroup></select></div>
       <div><label>المادة</label><select id="ss"><option>جاري التحميل…</option></select></div>
       <div class="full"><label>الدرس</label><select id="sl"><option>جاري التحميل…</option></select></div>
     </div>
@@ -92,7 +88,7 @@ select{width:100%;font:inherit;font-size:15px;padding:10px;border:1.5px solid #c
     <h2>هذا نفس اللي يصير داخل مدرستي 🎉</h2>
     <p>تفتح صفحة التحضير في مدرستي، وتضغط «⚡ تعبئة تلقائية»، والخانات تتعبّى لحالها.</p>
     <ul class="pts">
-      <li>✅ كل المواد من الأول إلى السادس</li>
+      <li>✅ كل المواد لكل المراحل: ابتدائي، متوسط، ثانوي</li>
       <li>✅ الاختيار الذكي لدروس الأسبوع</li>
       <li>✅ ما تطلب كلمة مرور مدرستي</li>
     </ul>
@@ -105,7 +101,7 @@ select{width:100%;font:inherit;font-size:15px;padding:10px;border:1.5px solid #c
 (function(){
 var $=function(i){return document.getElementById(i)};
 var sg=$('sg'),ss=$('ss'),sl=$('sl'),go=$('go'),cache={},cur=null;
-function grades(){var out={};var D=(window.__TMZD||{}).g||[];D.forEach(function(s){(Array.isArray(s.g)?s.g:[s.g]).forEach(function(g){(out[g.id]=out[g.id]||[]).push({n:s.n,g:g})})});return out}
+function grades(){var out={};var T=window.__TMZD||{},D=[];Object.keys(T).forEach(function(k){D=D.concat(T[k]||[])});D.forEach(function(s){(Array.isArray(s.g)?s.g:[s.g]).forEach(function(g){(out[g.id]=out[g.id]||[]).push({n:s.n,g:g})})});return out}
 function load(id,cb){
   if(cache[id])return cb(cache[id]);
   var all=grades();if(all[id]){cache[id]=all[id];return cb(all[id])}
@@ -135,7 +131,7 @@ function typeInto(el,text,ms,done){
 }
 go.onclick=function(){
   var l=cur[+sl.value||0];if(!l)return;go.disabled=true;$('tm').textContent='';
-  var GN={g1:'أول ابتدائي',g2:'ثاني ابتدائي',g3:'ثالث ابتدائي',g4:'رابع ابتدائي',g5:'خامس ابتدائي',g6:'سادس ابتدائي'};var subj=(cache[sg.value][+ss.value||0]||{}).n||'';var q=('شرح درس '+l[0]+' '+subj+' '+GN[sg.value]).replace(/[«»:،]/g,' ').trim().replace(/\s+/g,'+');
+  var SO=cache[sg.value][+ss.value||0]||{},subj=SO.n||'',gn=((SO.g||{}).n||'').replace(/^الصف\s*/,'').replace(/[()]/g,' ');var q=('شرح درس '+l[0]+' '+subj+' '+gn).replace(/[«»:،]/g,' ').trim().replace(/\s+/g,'+');
   var vals=[txt(l[1],1),txt(l[2]),txt(l[3]),txt(l[4]),txt(l[5]),txt(l[6],1),txt(l[7],1),txt(l[8]),'إثراء: شاهد شرح درس «'+l[0]+'» ثم أجب عن سؤال: ماذا تعلمت؟\nرابط الإثراء: https://www.youtube.com/results?search_query='+q];
   var AD=function(n){return String(n).replace(/\d/g,function(d){return'٠١٢٣٤٥٦٧٨٩'[d]})},RL=['أ','ب','ج','د'];
   vals[7]=(vals[7]||'')+'\nواجب إلكتروني: يحل الطالب أسئلة الواجب على الرابط المرفق.\n🔗 رابط الواجب الإلكتروني (يُنشأ ويُدرج تلقائياً داخل مدرستي)'+'\nمدة التسليم: ٧ أيام • طريقة التسليم: كتابة • متاح للجميع';
