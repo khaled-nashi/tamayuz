@@ -42500,10 +42500,10 @@ function renderWeekly() {
     <details class="card" id="wSet" ${!S.cls.length || TTE || window.__wso ? 'open' : ''}><summary style="cursor:pointer"><b>⚙️ الإعدادات: فصولي وجدولي</b></summary>
       <div class="dash"><b>الاختيار الذكي للدروس من توزيع المنهج</b>${regRadios()}
         <div class="row"><button class="btn p" id="wSmart" style="background:#2f8f3a;border-color:#2f8f3a">الاختيار الذكي للدروس</button><button class="btn" id="wClr" style="background:#d9665b;color:#fff;border-color:#d9665b">إفراغ الاختيارات</button></div></div>
-      <div class="dash"><b>تضمين في ملف PDF:</b>
-        <label><input type="checkbox" data-inc="obj" ${S.inc.obj ? 'checked' : ''}> الأهداف</label>
-        <label><input type="checkbox" data-inc="str" ${S.inc.str ? 'checked' : ''}> الاستراتيجيات</label>
-        <label><input type="checkbox" data-inc="hw" ${S.inc.hw ? 'checked' : ''}> الواجبات</label></div>
+      <div class="dash"><b>بيانات رأس الخطة:</b>
+        <label class="f"><span>إدارة التعليم (مثل: حائل)</span><input type="text" data-pf="edu" value="${esc(S.edu || '')}"></label>
+        <label class="f"><span>اسم المدرسة</span><input type="text" data-pf="sch" value="${esc(S.sch || profile.school || '')}"></label>
+        <label class="f"><span>اسم المدير</span><input type="text" data-pf="prin" value="${esc(S.prin || '')}"></label></div>
     <div class="card"><h2>١. فصولي ومقرراتي</h2>
       ${S.cls.length ? S.cls.map((c, i) => `<div class="fld" style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px"><span><b>${esc(clsName(c))}</b> <span class="mut">${esc((grades.find(g => g[0] === c.g) || ['', ''])[1])}</span></span><button class="btn sm" data-del="${i}">حذف</button></div>`).join('') : '<p class="mut">لم تضف مقررات بعد.</p>'}
       <div class="row"><select id="cG">${grades.map(([i, n]) => `<option value="${i}">${esc(n)}</option>`).join('')}</select><select id="cS"></select></div>
@@ -42521,7 +42521,8 @@ function renderWeekly() {
     $('cAdd').onclick = () => { S.cls.push({ g: $('cG').value, s: $('cS').value, sec: $('cSec').value.trim() }); save(); draw(); };
     $('app').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const k = +b.dataset.del; S.cls.splice(k, 1); Object.keys(S.tt).forEach(d => S.tt[d] = (S.tt[d] || []).map(v => v === '' || v == null ? '' : +v === k ? '' : +v > k ? +v - 1 : +v)); save(); draw(); });
     $('app').querySelectorAll('[data-cell]').forEach(s => s.onchange = () => { const [d, p] = s.dataset.cell.split('-').map(Number); S.tt[d] = S.tt[d] || []; S.tt[d][p] = s.value === '' ? '' : +s.value; save(); });
-    $('app').querySelectorAll('[data-inc]').forEach(c => c.onchange = () => { S.inc[c.dataset.inc] = c.checked ? 1 : 0; save(); });
+    $('app').querySelectorAll('[data-pf]').forEach(c => c.oninput = () => { S[c.dataset.pf] = c.value.trim(); save(); });
+    $('app').querySelectorAll('[data-pf]').forEach(c => c.onchange = () => renderPrev());
     const showR = () => { const w = WEEKS[+$('wW').value]; $('wR').textContent = weekRange(w) + (w.note ? ' — ' + w.note : ''); };
     $('app').querySelectorAll('input[name=reg]').forEach(r => r.onchange = () => { setReg(r.value); S.w = curWeek(); save(); draw(); });
     $('wW').onchange = () => { S.w = +$('wW').value; save(); showR(); smart(); fillTT(); renderPrev(); }; showR();
@@ -42561,13 +42562,26 @@ function renderWeekly() {
     $('wClr').onclick = () => { if (!confirm('إفراغ الجدول؟')) return; S.tt = {}; save(); draw(); };
     const pickOf = key => { const c = plan.cells[key], pk = (S.pick || {})[S.w + ':' + key], y = c && (c.L || []).find(q => q.l.id === pk); return y ? y.l : null; };
     const cellTxt = key => { const c = plan.cells[key], p = pickOf(key); return p ? p.title : c.l; };
-    const doc = () => {
-      if (!plan) smart(); const w = plan.w;
-      const grid = `<table style="font-size:10pt"><tr><th style="width:9%">اليوم</th>${PER.map(p => `<th style="width:auto">${p}</th>`).join('')}</tr>${DAYS.map((d, di) => `<tr><th>${d}</th>${PER.map((p, pi) => { const c = plan.cells[di + '-' + pi]; return `<td>${c ? `<b>${esc(c.c)}</b><br>${esc(cellTxt(di + '-' + pi))}` : ''}</td>`; }).join('')}</tr>`).join('')}</table>`;
-      const LS = []; DAYS.forEach((d, di) => PER.forEach((p, pi) => { const k = di + '-' + pi, c = plan.cells[k]; if (!c) return; const pk = pickOf(k); [pk || c.x].concat(pk ? [] : c.exL || []).forEach(l => { if (l && !LS.some(z => z.c === c.c && z.l.id === l.id)) LS.push({ c: c.c, l }); }); }));
-      const det = LS.length && (S.inc.obj || S.inc.str || S.inc.hw) ? '<h3 style="font-size:13pt">تفاصيل الدروس</h3><table>' + LS.map(x => `<tr><th>${esc(x.l.title)}<br><span style="font-weight:400;font-size:9pt">${esc(x.c)}</span></th><td>${S.inc.obj ? '<b>الأهداف:</b>' + ulOf(x.l.objectives.join('\n')) : ''}${S.inc.str ? '<b>الاستراتيجيات:</b> ' + esc(x.l.strategies.join('، ')) + '<br>' : ''}${S.inc.hw ? '<b>الواجب:</b> ' + esc(x.l.homework) : ''}</td></tr>`).join('') + '</table>' : '';
-      return docHead('الخطة الأسبوعية – ' + weekLabel(w), `<span>${weekRange(w)}</span>`) + grid + det + docSign();
+    const dayLs = (ci, di) => { const out = []; PER.forEach((p, pi) => { const k = di + '-' + pi, c = plan.cells[k]; if (!c || c.ci !== ci) return; const pk = pickOf(k); if (!pk && !c.x) { if (c.l && !out.some(z => z.t === c.l)) out.push({ t: c.l }); return; } [pk || c.x].concat(pk ? [] : c.exL || []).forEach(l => { if (l && !out.some(z => z.l && z.l.id === l.id)) out.push({ l, t: l.title, sn: c.s ? c.s.name : '', gn: c.g ? c.g.name : '' }); }); }); return out; };
+    const enrUrl = x => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(('شرح درس ' + x.t + ' ' + (x.sn || '') + ' ' + (x.gn || '')).replace(/[«»:،]/g, ' ').replace(/\s+/g, ' ').trim());
+    const taskOf = (ci, di, has) => { const v = (S.task || {})[S.w + ':' + ci + ':' + di]; return v != null ? v : has ? 'حل الواجبات بالمنصة خلال هذا الأسبوع' : ''; };
+    const wkPage = (ci, ed) => {
+      const c = S.cls[ci], w = plan.w, gn = (grades.find(g => g[0] === c.g) || ['', ''])[1], sn = (DATA.subjects.find(x => x.id === c.s) || {}).name || '';
+      const H = 'background:#e9eff5;color:#1f3b57;font-weight:700', B = 'border:1px solid #555;padding:7px;text-align:center;vertical-align:middle';
+      const rows = DAYS.map((d, di) => { const L = dayLs(ci, di), t = taskOf(ci, di, L.some(x => x.l));
+        return `<tr><td style="${B};${H};width:14%">${d}</td><td style="${B};font-weight:700">${L.length ? L.map(x => esc(x.t)).join('<br>') : '—'}</td><td style="${B}${ed ? ';background:#fffdf2;outline:1px dashed #1e5a7a' : ''}"${ed ? ` contenteditable="true" data-tk="${ci}:${di}"` : ''}>${esc(t).replace(/\n/g, '<br>')}</td><td style="${B};font-size:9.5pt">${L.filter(x => x.l).map(x => `شاهد شرح «${esc(x.t)}» ثم أجب: ماذا تعلمت؟<br><a href="${enrUrl(x)}">🔗 رابط الإثراء</a>`).join('<br><br>') || '—'}</td></tr>`; }).join('');
+      return `<div style="page-break-after:always;direction:rtl">
+        <table style="width:100%;border-collapse:collapse;margin-bottom:0"><tr>
+          <td style="${B};${H};width:28%">وزارة التعليم<br>الإدارة العامة للتعليم${S.edu ? ' ب' + esc(S.edu) : ''}</td>
+          <td style="${B};${H}">خطة التعلم الأسبوعية<br>${w.t === 't1' ? 'الفصل الدراسي الأول' : 'الفصل الدراسي الثاني'}</td>
+          <td style="${B};${H};width:30%">المادة / ${esc(sn)}<br>الصف / ${esc(gn.replace(/^الصف\s*/, ''))}${c.sec ? ' (' + esc(c.sec) + ')' : ''}<br>${esc(S.sch || profile.school || '')}</td></tr>
+          <tr><td colspan="3" style="${B};background:#f4f6f8;font-weight:700">الأسبوع ${ORD[w.n - 1] || ar(w.n)}<br>${esc(weekRange(w))}</td></tr></table>
+        <table style="width:100%;border-collapse:collapse"><tr><td style="${B};${H}">اليوم</td><td style="${B};${H}">موضوع الدرس</td><td style="${B};${H}">المهام والواجبات</td><td style="${B};${H}">الإثراءات</td></tr>${rows}</table>
+        <p style="margin:8px 0 2px;font-size:10.5pt"><b>- التوصيات لأولياء الأمور:</b> متابعة الطالب في حل الواجبات والأنشطة والاختبارات، والحرص على متابعة الدروس والخطط الأسبوعية.</p>
+        <p style="margin:2px 0 14px;font-size:10.5pt"><b>- حسب لائحة تقويم الطالب</b> فقد خُصّص للمهام الأدائية ومنها المطويات والمشاريع وأوراق العمل والمشاركة والواجبات في الكتاب والمنصة (٤٠) درجة.</p>
+        <div style="display:flex;justify-content:space-around;text-align:center;margin-top:10px"><div><b>المعلم</b><br>${esc(profile.name || '')}</div><div><b>المدير</b><br>${esc(S.prin || '')}</div></div></div>`;
     };
+    const doc = () => { if (!plan) smart(); return S.cls.map((c, ci) => DAYS.some((d, di) => dayLs(ci, di).length) ? wkPage(ci) : '').join('') || '<p>وزّع مقرراتك على الجدول أولاً.</p>'; };
     $('wPrint').onclick = () => doPrint(doc()); $('wWord').onclick = () => doWord(doc(), 'الخطة الأسبوعية');
     const shareTxt = t => { try { if (navigator.share) return navigator.share({ title: 'منصة التميز التعليمية', text: t }).catch(() => {}); } catch (e) {} try { navigator.clipboard.writeText(t); } catch (e) {} window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank'); };
     $('wShare').onclick = () => {
@@ -42592,7 +42606,8 @@ function renderWeekly() {
       if (!$('wPrev')) return;
       if (!S.cls.length || !Object.keys(S.tt || {}).length) { $('wPrev').innerHTML = '<div class="msg w">افتح «⚙️ الإعدادات» تحت، وأضف فصولك ووزّعها على جدولك، وتطلع خطتك هنا.</div>'; $('tPrev').innerHTML = ''; return; }
       if (!plan) smart();
-      $('wPrev').innerHTML = `<table class="tt2" style="font-size:12px;min-width:520px"><tr><th>اليوم</th>${PER.map(p => `<th>${p}</th>`).join('')}</tr>${DAYS.map((d, di) => `<tr><th class="day">${d}</th>${PER.map((p, pi) => { const k = di + '-' + pi, c = plan.cells[k]; return `<td>${c ? `<b>${esc(c.c)}</b><br>${esc(cellTxt(k))}` : ''}</td>`; }).join('')}</tr>`).join('')}</table>`;
+      $('wPrev').innerHTML = '<p class="mut" style="font-size:13px;margin:0 0 6px">✏️ تقدر تكتب في خانة «المهام والواجبات» مباشرة، ويطلع في الـPDF والـWord.</p>' + (S.cls.map((c, ci) => DAYS.some((d, di) => dayLs(ci, di).length) ? wkPage(ci, 1) : '').join('').replace(/page-break-after:always;/g, 'margin-bottom:18px;') || '<div class="msg w">ما فيه دروس هذا الأسبوع.</div>');
+      $('wPrev').querySelectorAll('[data-tk]').forEach(x => x.onblur = () => { S.task = S.task || {}; S.task[S.w + ':' + x.dataset.tk] = x.innerText.trim(); save(); });
       $('tPrev').innerHTML = termParts().html || '';
     };
     $('wSet').ontoggle = () => { window.__wso = $('wSet').open; };
