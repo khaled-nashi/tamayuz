@@ -42483,6 +42483,7 @@ const ttTimeAr = t => { const [h, m] = t.split(':').map(Number); return ar(Strin
 function renderWeekly() {
   const S = store.get('wk', { cls: [], tt: {}, w: curWeek(), inc: { obj: 1, str: 0, hw: 1 } });
   const save = () => store.set('wk', S);
+  try { const M = JSON.parse(new URLSearchParams(location.search).get('me') || '{}'); let ch = 0; ['tn', 'sch', 'edu'].forEach(k => { if (M[k] && !S[k]) { S[k] = String(M[k]).slice(0, 70); ch = 1; } }); if (ch) save(); } catch (e) {}
   const grades = []; DATA.subjects.forEach(s => s.grades.forEach(g => { if (!grades.some(x => x[0] === g.id)) grades.push([g.id, g.name]); }));
   const clsName = c => c ? `${c.sec ? c.sec + ' ' : ''}${(DATA.subjects.find(s => s.id === c.s) || {}).name || ''}` : '';
   const draw = () => {
