@@ -42533,7 +42533,7 @@ function renderWeekly() {
         if (!t) { slots.forEach(([di, pi]) => plan.cells[di + '-' + pi] = { c: clsName(c), ci, l: 'لا دروس لهذا المقرر في هذا الفصل' }); return; }
         const L = []; t.units.forEach(u => u.lessons.forEach(l => L.push({ u: u.name, l })));
         const wk = weekPart(L, w).L;
-        slots.forEach(([di, pi], k) => { const x = wk.length ? wk[Math.min(k, wk.length - 1)] : null; const extra = k === slots.length - 1 && wk.length > slots.length ? wk.slice(slots.length).map(y => y.l.title) : []; plan.cells[di + '-' + pi] = { c: clsName(c), ci, s, g, t, L, x: x ? x.l : null, l: x ? (k >= wk.length ? 'تدريبات وتقويم: ' + x.l.title : x.l.title) + (extra.length ? ' + ' + extra.join(' + ') : '') : 'مراجعة' }; });
+        slots.forEach(([di, pi], k) => { const x = wk.length ? wk[Math.min(k, wk.length - 1)] : null; const extra = k === slots.length - 1 && wk.length > slots.length ? wk.slice(slots.length).map(y => y.l.title) : []; plan.cells[di + '-' + pi] = { c: clsName(c), ci, s, g, t, L, x: x ? x.l : null, exL: k === slots.length - 1 && wk.length > slots.length ? wk.slice(slots.length).map(y => y.l) : [], l: x ? (k >= wk.length ? 'تدريبات وتقويم: ' + x.l.title : x.l.title) + (extra.length ? ' + ' + extra.join(' + ') : '') : 'مراجعة' }; });
         wk.forEach(x => plan.list.push({ c: clsName(c), s, g, t, ...x }));
       });
       $('wOut').innerHTML = plan.list.length ? plan.list.map((x, i) => `<div class="fld" style="padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px"><span><b>${esc(x.l.title)}</b><br><span class="mut">${esc(x.c)} • ${esc(x.u)}</span></span></div>`).join('') : '<div class="msg w">أضف مقرراتك ثم وزّعها على الجدول أولاً.</div>';
@@ -42562,7 +42562,7 @@ function renderWeekly() {
     const doc = () => {
       if (!plan) smart(); const w = plan.w;
       const grid = `<table style="font-size:10pt"><tr><th style="width:9%">اليوم</th>${PER.map(p => `<th style="width:auto">${p}</th>`).join('')}</tr>${DAYS.map((d, di) => `<tr><th>${d}</th>${PER.map((p, pi) => { const c = plan.cells[di + '-' + pi]; return `<td>${c ? `<b>${esc(c.c)}</b><br>${esc(cellTxt(di + '-' + pi))}` : ''}</td>`; }).join('')}</tr>`).join('')}</table>`;
-      const LS = []; DAYS.forEach((d, di) => PER.forEach((p, pi) => { const k = di + '-' + pi, c = plan.cells[k]; if (!c) return; const l = pickOf(k) || c.x; if (l && !LS.some(z => z.c === c.c && z.l.id === l.id)) LS.push({ c: c.c, l }); }));
+      const LS = []; DAYS.forEach((d, di) => PER.forEach((p, pi) => { const k = di + '-' + pi, c = plan.cells[k]; if (!c) return; const pk = pickOf(k); [pk || c.x].concat(pk ? [] : c.exL || []).forEach(l => { if (l && !LS.some(z => z.c === c.c && z.l.id === l.id)) LS.push({ c: c.c, l }); }); }));
       const det = LS.length && (S.inc.obj || S.inc.str || S.inc.hw) ? '<h3 style="font-size:13pt">تفاصيل الدروس</h3><table>' + LS.map(x => `<tr><th>${esc(x.l.title)}<br><span style="font-weight:400;font-size:9pt">${esc(x.c)}</span></th><td>${S.inc.obj ? '<b>الأهداف:</b>' + ulOf(x.l.objectives.join('\n')) : ''}${S.inc.str ? '<b>الاستراتيجيات:</b> ' + esc(x.l.strategies.join('، ')) + '<br>' : ''}${S.inc.hw ? '<b>الواجب:</b> ' + esc(x.l.homework) : ''}</td></tr>`).join('') + '</table>' : '';
       return docHead('الخطة الأسبوعية – ' + weekLabel(w), `<span>${weekRange(w)}</span>`) + grid + det + docSign();
     };
