@@ -42576,7 +42576,7 @@ function renderWeekly() {
     const taskOf = (ci, di, has) => { const v = (S.task || {})[S.w + ':' + ci + ':' + di]; return v != null ? v : has ? 'حل الواجبات بالمنصة خلال هذا الأسبوع' : ''; };
     const wkPage = (ci, ed) => {
       const c = S.cls[ci], w = plan.w, gn = (grades.find(g => g[0] === c.g) || ['', ''])[1], sn = (DATA.subjects.find(x => x.id === c.s) || {}).name || '';
-      const H = 'background:#e9eff5;color:#1f3b57;font-weight:700', B = 'border:1px solid #555;padding:4px 5px;text-align:center;vertical-align:middle;font-size:10.5pt;line-height:1.35';
+      const H = 'background:#e9eff5;color:#1f3b57;font-weight:700'; let B = 'border:1px solid #555;padding:4px 5px;text-align:center;vertical-align:middle;font-size:10.5pt;line-height:1.35';
       const P = S.pc || {}, on = k => k === 'enr' ? P.enr !== 0 : !!P[k];
       const lsOf = L => L.filter(x => x.l);
       const listCell = (L, f) => lsOf(L).map(x => f(x.l)).filter(Boolean).join('<hr style="border:0;border-top:1px dashed #999;margin:3px 0">') || '—';
@@ -42585,19 +42585,20 @@ function renderWeekly() {
         on('str') && { h: 'الاستراتيجيات', f: L => listCell(L, l => esc((l.strategies || []).slice(0, 3).join('، '))) },
         on('perf') && { h: 'المهام الأدائية', f: L => listCell(L, l => (l.worksheet || []).length ? 'نشاط الكتاب وورقة العمل:<br>• ' + esc(l.worksheet[0]) : 'نشاط كتاب الطالب') },
       ].filter(Boolean);
-      const fs = COLS.length + (on('done') ? 1 : 0) > 1 ? 'font-size:9pt;' : '';
+      const wide = COLS.length + (on('done') ? 1 : 0) >= 2, fs = wide ? 'font-size:9pt;' : '';
+      const B0 = B; if (wide) B = B0.replace('padding:4px 5px', 'padding:2px 4px').replace('line-height:1.35', 'line-height:1.2');
       const rows = DAYS.map((d, di) => { const L = dayLs(ci, di), t = taskOf(ci, di, L.some(x => x.l));
-        return `<tr><td style="${B};${H};width:12%">${d}</td><td style="${B};font-weight:700">${L.length ? L.map((x, xi) => `<div style="padding:4px 0${xi < L.length - 1 ? ';border-bottom:1px dashed #999;margin-bottom:4px' : ''}">${esc(x.t)}</div>`).join('') : '—'}</td>${COLS.map(c => `<td style="${B};${fs}text-align:right">${L.length ? c.f(L) : '—'}</td>`).join('')}<td style="${B}${ed ? ';background:#fffdf2;outline:1px dashed #1e5a7a' : ''}"${ed ? ` contenteditable="true" data-tk="${ci}:${di}"` : ''}>${esc(t).replace(/\n/g, '<br>')}${on('page') && L.some(x => x.l) ? '<br><span style="font-size:9pt">صفحة الكتاب: ........</span>' : ''}</td>${on('enr') ? `<td style="${B};font-size:9.5pt">${L.filter(x => x.l).map(x => `شاهد شرح «${esc(x.l.title)}» ثم أجب: ماذا تعلمت؟<br><a href="${enrUrl(x)}">🔗 رابط الإثراء</a>`).join('<br><br>') || '—'}</td>` : ''}${on('done') ? `<td style="${B};width:9%">${L.some(x => x.l) ? '☐' : ''}</td>` : ''}</tr>`; }).join('');
-      return `<div style="page-break-after:always;direction:rtl">
+        return `<tr><td style="${B};${H};width:12%">${d}</td><td style="${B};font-weight:700">${L.length ? L.map((x, xi) => `<div style="padding:4px 0${xi < L.length - 1 ? ';border-bottom:1px dashed #999;margin-bottom:4px' : ''}">${esc(x.t)}</div>`).join('') : '—'}</td>${COLS.map(c => `<td style="${B};${fs}text-align:right">${L.length ? c.f(L) : '—'}</td>`).join('')}<td style="${B}${ed ? ';background:#fffdf2;outline:1px dashed #1e5a7a' : ''}"${ed ? ` contenteditable="true" data-tk="${ci}:${di}"` : ''}>${esc(t).replace(/\n/g, '<br>')}${on('page') && L.some(x => x.l) ? '<br><span style="font-size:9pt">صفحة الكتاب: ........</span>' : ''}</td>${on('enr') ? `<td style="${B};font-size:9.5pt">${L.filter(x => x.l).map(x => wide ? `<a href="${enrUrl(x)}">🔗 شرح «${esc(x.l.title)}»</a>` : `شاهد شرح «${esc(x.l.title)}» ثم أجب: ماذا تعلمت؟<br><a href="${enrUrl(x)}">🔗 رابط الإثراء</a>`).join('<br><br>') || '—'}</td>` : ''}${on('done') ? `<td style="${B};width:9%">${L.some(x => x.l) ? '☐' : ''}</td>` : ''}</tr>`; }).join('');
+      return `${wide && !ed ? '<style>@page{size:A4 landscape;margin:10mm}</style>' : ''}<div style="page-break-after:always;direction:rtl">
         <table style="width:100%;border-collapse:collapse;margin-bottom:0"><tr>
           <td style="${B};${H};width:28%">وزارة التعليم<br>الإدارة العامة للتعليم${S.edu ? ' ب' + esc(S.edu) : ''}</td>
           <td style="${B};${H}">خطة التعلم الأسبوعية<br>${w.t === 't1' ? 'الفصل الدراسي الأول' : 'الفصل الدراسي الثاني'}</td>
           <td style="${B};${H};width:30%">المادة / ${esc(sn)}<br>الصف / ${esc(gn.replace(/^الصف\s*/, ''))}${c.sec ? ' (' + esc(c.sec) + ')' : ''}<br>${esc(S.sch || profile.school || '')}</td></tr>
           <tr><td colspan="3" style="${B};background:#f4f6f8;font-weight:700">الأسبوع ${ORD[w.n - 1] || ar(w.n)}<br>${esc(weekRange(w))}</td></tr></table>
         <table style="width:100%;border-collapse:collapse"><tr><td style="${B};${H}">اليوم</td><td style="${B};${H}">موضوع الدرس</td>${COLS.map(c => `<td style="${B};${H}">${c.h}</td>`).join('')}<td style="${B};${H}">المهام والواجبات</td>${on('enr') ? `<td style="${B};${H}">الإثراءات</td>` : ''}${on('done') ? `<td style="${B};${H}">ما تم إنجازه</td>` : ''}</tr>${rows}</table>
-        <p style="margin:8px 0 2px;font-size:10.5pt"><b>- التوصيات لأولياء الأمور:</b> متابعة الطالب في حل الواجبات والأنشطة والاختبارات، والحرص على متابعة الدروس والخطط الأسبوعية.</p>
-        <p style="margin:2px 0 14px;font-size:10.5pt"><b>- حسب لائحة تقويم الطالب</b> فقد خُصّص للمهام الأدائية ومنها المطويات والمشاريع وأوراق العمل والمشاركة والواجبات في الكتاب والمنصة (٤٠) درجة.</p>
-        <div style="display:flex;justify-content:space-around;text-align:center;margin-top:10px"><div><b>المعلم</b><br>${esc(S.tn || (profile.name && profile.name !== 'المعلم' ? profile.name : ''))}</div><div><b>المدير</b><br>${esc(S.prin || '')}</div></div></div>`;
+        <p style="margin:${wide ? '4px 0 0;font-size:9pt' : '8px 0 2px;font-size:10.5pt'}"><b>- التوصيات لأولياء الأمور:</b> متابعة الطالب في حل الواجبات والأنشطة والاختبارات، والحرص على متابعة الدروس والخطط الأسبوعية.</p>
+        <p style="margin:${wide ? '0 0 4px;font-size:9pt' : '2px 0 14px;font-size:10.5pt'}"><b>- حسب لائحة تقويم الطالب</b> فقد خُصّص للمهام الأدائية ومنها المطويات والمشاريع وأوراق العمل والمشاركة والواجبات في الكتاب والمنصة (٤٠) درجة.</p>
+        <div style="display:flex;justify-content:space-around;text-align:center;margin-top:${wide ? '2px;font-size:10pt' : '10px'}"><div><b>المعلم</b><br>${esc(S.tn || (profile.name && profile.name !== 'المعلم' ? profile.name : ''))}</div><div><b>المدير</b><br>${esc(S.prin || '')}</div></div></div>`;
     };
     const doc = () => { if (!plan) smart(); return S.cls.map((c, ci) => DAYS.some((d, di) => dayLs(ci, di).length) ? wkPage(ci) : '').join('') || '<p>وزّع مقرراتك على الجدول أولاً.</p>'; };
     const markSent = () => { S.sent = S.sent || {}; if (!S.sent[S.w]) { S.sent[S.w] = Date.now(); save(); } };
