@@ -42573,7 +42573,7 @@ function renderWeekly() {
     const cellTxt = key => { const c = plan.cells[key], p = pickOf(key); return p ? p.title : c.l; };
     const dayLs = (ci, di) => { const out = []; PER.forEach((p, pi) => { const k = di + '-' + pi, c = plan.cells[k]; if (!c || c.ci !== ci) return; const pk = pickOf(k); if (!pk && !c.x) { if (c.l && !out.some(z => z.t === c.l)) out.push({ t: c.l }); return; } const rv = !pk && /^تدريبات وتقويم/.test(c.l || ''); [pk || c.x].concat(pk ? [] : c.exL || []).forEach(l => { if (l && !out.some(z => z.l && z.l.id === l.id)) out.push({ l, t: rv ? 'تدريبات وتقويم: ' + l.title : l.title, sn: c.s ? c.s.name : '', gn: c.g ? c.g.name : '' }); }); }); return out; };
     const enrUrl = x => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(('شرح درس ' + (x.l ? x.l.title : x.t) + ' ' + (x.sn || '') + ' ' + (x.gn || '')).replace(/[«»:،]/g, ' ').replace(/\s+/g, ' ').trim());
-    const taskOf = (ci, di, has) => { const v = (S.task || {})[S.w + ':' + ci + ':' + di]; return v != null ? v : has ? 'حل الواجبات بالمنصة خلال هذا الأسبوع' : ''; };
+    const taskOf = (ci, di, has) => { const v = (S.task || {})[S.w + ':' + ci + ':' + di]; return v != null ? v : has ? 'حل واجب المنصة' : ''; };
     const wkPage = (ci, ed) => {
       const c = S.cls[ci], w = plan.w, gn = (grades.find(g => g[0] === c.g) || ['', ''])[1], sn = (DATA.subjects.find(x => x.id === c.s) || {}).name || '';
       const H = 'background:#e9eff5;color:#1f3b57;font-weight:700'; let B = 'border:1px solid #555;padding:4px 5px;text-align:center;vertical-align:middle;font-size:10.5pt;line-height:1.35';
@@ -42585,8 +42585,8 @@ function renderWeekly() {
         on('str') && { h: 'الاستراتيجيات', f: L => listCell(L, l => esc((l.strategies || []).slice(0, 3).join('، '))) },
         on('perf') && { h: 'المهام الأدائية', f: L => listCell(L, l => (l.worksheet || []).length ? 'نشاط الكتاب وورقة العمل:<br>• ' + esc(l.worksheet[0]) : 'نشاط كتاب الطالب') },
       ].filter(Boolean);
-      const wide = COLS.length + (on('done') ? 1 : 0) >= 2, fs = wide ? 'font-size:9pt;' : '';
-      const B0 = B; if (wide) B = B0.replace('padding:4px 5px', 'padding:2px 4px').replace('line-height:1.35', 'line-height:1.2');
+      const wide = COLS.length + (on('done') ? 1 : 0) >= 2, fs = wide ? 'font-size:8pt;' : '';
+      const B0 = B; if (wide) B = B0.replace('padding:4px 5px', 'padding:1px 3px').replace('line-height:1.35', 'line-height:1.15').replace('font-size:10.5pt', 'font-size:9pt');
       const rows = DAYS.map((d, di) => { const L = dayLs(ci, di), t = taskOf(ci, di, L.some(x => x.l));
         return `<tr><td style="${B};${H};width:12%">${d}</td><td style="${B};font-weight:700">${L.length ? L.map((x, xi) => `<div style="padding:4px 0${xi < L.length - 1 ? ';border-bottom:1px dashed #999;margin-bottom:4px' : ''}">${esc(x.t)}</div>`).join('') : '—'}</td>${COLS.map(c => `<td style="${B};${fs}text-align:right">${L.length ? c.f(L) : '—'}</td>`).join('')}<td style="${B}${ed ? ';background:#fffdf2;outline:1px dashed #1e5a7a' : ''}"${ed ? ` contenteditable="true" data-tk="${ci}:${di}"` : ''}>${esc(t).replace(/\n/g, '<br>')}${on('page') && L.some(x => x.l) ? '<br><span style="font-size:9pt">صفحة الكتاب: ........</span>' : ''}</td>${on('enr') ? `<td style="${B};font-size:9.5pt">${L.filter(x => x.l).map(x => wide ? `<a href="${enrUrl(x)}">🔗 شرح «${esc(x.l.title)}»</a>` : `شاهد شرح «${esc(x.l.title)}» ثم أجب: ماذا تعلمت؟<br><a href="${enrUrl(x)}">🔗 رابط الإثراء</a>`).join('<br><br>') || '—'}</td>` : ''}${on('done') ? `<td style="${B};width:9%">${L.some(x => x.l) ? '☐' : ''}</td>` : ''}</tr>`; }).join('');
       return `${wide && !ed ? '<style>@page{size:A4 landscape;margin:10mm}</style>' : ''}<div style="page-break-after:always;direction:rtl">
