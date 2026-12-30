@@ -42498,9 +42498,15 @@ function renderWeekly() {
       <details id="tPrevD"><summary class="mut" style="cursor:pointer;margin-bottom:6px">👁 عرض الخطة الفصلية</summary><div id="tPrev" style="overflow-x:auto"></div></details>
       <div class="actions"><button class="btn p" id="wTerm">🖨 طباعة / PDF</button><button class="btn" id="wTermW">⬇ ملف Word</button><button class="btn" id="wTermS">📤 مشاركة</button></div>
       <p class="mut" style="font-size:13px;margin:8px 0 0">لنشرها في «التواصل المجتمعي» بمدرستي: نزّل الـPDF أو الـWord، ثم أرفقه في المنشور.</p></div>
+    <div class="card"><h2 style="text-align:center;border-bottom:3px solid var(--acc);padding-bottom:8px">📤 تقرير إرسال الخطط</h2>
+      <p class="mut" style="font-size:13px;margin:0 0 6px">يثبت إنك أرسلت خططك. كل ما تطبع أو تنزّل أو تشارك خطة أسبوع، تنسجّل هنا تلقائياً ✓. وتقدر تضيف صور الإرسال من مدرستي (التواصل المجتمعي).</p>
+      <label class="btn" style="display:inline-block;cursor:pointer">🖼️ إضافة صور من مدرستي<input type="file" id="rImg" accept="image/*" multiple style="display:none"></label> <span class="mut" id="rCnt"></span>
+      <div class="actions"><button class="btn p" id="rPrint">🖨 طباعة / PDF</button><button class="btn" id="rWord">⬇ ملف Word</button></div></div>
     <details class="card" id="wSet" ${!S.cls.length || TTE || window.__wso || !S.edu || !S.prin ? 'open' : ''}><summary style="cursor:pointer"><b>⚙️ الإعدادات: فصولي وجدولي</b></summary>
       <div class="dash"><b>الاختيار الذكي للدروس من توزيع المنهج</b>${regRadios()}
         <div class="row"><button class="btn p" id="wSmart" style="background:#2f8f3a;border-color:#2f8f3a">الاختيار الذكي للدروس</button><button class="btn" id="wClr" style="background:#d9665b;color:#fff;border-color:#d9665b">إفراغ الاختيارات</button></div></div>
+      <div class="dash"><b>تضمين في الخطة:</b>
+        ${[['obj', 'المهارات المستهدفة'], ['str', 'الاستراتيجيات'], ['perf', 'المهام الأدائية'], ['enr', 'الإثراءات'], ['done', 'ما تم إنجازه'], ['page', 'صفحة الكتاب في الواجب']].map(q => `<label style="display:inline-flex;gap:4px;align-items:center;margin:4px 8px"><input type="checkbox" data-pc="${q[0]}" ${(q[0] === 'enr' ? (S.pc || {}).enr !== 0 : (S.pc || {})[q[0]]) ? 'checked' : ''}> ${q[1]}</label>`).join('')}</div>
       <div class="dash"><b>بيانات رأس الخطة (تكتبها مرة وحدة وتنحفظ لكل الأسابيع):</b>
         <label class="f"><span>اسم المعلم</span><input type="text" data-pf="tn" value="${esc(S.tn || (profile.name && profile.name !== 'المعلم' ? profile.name : ''))}"></label>
         <label class="f"><span>إدارة التعليم (مثل: حائل)</span><input type="text" data-pf="edu" value="${esc(S.edu || '')}"></label>
@@ -42525,6 +42531,7 @@ function renderWeekly() {
     $('app').querySelectorAll('[data-cell]').forEach(s => s.onchange = () => { const [d, p] = s.dataset.cell.split('-').map(Number); S.tt[d] = S.tt[d] || []; S.tt[d][p] = s.value === '' ? '' : +s.value; save(); });
     $('app').querySelectorAll('[data-pf]').forEach(c => c.oninput = () => { S[c.dataset.pf] = c.value.trim(); save(); });
     $('app').querySelectorAll('[data-pf]').forEach(c => c.onchange = () => renderPrev());
+    $('app').querySelectorAll('[data-pc]').forEach(c => c.onchange = () => { S.pc = S.pc || {}; S.pc[c.dataset.pc] = c.checked ? 1 : 0; save(); renderPrev(); });
     const showR = () => { const w = WEEKS[+$('wW').value]; $('wR').textContent = weekRange(w) + (w.note ? ' — ' + w.note : ''); };
     $('app').querySelectorAll('input[name=reg]').forEach(r => r.onchange = () => { setReg(r.value); S.w = curWeek(); save(); draw(); });
     $('wW').onchange = () => { S.w = +$('wW').value; save(); showR(); smart(); fillTT(); renderPrev(); }; showR();
@@ -42570,26 +42577,48 @@ function renderWeekly() {
     const wkPage = (ci, ed) => {
       const c = S.cls[ci], w = plan.w, gn = (grades.find(g => g[0] === c.g) || ['', ''])[1], sn = (DATA.subjects.find(x => x.id === c.s) || {}).name || '';
       const H = 'background:#e9eff5;color:#1f3b57;font-weight:700', B = 'border:1px solid #555;padding:4px 5px;text-align:center;vertical-align:middle;font-size:10.5pt;line-height:1.35';
+      const P = S.pc || {}, on = k => k === 'enr' ? P.enr !== 0 : !!P[k];
+      const lsOf = L => L.filter(x => x.l);
+      const listCell = (L, f) => lsOf(L).map(x => f(x.l)).filter(Boolean).join('<hr style="border:0;border-top:1px dashed #999;margin:3px 0">') || '—';
+      const COLS = [
+        on('obj') && { h: 'المهارات المستهدفة', f: L => listCell(L, l => (l.objectives || []).slice(0, 2).map(o => '• ' + esc(o.replace(/^(أن\s+)?/, ''))).join('<br>')) },
+        on('str') && { h: 'الاستراتيجيات', f: L => listCell(L, l => esc((l.strategies || []).slice(0, 3).join('، '))) },
+        on('perf') && { h: 'المهام الأدائية', f: L => listCell(L, l => (l.worksheet || []).length ? 'نشاط الكتاب وورقة العمل:<br>• ' + esc(l.worksheet[0]) : 'نشاط كتاب الطالب') },
+      ].filter(Boolean);
+      const fs = COLS.length + (on('done') ? 1 : 0) > 1 ? 'font-size:9pt;' : '';
       const rows = DAYS.map((d, di) => { const L = dayLs(ci, di), t = taskOf(ci, di, L.some(x => x.l));
-        return `<tr><td style="${B};${H};width:14%">${d}</td><td style="${B};font-weight:700">${L.length ? L.map((x, xi) => `<div style="padding:4px 0${xi < L.length - 1 ? ';border-bottom:1px dashed #999;margin-bottom:4px' : ''}">${esc(x.t)}</div>`).join('') : '—'}</td><td style="${B}${ed ? ';background:#fffdf2;outline:1px dashed #1e5a7a' : ''}"${ed ? ` contenteditable="true" data-tk="${ci}:${di}"` : ''}>${esc(t).replace(/\n/g, '<br>')}</td><td style="${B};font-size:9.5pt">${L.filter(x => x.l).map(x => `شاهد شرح «${esc(x.l.title)}» ثم أجب: ماذا تعلمت؟<br><a href="${enrUrl(x)}">🔗 رابط الإثراء</a>`).join('<br><br>') || '—'}</td></tr>`; }).join('');
+        return `<tr><td style="${B};${H};width:12%">${d}</td><td style="${B};font-weight:700">${L.length ? L.map((x, xi) => `<div style="padding:4px 0${xi < L.length - 1 ? ';border-bottom:1px dashed #999;margin-bottom:4px' : ''}">${esc(x.t)}</div>`).join('') : '—'}</td>${COLS.map(c => `<td style="${B};${fs}text-align:right">${L.length ? c.f(L) : '—'}</td>`).join('')}<td style="${B}${ed ? ';background:#fffdf2;outline:1px dashed #1e5a7a' : ''}"${ed ? ` contenteditable="true" data-tk="${ci}:${di}"` : ''}>${esc(t).replace(/\n/g, '<br>')}${on('page') && L.some(x => x.l) ? '<br><span style="font-size:9pt">صفحة الكتاب: ........</span>' : ''}</td>${on('enr') ? `<td style="${B};font-size:9.5pt">${L.filter(x => x.l).map(x => `شاهد شرح «${esc(x.l.title)}» ثم أجب: ماذا تعلمت؟<br><a href="${enrUrl(x)}">🔗 رابط الإثراء</a>`).join('<br><br>') || '—'}</td>` : ''}${on('done') ? `<td style="${B};width:9%">${L.some(x => x.l) ? '☐' : ''}</td>` : ''}</tr>`; }).join('');
       return `<div style="page-break-after:always;direction:rtl">
         <table style="width:100%;border-collapse:collapse;margin-bottom:0"><tr>
           <td style="${B};${H};width:28%">وزارة التعليم<br>الإدارة العامة للتعليم${S.edu ? ' ب' + esc(S.edu) : ''}</td>
           <td style="${B};${H}">خطة التعلم الأسبوعية<br>${w.t === 't1' ? 'الفصل الدراسي الأول' : 'الفصل الدراسي الثاني'}</td>
           <td style="${B};${H};width:30%">المادة / ${esc(sn)}<br>الصف / ${esc(gn.replace(/^الصف\s*/, ''))}${c.sec ? ' (' + esc(c.sec) + ')' : ''}<br>${esc(S.sch || profile.school || '')}</td></tr>
           <tr><td colspan="3" style="${B};background:#f4f6f8;font-weight:700">الأسبوع ${ORD[w.n - 1] || ar(w.n)}<br>${esc(weekRange(w))}</td></tr></table>
-        <table style="width:100%;border-collapse:collapse"><tr><td style="${B};${H}">اليوم</td><td style="${B};${H}">موضوع الدرس</td><td style="${B};${H}">المهام والواجبات</td><td style="${B};${H}">الإثراءات</td></tr>${rows}</table>
+        <table style="width:100%;border-collapse:collapse"><tr><td style="${B};${H}">اليوم</td><td style="${B};${H}">موضوع الدرس</td>${COLS.map(c => `<td style="${B};${H}">${c.h}</td>`).join('')}<td style="${B};${H}">المهام والواجبات</td>${on('enr') ? `<td style="${B};${H}">الإثراءات</td>` : ''}${on('done') ? `<td style="${B};${H}">ما تم إنجازه</td>` : ''}</tr>${rows}</table>
         <p style="margin:8px 0 2px;font-size:10.5pt"><b>- التوصيات لأولياء الأمور:</b> متابعة الطالب في حل الواجبات والأنشطة والاختبارات، والحرص على متابعة الدروس والخطط الأسبوعية.</p>
         <p style="margin:2px 0 14px;font-size:10.5pt"><b>- حسب لائحة تقويم الطالب</b> فقد خُصّص للمهام الأدائية ومنها المطويات والمشاريع وأوراق العمل والمشاركة والواجبات في الكتاب والمنصة (٤٠) درجة.</p>
         <div style="display:flex;justify-content:space-around;text-align:center;margin-top:10px"><div><b>المعلم</b><br>${esc(S.tn || (profile.name && profile.name !== 'المعلم' ? profile.name : ''))}</div><div><b>المدير</b><br>${esc(S.prin || '')}</div></div></div>`;
     };
     const doc = () => { if (!plan) smart(); return S.cls.map((c, ci) => DAYS.some((d, di) => dayLs(ci, di).length) ? wkPage(ci) : '').join('') || '<p>وزّع مقرراتك على الجدول أولاً.</p>'; };
-    $('wPrint').onclick = () => doPrint(doc()); $('wWord').onclick = () => doWord(doc(), 'الخطة الأسبوعية');
+    const markSent = () => { S.sent = S.sent || {}; if (!S.sent[S.w]) { S.sent[S.w] = Date.now(); save(); } };
+    $('wPrint').onclick = () => { markSent(); doPrint(doc()); }; $('wWord').onclick = () => { markSent(); doWord(doc(), 'الخطة الأسبوعية'); };
+    const RIMG = window.__rimg = window.__rimg || [];
+    const rCnt = () => { $('rCnt').textContent = RIMG.length ? '(' + ar(RIMG.length) + ' صورة)' : ''; }; rCnt();
+    $('rImg').onchange = e => { [...e.target.files].slice(0, 12).forEach(f => { const r = new FileReader(); r.onload = () => { RIMG.push(r.result); rCnt(); }; r.readAsDataURL(f); }); };
+    const hij = t => { try { return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(t)); } catch (e) { return ''; } };
+    const repDoc = () => { const w = WEEKS[S.w], TW = WEEKS.filter(x => x.t === w.t), sent = S.sent || {};
+      const rows = TW.map(x => { const i = WEEKS.indexOf(x), d = sent[i]; return `<tr><th>الأسبوع ${ORD[x.n - 1] || ar(x.n)}</th><td>${esc(weekRange(x))}</td><td>${S.cls.map(c => esc(clsName(c))).join('، ')}</td><td>${d ? '✓ أُرسلت' : '—'}</td><td>${d ? hij(d) : ''}</td></tr>`; }).join('');
+      const n = TW.filter(x => sent[WEEKS.indexOf(x)]).length;
+      return docHead('تقرير إرسال الخطط الأسبوعية – ' + (w.t === 't1' ? 'الفصل الدراسي الأول' : 'الفصل الدراسي الثاني'), `<span>المعلم: ${esc(S.tn || profile.name || '')}</span><span>${esc(S.sch || profile.school || '')}</span>`) +
+        `<p>عدد الخطط المرسلة: <b>${ar(n)}</b> من <b>${ar(TW.length)}</b> أسبوع.</p><table><tr><th>الأسبوع</th><th>التاريخ</th><th>الفصول</th><th>الحالة</th><th>تاريخ الإرسال</th></tr>${rows}</table>` +
+        (RIMG.length ? '<h3 style="font-size:13pt">شواهد الإرسال من منصة مدرستي</h3><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">' + RIMG.map(u => `<img src="${u}" style="width:46%;border:1px solid #999;border-radius:6px">`).join('') + '</div>' : '') +
+        `<div style="display:flex;justify-content:space-around;text-align:center;margin-top:16px"><div><b>المعلم</b><br>${esc(S.tn || profile.name || '')}</div><div><b>المدير</b><br>${esc(S.prin || '')}</div></div>`; };
+    $('rPrint').onclick = () => doPrint(repDoc()); $('rWord').onclick = () => doWord(repDoc(), 'تقرير إرسال الخطط');
     const shareTxt = t => { try { if (navigator.share) return navigator.share({ title: 'منصة التميز التعليمية', text: t }).catch(() => {}); } catch (e) {} try { navigator.clipboard.writeText(t); } catch (e) {} window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank'); };
     $('wShare').onclick = () => {
       if (!plan) smart(); const w = plan.w;
       const t = '📅 الخطة الأسبوعية – ' + weekLabel(w) + '\n' + weekRange(w) + '\n\n' + DAYS.map((d, di) => { const r = PER.map((p, pi) => { const k = di + '-' + pi, c = plan.cells[k]; return c ? '• الحصة ' + p + ': ' + c.c + ' – ' + cellTxt(k) : ''; }).filter(Boolean); return r.length ? '▪️ ' + d + ':\n' + r.join('\n') : ''; }).filter(Boolean).join('\n\n') + '\n\n— منصة التميز التعليمية';
-      shareTxt(t);
+      markSent(); shareTxt(t);
     };
     const termParts = () => {
       const w = WEEKS[S.w], TW = WEEKS.filter(x => x.t === w.t), out = [];
